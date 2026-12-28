@@ -1,0 +1,171 @@
+import en from "@/content/en.json" with { type: "json" }
+import ar from "@/content/ar.json" with { type: "json" }
+import {
+  audiences,
+  families,
+  practices,
+  reading,
+  consultations,
+  synonyms,
+  banners,
+  related,
+} from "@/content/site"
+import { url, type Page, type Language, type Route } from "./routing"
+
+export type Copy = typeof en
+export type UI = Copy["corp"]
+export type Entry = {
+  label: string
+  desc: string
+  lead: string
+  points: string[][]
+  take: string
+  product?: string
+  worked?: string
+  delivery?: string
+}
+export type Product = Entry & { product: string; headline: string; priority: string; caseTitle: string }
+export type Audience = (typeof audiences)[number]
+export type Category = "audiences" | "products" | "services" | "resources"
+export type Practice = (typeof practices)[number]
+export type Legal = keyof Copy["legal"]
+export type Site = ReturnType<typeof getSite>
+export type SiteProps = { site: Site }
+const locales: Record<Language, Copy> = { en, ar }
+export const products: readonly Page[] = families.flatMap((f) => f.items)
+export const services: readonly Page[] = practices.flatMap((p) => p.items)
+export const resources: readonly Page[] = reading.flatMap((r) => r.items)
+const categories = { audiences, products, services, resources } as const
+export const sections = Object.keys(categories) as Category[]
+export const legalPages = Object.keys(en.legal) as Legal[]
+export function isConsultation(id: string) {
+  return consultations.some((item) => item === id)
+}
+export function isAudience(id: Page): id is Audience {
+  return audiences.some((item) => item === id)
+}
+export function getSite({ id, lang }: Route) {
+  const c = locales[lang],
+    u = c.corp
+  const section = sections.find((key) => categories[key].some((item) => item === id))
+  const items: Partial<Record<Page, Entry>> = c.offering
+  const legal: Partial<Record<Page, Copy["legal"][Legal]>> = c.legal
+  const labels: Partial<Record<Page, string>> = {
+    home: u.home,
+    specifications: c.specs.link,
+    updates: c.history,
+    controls: u.security,
+    products: u.products,
+    services: u.services,
+    audiences: u.audiences,
+    resources: u.resources,
+    clinical: u.clinical,
+    qualityExample: u.qualityExample,
+    planning: u.planning,
+    error: c.errTitle,
+    fallback: c.contact.offline,
+  }
+  const summaries: Partial<Record<Page, string>> = {
+    home: c.description,
+    clinical: u.clinicalDesc,
+    qualityExample: u.qualityExampleDesc,
+    controls: u.controlDesc,
+    specifications: u.techDesc,
+    updates: c.historyLead,
+    planning: u.planningDesc,
+    audiences: u.audienceIntro,
+    products: u.productIntro,
+    services: u.serviceIntro,
+    resources: u.resourceIntro,
+    error: c.errBody,
+    fallback: c.contact.fallback,
+  }
+  const title = (key: Page) => items[key]?.label ?? legal[key]?.title ?? labels[key] ?? key
+  const intro = (key: Page) => items[key]?.desc ?? legal[key]?.summary ?? summaries[key] ?? ""
+  const fullName = (key: Page) =>
+    items[key]?.product ? items[key]?.product + " · " + title(key) : title(key)
+  const href = (key: Page, fragment?: string) => url(lang, key, fragment)
+  const row = (key: Page) => ({
+    key,
+    title: title(key),
+    desc: intro(key),
+    product: items[key]?.product,
+    href: href(key),
+  })
+  const documentTitle =
+    (
+      {
+        home: c.title,
+        specifications: c.specs.title,
+        services: u.serviceHeading,
+        products: u.suiteTitle,
+      } as Partial<Record<Page, string>>
+    )[id] ?? fullName(id)
+  const description =
+    (id === "specifications"
+      ? c.specs.summary
+      : id === "services"
+        ? u.serviceLead
+        : items[id]?.lead || intro(id)) || documentTitle
+  const photo = (banners as Partial<Record<Page, string>>)[id]
+  const more = (related as Partial<Record<Page, readonly Page[]>>)[id] ?? []
+  return {
+    id,
+    lang,
+    c,
+    u,
+    section,
+    items,
+    legal,
+    title,
+    intro,
+    fullName,
+    href,
+    row,
+    documentTitle,
+    description,
+    photo,
+    more,
+  }
+}
+
+export function searchIndex(lang: Language) {
+  const { c, u, items, legal, fullName, href, intro } = getSite({ lang, id: "home" })
+  const alias: Partial<Record<Page, string>> = synonyms
+  const keys: Page[] = [
+    ...sections,
+    ...audiences,
+    ...products,
+    ...services,
+    ...resources,
+    "company",
+    ...legalPages,
+  ]
+  return keys.map((key) => {
+    const item = items[key]
+    const translations = Object.values(locales).map((dict) =>
+      key in dict.offering
+        ? dict.offering[key as keyof Copy["offering"]].label
+        : dict.legal[key as Legal]?.title,
+    )
+    const details = [
+      item?.lead,
+      item?.points.flat().join(" "),
+      item?.delivery,
+      item?.worked,
+      key === "specifications"
+        ? c.specs.sections.map((section) => section.rows.flat().join(" ")).join(" ")
+        : "",
+      key === "planning" ? c.faq.map((f) => f.q).join(" ") : "",
+    ]
+    const product = item as Product | undefined
+    return {
+      title: fullName(key),
+      summary: legal[key] ? u.privacy : intro(key),
+      href: href(key),
+      alias: [...translations, alias[key], product?.headline].filter(Boolean).join(" "),
+      text: [...details, product?.caseTitle, product?.priority].filter(Boolean).join(" "),
+    }
+  })
+}
+export type SearchRecord = ReturnType<typeof searchIndex>[number]

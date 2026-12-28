@@ -1,0 +1,45 @@
+{
+  "name": "norwyn-health-website",
+  "version": "8.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.24.0 <25"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/serve.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run build && npm test",
+    "postbuild": "node scripts/finish-export.mjs",
+    "offline": "node scripts/offline.mjs",
+    "review": "node scripts/review.mjs",
+    "format": "prettier --write src scripts tests next.config.ts playwright.config.ts eslint.config.mjs .github README.md",
+    "pretest": "npm run offline"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@next/eslint-plugin-next": "16.5.3",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
+  },
+  "packageManager": "npm@11.21.3"
+}

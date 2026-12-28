@@ -1,0 +1,132 @@
+:root {
+  --photo-overview: url(/photos/overview.webp);
+  --photo-care: url(/photos/care.webp);
+  --photo-plan: url(/photos/plan.webp);
+  --photo-provider: url(/photos/provider.webp);
+  --photo-rates: url(/photos/rates.webp);
+  --photo-reporting: url(/photos/reporting.webp);
+  --photo-outreach: url(/photos/outreach.webp);
+  --photo-consultation: url(/photos/consultation.webp);
+  --photo-referral: url(/photos/referral.webp);
+  --photo-strategy: url(/photos/strategy.webp);
+  --photo-regional: url(/photos/regional.webp);
+  --photo-pharmacist: url(/photos/pharmacist.webp);
+  --photo-finance: url(/photos/finance.webp);
+  --photo-claims: url(/photos/claims.webp);
+  --photo-analysis: url(/photos/analysis.webp);
+  --photo-informatics: url(/photos/informatics.webp);
+  --photo-campus: url(/photos/campus.webp);
+  --photo-benefits: url(/photos/benefits.webp);
+  --photo-rounds: url(/photos/rounds.webp);
+  --photo-development: url(/photos/development.webp);
+  --photo-community: url(/photos/community.webp);
+  --photo-chart: url(/photos/chart.webp);
+  --photo-home: url(/photos/home.webp);
+  --photo-software: url(/photos/software.webp);
+  --photo-members: url(/photos/members.webp);
+  --photo-diagnostics: url(/photos/diagnostics.webp);
+  --photo-inventory: url(/photos/inventory.webp);
+  --photo-outcomes: url(/photos/outcomes.webp);
+  --photo-cloud: url(/photos/cloud.webp);
+  --photo-automation: url(/photos/automation.webp);
+  --photo-badge: url(/photos/badge.webp);
+  --photo-arrival: url(/photos/arrival.webp);
+  --photo-checkin: url(/photos/checkin.webp);
+  --photo-dispensing: url(/photos/dispensing.webp);
+  --photo-samples: url(/photos/samples.webp);
+  --photo-patient: url(/photos/patient.webp);
+}
+@media (max-width: 767px) {
+  :root {
+    --photo-overview: url(/photos/overview-small.webp);
+    --photo-care: url(/photos/care-small.webp);
+    --photo-plan: url(/photos/plan-small.webp);
+    --photo-provider: url(/photos/provider-small.webp);
+    --photo-claims: url(/photos/claims-small.webp);
+    --photo-diagnostics: url(/photos/diagnostics-small.webp);
+    --photo-analysis: url(/photos/analysis-small.webp);
+    --photo-rates: url(/photos/rates-small.webp);
+    --photo-reporting: url(/photos/reporting-small.webp);
+  }
+}
+[data-photo="rates"] {
+  --photo: var(--photo-rates);
+}
+[data-photo="reporting"] {
+  --photo: var(--photo-reporting);
+}
+[data-photo="outreach"] {
+  --photo: var(--photo-outreach);
+}
+[data-photo="consultation"] {
+  --photo: var(--photo-consultation);
+}
+[data-photo="referral"] {
+  --photo: var(--photo-referral);
+}
+[data-photo="strategy"] {
+  --photo: var(--photo-strategy);
+}
+[data-photo="regional"] {
+  --photo: var(--photo-regional);
+}
+[data-photo="pharmacist"] {
+  --photo: var(--photo-pharmacist);
+}
+[data-photo="finance"] {
+  --photo: var(--photo-finance);
+}
+[data-photo="claims"] {
+  --photo: var(--photo-claims);
+}
+[data-photo="analysis"] {
+  --photo: var(--photo-analysis);
+}
+[data-photo="informatics"] {
+  --photo: var(--photo-informatics);
+}
+[data-photo="campus"] {
+  --photo: var(--photo-campus);
+}
+[data-photo="benefits"] {
+  --photo: var(--photo-benefits);
+}
+[data-photo="rounds"] {
+  --photo: var(--photo-rounds);
+}
+[data-photo="development"] {
+  --photo: var(--photo-development);
+}
+[data-photo="community"] {
+  --photo: var(--photo-community);
+}
+[data-photo="chart"] {
+  --photo: var(--photo-chart);
+}
+[data-photo="home"] {
+  --photo: var(--photo-home);
+}
+[data-photo="software"] {
+  --photo: var(--photo-software);
+}
+[data-photo="members"] {
+  --photo: var(--photo-members);
+}
+[data-photo="diagnostics"] {
+  --photo: var(--photo-diagnostics);
+}
+[data-photo="inventory"] {
+  --photo: var(--photo-inventory);
+}
+[data-photo="outcomes"] {
+  --photo: var(--photo-outcomes);
+}
+[data-photo="cloud"] {
+  --photo: var(--photo-cloud);
+}
+[data-photo="automation"] {
+  --photo: var(--photo-automation);
+}
+[data-photo="badge"] {
+  --photo: var(--photo-badge);
+}

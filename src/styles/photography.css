@@ -1,0 +1,296 @@
+/* Text and imagery occupy separate areas. Only decorative backgrounds
+   follow the RTL reading direction. Figures stay in source orientation. */
+@media screen {
+  .spotlight {
+    --photo: var(--photo-overview);
+  }
+  .spotlight[data-view="1"] {
+    --photo: var(--photo-care);
+  }
+  .spotlight[data-view="2"] {
+    --photo: var(--photo-plan);
+  }
+  .spotlight[data-view="3"] {
+    --photo: var(--photo-provider);
+  }
+  .page-mast[data-photo="reporting"],
+  .page-mast[data-photo="software"],
+  .page-mast[data-photo="rounds"],
+  .page-mast[data-photo="finance"] {
+    --focal: 56% 16%;
+  }
+  .page-mast[data-photo="community"] {
+    --focal: 47% 28%;
+  }
+  .page-mast[data-photo="regional"] {
+    --focal: 40% 24%;
+  }
+  .page-mast[data-photo="outreach"] {
+    --focal: 65% 27%;
+  }
+  .page-mast[data-photo="outcomes"] {
+    --focal: 60% 53%;
+  }
+  .page-mast[data-photo="inventory"],
+  .page-mast[data-photo="analysis"],
+  .page-mast[data-photo="members"],
+  .page-mast[data-photo="benefits"] {
+    --focal: 44% 25%;
+  }
+  .page-mast[data-photo="campus"],
+  .page-mast[data-photo="rates"],
+  .page-mast[data-photo="chart"],
+  .page-mast[data-photo="automation"] {
+    --focal: 52% 54%;
+  }
+  .page-mast[data-photo="home"],
+  .page-mast[data-photo="consultation"],
+  .page-mast[data-photo="diagnostics"] {
+    --focal: 61% 22%;
+  }
+  .project-examples {
+    --photo: var(--photo-claims);
+    --strip: clamp(150px, 13vw, 218px);
+    padding-block-start: calc(var(--strip) + 25px);
+  }
+  .project-examples:before {
+    background-position: 50% 29%;
+    height: var(--strip);
+    mask-image: none;
+    opacity: 1;
+  }
+  .project-examples:has([data-case="1"][aria-pressed="true"]) {
+    --photo: var(--photo-diagnostics);
+  }
+  .project-examples:has([data-case="1"][aria-pressed="true"]):before {
+    background-position: 50% 30%;
+  }
+  .from-library .reading-list a[data-resource="fileGuide"] {
+    --desk: var(--photo-analysis);
+  }
+  .from-library .reading-list a[data-resource="rateGuide"] {
+    --desk: var(--photo-rates);
+  }
+  .from-library .reading-list a[data-resource="qualityExample"] {
+    --desk: var(--photo-reporting);
+  }
+  .evidence-demo + .from-library .reading-list a[data-resource="qualityExample"]:before {
+    background-position: center 22%;
+  }
+  .evidence-demo + .from-library .reading-list a {
+    border: 0;
+    padding-block-start: 0;
+  }
+  .evidence-demo + .from-library .reading-list a:before {
+    content: "";
+    display: block;
+    background: var(--desk) center 35% / cover;
+    aspect-ratio: 1.93;
+    margin-block-end: 23px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .project-examples {
+    --strip: clamp(147px, 45vw, 230px);
+  }
+  .evidence-demo + .from-library .reading-list a:before {
+    grid-column: 1/-1;
+    margin-block-end: 11px;
+    aspect-ratio: 2.2;
+  }
+  .evidence-demo + .from-library .reading-list a .glyph {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .evidence-demo + .from-library .reading-list a h3 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .evidence-demo + .from-library .reading-list a p {
+    grid-row: 3;
+    grid-column: 1/-1;
+  }
+  .evidence-demo + .from-library .reading-list {
+    row-gap: 35px;
+  }
+}
+
+/* Workflow features use documentary scenes alongside the product explanation.
+   Any later approved UI capture retains its own source dimensions. */
+.scene.editorial .visual {
+  aspect-ratio: 3/2;
+}
+.scene.P01.editorial .visual {
+  min-height: 0;
+  aspect-ratio: auto;
+  flex: 1 1 auto;
+}
+.scene.P01.editorial img {
+  object-position: 56% 42%;
+}
+.scene.editorial img,
+.screen.editorial img,
+.editorial picture {
+  display: block;
+}
+.screen.editorial .sheet {
+  --inset: clamp(22px, 2.05vw, 36px);
+  display: grid;
+  align-items: start;
+  align-content: start;
+  gap: 10px;
+  grid-template-columns: 1fr;
+  aspect-ratio: auto;
+  background: var(--wash);
+  border: 0;
+  padding: 0 var(--inset) var(--inset);
+}
+.workflow-art {
+  margin-inline: calc(-1 * var(--inset));
+  aspect-ratio: 2.12;
+  overflow: hidden;
+  margin-bottom: calc(var(--inset) - 10px);
+}
+.S1 .workflow-art img,
+.S3 .workflow-art img {
+  object-position: 50% 71%;
+}
+.S5 .workflow-art img {
+  object-position: 50% 43%;
+}
+.S6 .workflow-art img {
+  object-position: 50% 67%;
+}
+@media (min-width: 768px) {
+  .resource-cover:has(.editorial) {
+    min-block-size: clamp(470px, 39vw, 650px);
+  }
+  .moment:has(.editorial) {
+    row-gap: 29px;
+  }
+  .moment:has(.editorial) + .moment {
+    margin-block-start: clamp(54px, 5.3vw, 85px);
+  }
+  .visit:has(.S2.editorial) .story-copy {
+    grid-row: 1;
+  }
+  .visit .P02.editorial .visual {
+    aspect-ratio: 1.38;
+  }
+  .S2.editorial {
+    grid-column: 1/-1;
+    margin-block-start: 0;
+  }
+  .dispense:has(.S4.editorial) .story-copy {
+    margin-block-end: 8px;
+  }
+  .dispense .P03.editorial {
+    grid-column: 1/7;
+    grid-row: 2;
+  }
+  .dispense .P03.editorial .visual {
+    aspect-ratio: 1;
+    min-height: 270px;
+  }
+  .dispense .S3.editorial {
+    grid-column: 7/-1;
+    grid-row: 2;
+  }
+  .dispense .S4.editorial {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  :is(.dispense .S4, .visit .S2).editorial .sheet {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--inset);
+    padding: 0 var(--inset) 0 0;
+    padding-inline: 0 var(--inset);
+    align-content: center;
+  }
+  :is(.dispense .S4, .visit .S2).editorial .workflow-art {
+    align-self: stretch;
+    grid-row: 1/3;
+    margin: 0;
+    aspect-ratio: auto;
+    min-height: 245px;
+    position: relative;
+  }
+  :is(.S4, .S2).editorial picture {
+    position: absolute;
+    inset: 0;
+  }
+  :is(.S4, .S2).editorial .sheet-ref {
+    align-self: end;
+    padding-top: var(--inset);
+  }
+  :is(.S4, .S2).editorial .sheet-body {
+    padding-bottom: var(--inset);
+  }
+  .patient:has(.S5.editorial) {
+    grid-template-columns: minmax(0, 1fr) 390px;
+    column-gap: var(--gap);
+  }
+  .patient:has(.S5.editorial) .story-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .patient:has(.S5.editorial) .P04 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .patient .S5.editorial {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: start;
+  }
+  .patient .S5.editorial .workflow-art {
+    aspect-ratio: 1.12;
+  }
+  .patient .S5.editorial .workflow-art img {
+    object-position: 57% center;
+  }
+  .quality:has(.P05.editorial) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--gap);
+    row-gap: 48px;
+  }
+  .quality .P05.editorial {
+    grid-column: 1;
+  }
+  .quality:has(.P05.editorial) .story-copy {
+    grid-column: 2;
+    display: block;
+  }
+  .quality .S6.editorial .sheet {
+    grid-template-columns: 5fr 7fr;
+    gap: 15px var(--gap);
+    padding: var(--inset);
+  }
+  .S6.editorial .workflow-art {
+    margin: 0 0 6px;
+    aspect-ratio: 1.65;
+  }
+  .S6.editorial .terms {
+    grid-column: 2;
+    grid-row: 1/4;
+  }
+  .S6.editorial .sheet-ref {
+    align-self: end;
+  }
+  .S6.editorial .sheet-body {
+    grid-row: 3;
+    grid-column: 1;
+    align-self: start;
+  }
+}
+@media (max-width: 767px) {
+  .scene.P01.editorial .visual {
+    aspect-ratio: 1.55;
+  }
+  .scene.editorial:not(.P01) {
+    max-width: none;
+  }
+  .S5.editorial .sheet {
+    --inset: var(--gutter);
+  }
+}

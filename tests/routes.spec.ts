@@ -1,0 +1,86 @@
+import { test, expect } from "@playwright/test"
+import { readFileSync } from "node:fs"
+import { routes, languages, url, pageIds } from "@/lib/routing"
+import { getSite, products, services, searchIndex } from "@/lib/content"
+
+test("Exported routes, bilingual metadata, public links and section targets", () => {
+  const paths = new Map<string, Set<string>>()
+  const references = new Set<string>()
+  for (const route of routes) {
+    const path = url(route.lang, route.id),
+      html = readFileSync("out" + path + "index.html", "utf8")
+    const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), (m) => m[1])
+    expect(new Set(ids).size, path + " duplicate IDs").toBe(ids.length)
+    expect(paths.has(path)).toBeFalsy()
+    paths.set(path, new Set(ids))
+    expect(html).toContain(
+      '<html lang="' + route.lang + '" dir="' + (route.lang === "ar" ? "rtl" : "ltr") + '"',
+    )
+    expect(html).toContain('name="description"')
+    expect(html).not.toContain("norwyn.invalid")
+    expect(html.match(/<h1[ >]/g), path).toHaveLength(1)
+    expect(html).not.toMatch(/(Product Vision|21 Avenue Health|\{north\}|\{east\})/)
+    for (const [, href] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+      if (!href.startsWith("/") && !href.startsWith("#"))
+        throw new Error("Unexpected destination " + href)
+      references.add(href.startsWith("#") ? path + href : href)
+    }
+  }
+  expect(paths.size).toBe(136)
+  expect(products.length).toBe(20)
+  expect(services.length).toBe(24)
+  for (const ref of references) {
+    const [path, anchor] = ref.split("#")
+    expect(paths.has(path), ref).toBeTruthy()
+    if (anchor) expect(paths.get(path)?.has(anchor), ref).toBeTruthy()
+  }
+  for (const lang of languages) {
+    const index = JSON.parse(readFileSync("out/search/" + lang + ".json", "utf8"))
+    expect(index).toEqual(searchIndex(lang))
+    for (const id of pageIds) {
+      const site = getSite({ id, lang })
+      expect(site.title(id), id).not.toBe(id)
+      if (site.section === "products") {
+        const item = site.items[id]!
+        expect(item.product).toMatch(/^NorwynOne /)
+        expect(item.points).toHaveLength(3)
+      }
+      if (site.section === "services") expect(site.items[id]?.delivery).toBeTruthy()
+    }
+  }
+})
+for (const lang of languages) {
+  test(lang + " renders every page at desktop and phone widths", async ({ page }) => {
+    const failures: string[] = []
+    page.on("pageerror", (e) => failures.push(e.message))
+    page.on("response", (r) => {
+      if (r.status() >= 400) failures.push(r.url())
+    })
+    page.on("console", (e) => {
+      if (e.type() === "error") failures.push(e.text())
+    })
+    for (const id of pageIds) {
+      const path = url(lang, id)
+      await page.setViewportSize({ width: 1440, height: 900 })
+      await page.goto(path)
+      await page.evaluate(() => document.fonts.ready)
+      for (const width of [1440, 390]) {
+        if (width === 390) await page.setViewportSize({ width, height: 844 })
+        const result = await page.evaluate(() => ({
+          width: document.documentElement.scrollWidth,
+          title: document.querySelector("h1")?.textContent,
+          lang: document.documentElement.lang,
+        }))
+        expect.soft(result.width, path).toBe(width)
+        expect.soft(result.lang, path).toBe(lang)
+        expect.soft(result.title?.trim(), path).toBeTruthy()
+      }
+    }
+    expect(failures).toEqual([])
+  })
+  test(lang + " missing routes return a branded 404", async ({ page }) => {
+    const response = await page.goto(url(lang, "home") + "missing-page/")
+    expect(response?.status()).toBe(404)
+    await expect(page.locator("h1")).toHaveText(getSite({ lang, id: "error" }).documentTitle)
+  })
+}
