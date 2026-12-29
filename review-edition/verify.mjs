@@ -48,6 +48,55 @@ function verify(model){
   for(const [term,key] of Object.entries({"CMS-0057-F":"cmsBrief","HEDIS":"hedisBrief","JAWDA":"gulfBrief","RCM":"rcm","PHM":"population","NPHIES":"gulf"}))check(search(a.searchKeys,term).some(x=>x.id===key),term+" "+lang)
   const products=Object.keys(model.data[lang].study.product),services=Object.keys(model.data[lang].study.service)
   check(products.length===20&&services.length===16,"counts")
+  const c=model.data[lang],d=c.study
+  const pageText=id=>all[lang+"/"+id].html.split('<main id="main"')[1].split('</main>')[0]
+   .replace(/<[^>]+>/g,"").replaceAll("&amp;","&").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;",'"')
+  const uniqueCopy=(keys,records,fields)=>{
+   for(const field of fields){
+    const values=keys.map(id=>records[id][field])
+    check(values.every(Boolean)&&new Set(values).size===keys.length,lang+" distinct "+field)
+    for(const [i,k] of keys.entries())check(pageText(k).includes(values[i]),lang+" "+k+" visible "+field)
+   }
+  }
+  check(Object.keys(paths).length===80,lang+" route count")
+  for(const id of Object.keys(paths)){
+   const copy=pageText(id)
+   check(lang==="ar"?/[\u0621-\u064a]/.test(copy)&&!/[٠-٩%]/.test(copy):
+    !/\b(?:organisations?|organisational|programme|specialise[sd]?|utilisation|optimisation|recognise[sd]?|authorisation|behaviour|modelling|health care|analyse[ds]?)\b/i.test(copy),
+    lang+" terminology "+id)
+  }
+  check(pageText("home").includes(c.edition.heroText)&&pageText("home").includes(d.servicesBody),lang+" corporate introduction")
+  const groups=model.map.families
+  check(groups.length===6&&groups.filter(g=>g.id!=="care").flatMap(g=>g.items).length===18&&
+    groups.find(g=>g.id==="care").items.join(",")==="ehr,patient",lang+" core and clinical groups")
+  for(const g of groups.filter(g=>["intelligence","data"].includes(g.id))){
+   check(pageText(g.page).includes(d.family[g.id].example)&&pageText("products").includes(d.family[g.id].lead),lang+" module workflow "+g.id)
+  }
+  uniqueCopy(products,d.product,["question","problem","fields","interfaceScope","match","exception","control","prepare","configure"])
+  uniqueCopy(products,c.offering,["acceptance"])
+  uniqueCopy(services,d.service,["tech","model","deliveryMode","signoff"])
+  for(const id of products){
+   check(c.offering[id].points.length===4,lang+" four capabilities "+id)
+   check(all[lang+"/"+id].html.includes("#interest-"+id+'"'),lang+" product inquiry "+id)
+  }
+  check(model.map.disciplines.length===7,lang+" service groups")
+  for(const id of services){
+   check(model.map.disciplines.filter(g=>g.items.includes(id)).length===1,lang+" service group "+id)
+   check(all[lang+"/"+id].html.includes("#interest-"+id+'"'),lang+" service inquiry "+id)
+  }
+  const to=k=>"#"+(lang==="ar"?"/ar":"")+paths[k]
+  for(const id of model.map.audiences){
+   const focus=model.map.markets[id].focus
+   check(focus.length===3&&pageText(id).includes(d.journey[id]),lang+" buyer outcomes "+id)
+   for(const [product,service] of focus)check(products.includes(product)&&services.includes(service)&&
+    [product,service].every(k=>all[lang+"/"+id].html.includes('href="'+to(k)+'"')),lang+" buyer links "+id)
+  }
+  check(d.implementation.length===7&&d.implementation.every(([h,b])=>pageText("planning").includes(b)),lang+" seven stages")
+  check(c.faq.slice(0,6).every(t=>pageText("planning").includes(t.answer)),lang+" implementation FAQ")
+  check(d.pages.technical.parts.length>=6&&d.pages.technical.parts.every(([,b])=>pageText("technical").includes(b)),lang+" integration guide")
+  check(d.pages.partner.parts.length===6&&all[lang+"/partner"].html.includes(to("contact")+"#partnership"),lang+" partnership route")
+  check(render(model,lang,"contact","partnership").html.includes('value="partner" selected'),lang+" partnership form")
+  check(c.edition.workSamples.population.rows.map(r=>r[0]).join(",")==="100,20,80",lang+" reconciled outreach")
   for(const k of Object.keys(productUse)){
    check(products.filter(id=>allowed(model.map,id,k,"all","all")).length===productUse[k].length,"products for "+k)
    check(services.filter(id=>allowed(model.map,id,k,"all","all")).length===serviceUse[k].length,"services for "+k)

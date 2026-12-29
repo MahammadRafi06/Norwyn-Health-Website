@@ -4,7 +4,7 @@ const c=data[lang],x=c.offering,v=c.edition,d=c.study,u=c.corp,ar=lang==="ar",ot
 const enc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
 const txt=s=>{if(s===undefined||s===null)throw Error("Missing copy "+id)
  const out=enc(s).replaceAll("\n","<br>")
- return ar?out.replace(/&(?:amp|quot|gt|lt);|NorwynOne(?: (?:Risk Adjustment|Prior Authorization|Value-Based Contracts|Data Intake|FHIR Validator|Data Exchange|Care Management|Population Health|Chart Retrieval|Price Transparency|Revenue Cycle|Payment Integrity|Cost of Care|[a-zA-Z]+))?|Norwyn Health|[A-Za-z][A-Za-z0-9®.-]*(?: [A-Z][A-Za-z0-9®.-]*)*|\$?\d+(?:[,.]\d+)*(?:٪)?/g,a=>a.startsWith("&")?a:'<bdi dir="ltr">'+a+'</bdi>'):out}
+ return ar?out.replace(/&(?:amp|quot|gt|lt);|NorwynOne(?: (?:Healthcare Intelligence|Risk Adjustment|Prior Authorization|Value-Based Contracts|Data Intake|FHIR Validator|Data Exchange|Care Management|Population Health|Chart Retrieval|Price Transparency|Revenue Cycle|Payment Integrity|Cost of Care|[a-zA-Z]+))?|Norwyn Health|[A-Za-z][A-Za-z0-9®.-]*(?: [A-Z][A-Za-z0-9®.-]*)*|\$?\d+(?:[,.]\d+)*(?:٪)?/g,a=>a.startsWith("&")?a:'<bdi dir="ltr">'+a+'</bdi>'):out}
 const names={home:u.home,audiences:u.audiences,products:u.products,services:u.services,resources:u.resources,company:u.company,contact:u.contact,us:v.us,gulf:v.gulf,platform:v.platform,controls:u.security,specifications:c.specs.title,planning:u.planning,updates:c.history,clinical:u.clinical,qualityExample:u.qualityExample,error:c.errTitle,fallback:c.contact.offline}
 const descriptions={audiences:u.audienceIntro,products:u.productIntro,services:u.serviceIntro,resources:u.resourceIntro,company:v.aboutLead,contact:v.contactIntro,us:v.usDesc,gulf:v.gulfDesc,platform:v.platformDesc,controls:u.controlDesc,specifications:c.specs.summary,planning:u.planningDesc,updates:c.historyLead,clinical:u.clinicalDesc,qualityExample:u.qualityExampleDesc,error:c.errBody,fallback:c.contact.fallback}
 for(const f of families){names[f.page]=u[f.id];descriptions[f.page]=d.family[f.id].lead}
@@ -20,7 +20,7 @@ const link=(k,l)=>a(k,l,"link")
 const el=(tag,s,cls="")=>`<${tag} class="${cls}">${txt(s)}</${tag}>`
 const p=s=>s?el("p",s):"",sub=s=>el("div",s,"eyebrow"),h2=s=>el("h2",s),h3=s=>el("h3",s)
 const logo=`<a class="brand" dir="ltr" lang="en" href="${url("home")}">${mark}<span>Norwyn Health<sup>™</sup></span></a>`
-const groups=(ar?[0,1,4,5,3,2]:[0,1,2,3,4,5]).map(i=>({...families[i],i,items:i===0&&ar?["measure","retrieval","riskAdjustment","stars"]:families[i].items}))
+const groups=(ar?[0,1,4,3,2,5]:[0,1,2,3,4,5]).map(i=>({...families[i],i,items:i===0&&ar?["measure","retrieval","riskAdjustment","stars"]:families[i].items}))
 const products=groups.flatMap(g=>g.items),services=practices.flatMap(g=>g.items)
 const articles=ar?["gulfBrief","hedisBrief","cmsBrief"]:map.sourceKeys
 const regions=ar?["gulf","us"]:["us","gulf"]
@@ -57,50 +57,57 @@ ${columns(d.expect,d.principles,"",links(["company","partner"]))}${standards()}$
 const diagram=entries=>`<ol class="flow">${entries.map(([h,b,k],i)=>`<li>${sub("0"+(i+1))}${h3(h)}${p(b)}${k?link(k):""}${i<entries.length-1?arrow:""}</li>`).join("")}</ol>`
 const block=(title,content,key="")=>`<section class="wrap pad"${key?' id="'+key+'"':""}>${h2(title)}${content}</section>`
 const platform=()=>mast("products",v.platformTitle,v.platformLead,link("products",v.products))+block(d.overviewArch,p(v.flowLead)+diagram(d.architecture.slice(0,4).map((a,i)=>[...a,["integration","validation","measure","population"][i]]))+'<div class="note">'+h3(d.controls)+p(d.architecture[4][1])+link("controls")+'</div>')+familiesList(true)+see(["technical","pilot","evaluation"])
-const family=g=>{const r=d.family[g.id];return mast("products",u[g.id],r.lead,link("platform"))+block(d.flow,diagram([[d.inputs,r.source],[d.process,r.action],[d.outputs,r.result]]))+block(["intelligence","data"].includes(g.id)?d.modules:d.apps,listing(g.items))+see(["technical","evaluation","pilot"])}
+const family=g=>{const r=d.family[g.id];return mast("products",u[g.id],r.lead,link("platform"))+block(d.flow,diagram([[d.inputs,r.source],[d.process,r.action],[d.outputs,r.result]]))+block(["intelligence","data"].includes(g.id)?d.modules:d.apps,listing(g.items)+`<div class="note">${h3(d.explore)}${p(r.example)}${links(r.related)}</div>`)+see(["technical","evaluation","pilot"])}
 const article=(parts,rail=u.index,extra="",after="")=>`<article class="wrap split reading"><aside>${h2(rail)}${parts.map(([h],i)=>a(id,h,"","part-"+i)).join("")}${extra}</aside><div class="body">${parts.map(([h,b,k],i)=>`<section id="part-${i}">${h2(h)}${p(b)}${k||""}</section>`).join("")}${after}</div></article>`
-const fieldRows=(k)=>{const z=x[k],q=d.product[k];return [[d.owner,z.users],[d.inputs,z.source],[d.fields,q.fields],[d.interfaces,q.interfaceScope],[d.outputs,z.result],[d.check,z.acceptance],[d.deployment,d.deploymentBody]]}
-const brief=(k)=>`<section id="brief" class="wrap split brief"><div><div class="onlyprint">${logo}${h2(name(k))}</div>${sub(d.support)}${h2(d.integration)}<div class="actions"><button type="button" class="btn" data-brief>${txt(d.document)}${arrow}</button><button type="button" class="reset" data-print>${txt(d.pdf)}</button>${link("technical")}</div></div><div>${info(fieldRows(k))}${p(d.scope)}${links(["controls",regions[0]])}</div></section>`
+const fieldRows=(k)=>{const z=x[k],q=d.product[k];return [[d.owner,z.users],[d.inputs,z.source],[d.fields,q.fields],[d.interfaces,q.interfaceScope],[d.trace,q.match],[d.exchange,q.exception],[d.outputs,z.result],[d.check,z.acceptance],[d.deployment,q.control]]}
+const brief=(k)=>`<section id="brief" class="wrap split brief"><div><div class="onlyprint">${logo}${h2(name(k))}</div>${sub(d.support)}${h2(d.integration)}<div class="actions"><button type="button" class="btn" data-brief>${txt(d.document)}${arrow}</button><button type="button" class="reset" data-print>${txt(d.pdf)}</button>${link("technical")}</div></div><div>${info(fieldRows(k))}${p(d.scope)}${links(localContext(k))}</div></section>`
+const localContext=k=> {
+ if(k==="stars"||k==="riskAdjustment")return ["us","controls"]
+ if(k==="authorization"||k==="exchange")return ar?["gulf","cmsBrief","controls"]:["cmsBrief","us","controls"]
+ if(k==="measure")return ar?["gulfBrief","hedisBrief","controls"]:["hedisBrief","gulfBrief","controls"]
+ return ["controls",regions[0]]
+}
 const product=k=>{
-const z=x[k],q=d.product[k],g=groupOf(k),plan=v.familyPlan[g.id],example=v.workSamples[k]
+const z=x[k],q=d.product[k],g=groupOf(k),example=v.workSamples[k]
 return `<header class="hero product"><div class="wrap"><div>${breadcrumb(["products",g.page])}${ar?sub(z.product):""}${el("h1",ar?title(k):z.product)}${p(z.lead)}<div class="actions">${ask(k)}${a(k,d.support,"link","brief")}</div><small class="availability">${txt(d.available)}</small></div><div class="proof">${sub(d.focus)}${h2(q.question)}${info([[d.owner,z.users],[v.inputs,z.source],[v.outputs,z.result]])}</div></div></header>
 <nav class="anchors" aria-label="${v.productNav}"><div class="wrap">${[["benefits",u.functions],["example",v.example],["brief",d.support],["adoption",v.implementation]].map(([key,l])=>a(k,l,"",key)).join("")}</div></nav>
-<div id="benefits">${columns(z.priority,[...z.points,[d.check,z.acceptance]],k==="population"?c.intended:"")}</div>
+<div id="benefits">${columns(z.priority,z.points,[q.problem,k==="population"?c.intended:q.evaluationNote].filter(Boolean).join(" "),g.id==="intelligence"||g.id==="data"?link(g.page):"")}</div>
 <div id="example">${k==="contracts"?contracts():`<section class="example"><div class="wrap split"><div>${sub(d.scenario)}${h2(z.caseTitle)}</div><div>${p(z.take)}${example?info(example.rows.map(([val,lab])=>[lab,val]))+p(example.body):""}${ask(k)}</div></div></section>`}</div>
 ${k==="measure"?'<div class="wrap split"><div>'+h2(u.measureDemo.heading)+p(u.measureDemo.body)+'</div>'+quality()+"</div>":""}
 ${brief(k)}${k==="ehr"?columns(d.clinicalUse,c.faq.slice(6).map(t=>[t.q,t.answer])):""}
-<section class="wrap split" id="adoption"><div>${sub(v.implementation)}${h2(v.project)}${link("pilot",d.seePlan)}</div><div>${info([[v.preparation,plan[0]],[v.configure,plan[1]],[v.fit,z.acceptance]])}${links(["planning","evaluation"])}</div></section>
+<section class="wrap split" id="adoption"><div>${sub(v.implementation)}${h2(v.project)}${k==="measure"?link("pilot",d.seePlan):link("planning")}</div><div>${info([[v.preparation,q.prepare],[v.configure,q.configure],[v.fit,z.acceptance]])}${links(k==="measure"?["planning","evaluation"]:["evaluation","technical"])}</div></section>
 ${see([g.page,...(related[k]||[]),"platform","services"],u.further)}`
 }
 
 
 const select=(key,label,options,selected="all")=>`<label for="${key}">${txt(label)}<select id="${key}" name="${key}">${options.map(([k,s])=>`<option value="${enc(k)}"${k===selected?" selected":""}>${enc(s)}</option>`).join("")}</select></label>`
 const directory=software=>{
-const groupsHere=software?groups:practices
-const filters=select("audience",u.filter,[["all",u.all],...audiences.map(k=>[k,title(k)])])+select("area",software?u.familyFilter:u.serviceNav,[["all",software?u.allAreas:d.serviceAll],...groupsHere.map(g=>[g.id,u[software?g.id:g.label]])])+(software?select("mode",d.engagement,[["all",d.any],["demo",d.demo],["consult",d.consult]]):"")
-return mast(null,software?u.suiteTitle:u.serviceHeading,software?u.productIntro:u.serviceLead,software?links(["platform","evaluation"]):"")+`<div class="wrap pad directory">${software?p(d.eligibility):""}<form class="filters">${filters}<button class="reset" type="reset">${txt(u.clearFilter)}</button></form><div class="counter" aria-live="polite">${txt(u.countLabel)} · <output>${software?products.length:services.length}</output></div>${groupsHere.map(g=>`<section class="collection" id="${software?"area-"+g.id:g.id}" data-group="${g.id}">${software?'<h2>'+link(g.page)+'</h2>':h2(u[g.label])+p(u[g.intro])}${listing(g.items)}</section>`).join("")}</div>`+(software?see(["pilot","technical","planning"]):block(u.fieldExamples,u.sampleCase.map((s,i)=>`<details class="faq"><summary>${txt(s.title)}</summary>${p(s.question)}<ol>${s.steps.map(t=>el("li",t)).join("")}</ol>${link(i?"coordination":"claims")}</details>`).join("")))+close()
+const groupsHere=software?groups:map.disciplines
+const filters=select("audience",u.filter,[["all",u.all],...audiences.map(k=>[k,title(k)])])+select("area",software?u.familyFilter:u.serviceNav,[["all",software?u.allAreas:d.serviceAll],...groupsHere.map(g=>[g.id,software?u[g.id]:d.discipline[g.id]])])+(software?select("mode",d.engagement,[["all",d.any],["demo",d.demo],["consult",d.consult]]):"")
+return mast(null,software?u.suiteTitle:u.serviceHeading,software?u.productIntro:u.serviceLead,software?links(["platform","evaluation"]):"")+`<div class="wrap pad directory">${software?p(d.eligibility):""}<form class="filters">${filters}<button class="reset" type="reset">${txt(u.clearFilter)}</button></form><div class="counter" aria-live="polite">${txt(u.countLabel)} · <output>${software?products.length:services.length}</output></div>${groupsHere.map(g=>`<section class="collection" id="${software?"area-"+g.id:g.id}" data-group="${g.id}">${software?(g.id==="care"?sub(d.separate):"")+'<h2>'+link(g.page)+'</h2>'+(["intelligence","data"].includes(g.id)?p(d.family[g.id].lead):""):h2(d.discipline[g.id])}${listing(g.items)}</section>`).join("")}</div>`+(software?see(["pilot","technical","planning"]):block(u.fieldExamples,u.sampleCase.map((s,i)=>`<details class="faq"><summary>${txt(s.title)}</summary>${p(s.question)}<ol>${s.steps.map(t=>el("li",t)).join("")}</ol>${link(i?"coordination":"claims")}</details>`).join("")))+close()
 }
 const service=k=>{
-const z=x[k],s=d.service[k],g=practice(k)
-return mast("services",z.label,z.lead,ask(k))+article([[d.start,"","<ul>"+s.triggers.map(t=>el("li",t)).join("")+"</ul>"],...z.points,[v.delivery,z.delivery],[d.systems,s.tech],[v.howWork,v.engagementModels[g.id]],[v.illustration,z.take]],u[g.label],a("services",u.seeAll,"link",g.id),ask(k))+see([map.serviceProducts[k],...(related[k]||[]),...g.items],u.moreProducts)
+const z=x[k],s=d.service[k],g=map.disciplines.find(row=>row.items.includes(k))
+return mast("services",z.label,z.lead,ask(k))+article([[d.start,"","<ul>"+s.triggers.map(t=>el("li",t)).join("")+"</ul>"],...z.points,[v.delivery,z.delivery],[d.systems,s.tech],[s.model,s.deliveryMode],[d.accept,s.signoff],[v.illustration,z.take ]],d.discipline[g.id],a("services",u.seeAll,"link",g.id),ask(k))+see([map.serviceProducts[k],...(related[k]||[]),...g.items,"planning","evaluation"],u.moreProducts)
 }
 const buyer=k=>{
  const z=x[k],m=markets[k],key=m.example,priority=k==="agencies"?"gulf":regions[0]
  const notes=z.points.map(([h,b],i)=>[h,b,links(m.focus[i])])
- return mast("audiences",z.label,z.lead,'<div class="actions">'+ask("demo")+ask("services")+'</div>')+article([...notes,[u.questions,z.take]],u.needs,links([priority,"pilot"]))+columns(u.projectExample,[[u[key+"ExampleTitle"],u[key+"ExampleBody"]]],d.scope,links(m.links))+see(map.serviceUse[k].slice(0,3),v.relatedServices)+close()
+ notes.push([d.programs,d.journey[k],links(k==="agencies"?["gulf","gulfBrief"]:k==="payers"?(ar?["gulf","gulfBrief","us"]:["us","hedisBrief","cmsBrief"]):[priority,"gulfBrief"])])
+ return mast("audiences",z.label,z.lead,'<div class="actions">'+ask("demo")+ask("services")+'</div>')+article([...notes,[u.questions,z.take]],u.needs,links(["evaluation","pilot"]))+columns(u.projectExample,[[u[key+"ExampleTitle"],u[key+"ExampleBody"]]],v.illustration,links(m.links))+see(k==="payers"?["value","analytics","integration"]:k==="providers"?["clinicalSystems","integration","support"]:["governance","strategy","rollout"],v.relatedServices)+close()
 }
 const destinations={hedisBrief:["measure","programme","us"],cmsBrief:["authorization","integration","us"],gulfBrief:["gulf","programme","validation"],careers:["company","platform","services"],pilot:["technical","partner","controls"],partner:["pilot","evaluation","company"],evaluation:["products","pilot","technical"],technical:["platform","specifications","controls"]}
 const page=k=>{
  const r=d.pages[k],source=sources[k]
- return mast(source?"resources":["partner","careers"].includes(k)?"company":"products",r.title,r.lead,source?sub("Norwyn Health · "+d.date):ask("contact"))+article(r.parts,u.index,"",source?`<section class="note">${h3(d.source)}<a class="link" href="${source[1]}" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">${enc(source[0])}</bdi>${arrow}</a></section>`:"")+see(destinations[k])
+ return mast(source?"resources":["partner","careers"].includes(k)?"company":"products",r.title,r.lead,source?sub("Norwyn Health · "+d.date):k==="partner"?a("contact",d.getStarted,"btn","partnership"):ask("contact"))+article(r.parts,u.index,"",source?`<section class="note">${h3(d.source)}<a class="link" href="${source[1]}" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">${enc(source[0])}</bdi>${arrow}</a></section>`:"")+see(destinations[k])
 }
 const contact=()=>{
 const topic=anchor.startsWith("interest-")?anchor.slice(9):anchor==="request-a-demo"?"demo":"general"
 const selected=map.retired[topic]||topic
-const mode=selected==="services"||services.includes(selected)?"service":selected==="demo"||products.includes(selected)?"product":"general"
+const mode=anchor==="partnership"?"partner":selected==="services"||services.includes(selected)?"service":selected==="demo"||products.includes(selected)?"product":"general"
 const f=c.contact
 return mast(null,v.contactTitle,v.contactIntro)+`<div class="wrap split"><div>${h2(u.selectTopic)}${p(f.preview)}${p(f.hint)}${link("privacy")}</div>
-<div><form id="inquiry" class="inquiry" autocomplete="off" novalidate><div class="wide">${select("kind",u.serviceMode,[["general",u.contactTab],["product",u.productChoice],["service",u.serviceChoice]],mode)}</div>
+<div><form id="inquiry" class="inquiry" autocomplete="off" novalidate><div class="wide">${select("kind",u.serviceMode,[["general",u.contactTab],["product",u.productChoice],["service",u.serviceChoice],["partner",d.partnership]],mode)}</div>
 <div class="wide" id="product-topic" ${mode==="product"?"":"hidden"}>${select("targetProduct",u.product,[["demo",u.general],...products.map(k=>[k,name(k)])],selected)}</div>
 <div class="wide" id="service-topic" ${mode==="service"?"":"hidden"}>${select("targetService",u.service,[["services",u.serviceGeneral],...services.map(k=>[k,title(k)])],selected)}</div>
 <p class="wide" id="topic-help" aria-live="polite"></p>
@@ -117,7 +124,7 @@ function main(){
  if(f)return family(f)
  if(id in d.pages)return page(id)
  if(audiences.includes(id))return buyer(id)
- if(id==="audiences")return mast(null)+block(v.role,listing(audiences))+see(regions,v.allRegions)+close()
+ if(id==="audiences")return mast(null)+block(v.role,listing(audiences))+columns(d.route,audiences.map(k=>[title(k),x[k].take]),"",links(["products","services"]))+see(regions,v.allRegions)+close()
  if(id==="company")return mast(null,v.companyTitle,v.aboutLead,ask("contact"))+columns(v.howWork,x.company.points,x.company.take,links(["platform","services"]))+columns(d.teamTitle,d.team,"",links(["partner","careers"]))+see(regions,v.allRegions)+see(["controls","pilot","planning"])+close()
  if(id==="contact")return contact()
  if(id==="us"||id==="gulf"){
@@ -126,7 +133,7 @@ function main(){
  }
  if(id==="resources")return mast(null)+articleGroups.map(g=>block(g.id==="regulatory"?d.regulatory:u[g.id],listing(g.items),"area-"+g.id)).join("")
  if(id==="updates")return mast("products")+familiesList(true)+see(["planning","technical","controls"])
- if(id==="planning")return mast("products")+block(c.questions,c.faq.slice(0,6).map(({q,answer})=>`<details class="faq"><summary>${txt(q)}</summary>${p(answer)}</details>`).join(""))+see(["pilot","technical","ehr"])
+ if(id==="planning")return mast("products")+article(d.implementation.map(([h,b],i)=>[h,b,link(d.implementationLinks[i])]),d.steps,link("pilot",d.seePlan))+block(c.questions,c.faq.slice(0,6).map(({q,answer})=>`<details class="faq"><summary>${txt(q)}</summary>${p(answer)}</details>`).join(""))+see(["pilot","technical","ehr"])
  if(id==="controls")return mast("company")+columns(d.advisory,d.trust,d.trustIntro,link("security"))+article(c.essays.map(e=>[e.heading,e.body]),c.built,p(c.techLead))+see(["technical","specifications","privacy"])
  if(id==="specifications")return mast("products",c.specs.title,c.specs.summary,link("technical"))+c.specs.sections.map(s=>block(s.title,info(s.rows))).join("")+see(["technical","controls","planning"])
  if(id==="clinical")return mast("resources",title(id),desc(id),ask("ehr"))+article(c.chapters.slice(0,4).map((s,i)=>[map.times[["reception","visit","dispense","patient"][i]]+" · "+s.heading,s.body,sub(s.place)]),d.scenario)+see(["ehr","patient","clinicalSystems"])
@@ -148,7 +155,7 @@ const header=`<a class="skip" href="${url(id,"main")}">${txt(c.skip)}</a><header
 </div></header>
 <dialog aria-labelledby="searchTitle"><div class="sectionHead"><h2 id="searchTitle">${txt(u.searchLabel)}</h2><button type="button" aria-label="${enc(u.close)}" class="dismiss">×</button></div><input type="search" dir="auto" id="query" maxlength="140" placeholder="${enc(u.searchInput)}" aria-label="${enc(u.searchLabel)}"><div id="matches" aria-live="polite"></div></dialog>`
 const foot=`<footer><div class="wrap"><div class="sectionHead">${logo}${a(id,c.footer.back,"","top")}</div><nav aria-label="${enc(u.footer)}">${[["audiences",[...audiences,...regions]],["products",["platform",...groups.map(f=>f.page),"updates"]],["services",[]],["resources",articles],["company",["company","controls","careers","partner","contact"]]].map(([key,items])=>`<div>${a(key)}${key==="services"?practices.map(g=>a("services",u[g.label],"",g.id)).join(""):menuList(items)}</div>`).join("")}</nav><p>${txt(c.footer.availability)}</p><div class="fine"><bdi dir="ltr">© 2026 Norwyn Health</bdi>${menuList(Object.keys(c.legal))}</div></div></footer>`
-return {html:header+'<main id="main" tabindex="-1">'+main()+'</main>'+foot,title:id==="home"?c.title:name(id)+" | Norwyn Health",desc:id==="home"?c.description:desc(id),quality,contracts,listing,searchKeys:Object.keys(paths).filter(k=>!["home","error","fallback"].includes(k)).map(k=>({id:k,name:name(k),desc:desc(k),words:[map.synonyms[k],data[other].offering[k]?.label,x[k]?.lead,d.pages[k]?.parts.flat().join(" "),data[other].study.pages[k]?.parts.flat().join(" "),data[other].offering[k]?.desc, ...(d.service[k]?.triggers||[]),d.service[k]?.tech,d.product[k]?.interfaceScope].filter(Boolean).join(" ")}))}
+return {html:header+'<main id="main" tabindex="-1">'+main()+'</main>'+foot,title:id==="home"?c.title:name(id)+" | Norwyn Health",desc:id==="home"?c.description:desc(id),quality,contracts,listing,searchKeys:Object.keys(paths).filter(k=>!["home","error","fallback"].includes(k)).map(k=>({id:k,name:name(k),desc:desc(k),words:[map.synonyms[k],data[other].offering[k]?.label,x[k]?.lead,d.pages[k]?.parts.flat().join(" "),data[other].study.pages[k]?.parts.flat().join(" "),data[other].offering[k]?.desc, ...(d.service[k]?.triggers||[]),d.service[k]?.tech,d.product[k]?.interfaceScope,d.product[k]?.match,d.product[k]?.prepare,d.service[k]?.model,k==="planning"?d.implementation.flat().join(" "):"",k==="specifications"?c.specs.sections.flatMap(a=>a.rows.flat()).join(" "):""].filter(Boolean).join(" ")}))}
 }
 
 

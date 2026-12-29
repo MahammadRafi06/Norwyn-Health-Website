@@ -20,7 +20,7 @@ function search(items,query){
  }).filter(r=>r.score).sort((a,b)=>b.score-a.score).slice(0,12)
 }
 function allowed(map,key,market,area,mode){
- const product=map.families.find(g=>g.items.includes(key)),group=product||map.practices.find(g=>g.items.includes(key))
+ const product=map.families.find(g=>g.items.includes(key)),group=product||map.disciplines.find(g=>g.items.includes(key))
  if(!group)return false
  if(market!=="all"&&!(product?map.productUse:map.serviceUse)[market]?.includes(key))return false
  if(area!=="all"&&group.id!==area)return false
@@ -110,9 +110,18 @@ function startReview(model,start){
    function help(){
     $("#product-topic").hidden=kind.value!=="product"
     $("#service-topic").hidden=kind.value!=="service"
-    $("#topic-help").textContent=kind.value==="service"?u.serviceAsk:kind.value==="product"?m.consultations.includes(product.value)?u.salesAsk:u.formIntro:u.contactLead
+    const d=c.study
+    const prompt=kind.value==="partner"?d.partnershipHint:
+      kind.value==="service"?d.service[service.value]?.model||u.serviceAsk:
+      kind.value==="product"?d.product[product.value]?.question||u.formIntro:u.contactLead
+    const context=kind.value==="service"&&d.service[service.value]?d.service[service.value].deliveryMode:
+      kind.value==="product"&&d.product[product.value]?d.product[product.value].prepare:""
+    const hint=$("#topic-help")
+    hint.textContent=prompt+(context?" "+context:"")
+    const choice=kind.value==="product"?"interest-"+product.value:kind.value==="service"?"interest-"+service.value:kind.value==="partner"?"partnership":"contact"
+    $(".lang").setAttribute("href","#"+(lang==="en"?"/ar":"")+m.paths.contact+"#"+(choice==="interest-demo"?"request-a-demo":choice))
    }
-   kind.onchange=help;product.onchange=help;help()
+   kind.onchange=help;product.onchange=help;service.onchange=help;help()
    form.onsubmit=e=>{
     e.preventDefault()
     const fields=[]

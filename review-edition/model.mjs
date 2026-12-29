@@ -1,3 +1,4 @@
+import { applyEditorial } from "./editorial.mjs"
 function buildModel(en,ar,map) {
   const data={en,ar}
   const {paths,practices,serviceProducts,synonyms,families}=map
@@ -235,7 +236,7 @@ technical|Proof of a result|توثيق النتيجة|Select one reported rate. 
   map.sources=sources
   map.serviceUse=Object.fromEntries(Object.entries(audienceServices).map(([id,s])=>[id,s.split(" ")]))
   map.retired=retired
-  return {data,map}
+  return applyEditorial(data,map)
 }
 
 export { buildModel }
