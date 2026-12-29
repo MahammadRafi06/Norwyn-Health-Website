@@ -2,32 +2,41 @@
 :root {
   --nh-field: url(/photos/field.svg);
 }
-.nh-hero,
 .nh-product {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background: linear-gradient(112deg, var(--faint) 18%, var(--wash) 48%, var(--sky));
 }
-[dir="rtl"] :is(.nh-hero, .nh-product) {
+[dir="rtl"] .nh-product {
   background: linear-gradient(-112deg, var(--faint) 18%, var(--wash) 48%, var(--sky));
 }
+.nh-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--dark);
+}
+/* Keep the conversation clear of the copy. Mirror only the scenery in Arabic. */
 .nh-drawing {
   position: absolute;
   z-index: -1;
-  inset-block: 0;
-  inset-inline-end: 0;
-  width: min(51%, 913px);
-  background: var(--nh-field) left center / cover no-repeat;
-  mask-image: linear-gradient(to right, transparent 7%, #000 33%);
+  inset: 0;
+  background:
+    linear-gradient(90deg, #052e2df7 0%, #052e2dde 29%, #052e2dbd 44%, #052e2d00 57%),
+    url(/photos/park-care.svg) 59% 6% / cover no-repeat;
 }
 [dir="rtl"] .nh-drawing {
   transform: scaleX(-1);
 }
+.nh-hero > .wrap {
+  display: grid;
+  align-items: center;
+  min-height: clamp(480px, 42vw, 805px);
+  inline-size: min(1560px, 100% - 2 * var(--gutter));
+}
 .nh-copy {
-  position: relative;
-  padding-block: clamp(65px, 6.6vw, 128px) clamp(78px, 7.2vw, 138px);
-  max-width: 65%;
+  padding-block: clamp(42px, 4vw, 70px);
+  max-width: min(46vw, 780px);
 }
 .nh-markets,
 .nh-actions,
@@ -65,9 +74,10 @@
   text-decoration: underline;
 }
 .nh-hero h1.nh-display {
-  margin-block: 30px 25px;
-  font-size: clamp(2.7rem, 4.67vw, 5.05rem);
-  line-height: 1.07;
+  margin-block: 24px 22px;
+  font-size: min(3.95vw, 4.18rem);
+  line-height: 1.1;
+  text-wrap: initial;
 }
 html[lang="en"] .nh-display {
   font-family: "Source Serif 4", serif;
@@ -80,8 +90,8 @@ html[lang="en"] .nh-display {
   color: var(--blue);
 }
 html[lang="ar"] .nh-hero h1.nh-display {
-  font-size: clamp(2.15rem, 3.5vw, 4.2rem);
-  line-height: 1.45;
+  font-size: min(2.9vw, 3.15rem);
+  line-height: 1.52;
   margin-block: 20px 15px;
 }
 .nh-copy > p,
@@ -128,16 +138,48 @@ html[lang="ar"] .nh-product-grid > div > p {
   display: block;
   color: inherit;
 }
-.nh-copy .button.primary {
-  background: var(--spruce);
-  color: white;
-}
-.nh-copy .button.primary:hover {
-  background: var(--dark);
-}
 .nh-hero .nh-actions {
   justify-content: flex-start;
   position: static;
+}
+@media screen {
+  .nh-hero :is(h1, p) {
+    color: white;
+  }
+  .nh-hero h1 span,
+  .nh-hero .nh-markets a,
+  .nh-hero .nh-markets .glyph {
+    color: var(--mint);
+  }
+  .nh-copy > p {
+    max-width: min(39vw, 625px);
+    text-wrap: pretty;
+  }
+  .nh-copy .button.primary {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: var(--dark);
+  }
+  .nh-copy .nh-actions .button.nh-outline {
+    background: #052e2d52;
+    border-color: #ffffffce;
+    color: white;
+  }
+  .nh-copy .nh-actions .button:hover {
+    color: var(--dark);
+    background: white;
+    border-color: white;
+  }
+  .nh-copy a:focus-visible {
+    outline-color: white;
+  }
+}
+@media screen and (min-width: 2070px) {
+  .nh-drawing {
+    max-width: 2070px;
+    margin-inline: auto;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 94%, transparent);
+  }
 }
 .nh-families,
 .nh-practices,
@@ -642,14 +684,12 @@ html[lang="ar"] .nh-actions .button {
   }
 }
 @media (max-width: 1130px) {
-  .nh-copy {
-    max-width: 68%;
+  .nh-hero > .wrap {
+    min-height: 430px;
   }
-  .nh-hero h1.nh-display {
-    font-size: clamp(2.32rem, 4.8vw, 3.65rem);
-  }
-  .nh-copy > p {
-    max-width: 50vw;
+  .nh-hero .nh-copy > p {
+    max-width: 42vw;
+    font-size: 1rem;
   }
   .nh-groups {
     gap: 15px;
@@ -691,6 +731,20 @@ html[lang="ar"] .nh-actions .button {
   }
 }
 @media (max-width: 965px) {
+  .nh-hero > .wrap {
+    min-height: 390px;
+  }
+  .nh-copy {
+    max-width: 48vw;
+    padding-block: 34px;
+  }
+  .nh-hero h1.nh-display {
+    margin-block: 18px 15px;
+  }
+  .nh-hero .nh-actions {
+    gap: 9px;
+    margin-top: 24px;
+  }
   .nh-architecture ol,
   .nh-groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -710,8 +764,11 @@ html[lang="ar"] .nh-actions .button {
     grid-template-columns: 1fr 1fr;
     gap: 28px;
   }
-  .nh-hero .nh-actions .button {
-    padding-inline: 15px;
+  .nh-hero .nh-actions .button,
+  html[lang="ar"] .nh-hero .nh-actions .button {
+    padding-inline: 10px;
+    gap: 6px;
+    font-size: 0.87rem;
   }
   .nh-practices {
     gap: 30px;
@@ -730,30 +787,29 @@ html[lang="ar"] .nh-actions .button {
   :root {
     --pad: 52px;
   }
-  .nh-hero {
-    --art: clamp(158px, 42vw, 240px);
+  .nh-hero > .wrap {
+    min-height: 0;
   }
   .nh-copy {
     max-width: none;
-    padding-block: 37px calc(var(--art) + 20px);
+    padding-block: 4px 36px;
   }
   .nh-drawing {
-    width: 100%;
-    inset-block: auto 0;
-    height: calc(var(--art) + 8px);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 33%);
-    background-position: 50% 49%;
+    position: relative;
+    height: min(65vw, 375px);
+    background: url(/photos/park-care.svg) right 5% / cover no-repeat;
+    mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
   }
   .nh-hero h1.nh-display {
-    font-size: clamp(1.85rem, 7.15vw, 3.35rem);
-    margin-block: 22px 16px;
+    font-size: min(7.95vw, 3.35rem);
+    margin-block: 16px 14px;
     line-height: 1.13;
   }
   html[lang="ar"] .nh-hero h1.nh-display {
-    font-size: clamp(1.63rem, 6.02vw, 2.82rem);
-    margin-block: 17px 10px;
+    font-size: min(5.9vw, 2.6rem);
+    margin-block: 12px 10px;
   }
-  .nh-copy > p,
+  .nh-hero .nh-copy > p,
   .nh-product-grid > div > p,
   html[lang="ar"] .nh-copy > p,
   html[lang="ar"] .nh-product-grid > div > p {
