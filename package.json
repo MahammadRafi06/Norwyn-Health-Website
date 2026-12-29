@@ -7,6 +7,8 @@
     "node": ">=24.24.0 <25"
   },
   "scripts": {
+    "review:html": "node review-edition/build.mjs",
+    "review:verify": "node review-edition/build.mjs --verify",
     "dev": "next dev",
     "build": "next build",
     "start": "node scripts/serve.mjs",

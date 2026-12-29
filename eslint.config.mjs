@@ -17,7 +17,7 @@ export default defineConfig([
   ]),
   js.configs.recommended,
   { files: ["**/*.mjs"], languageOptions: { globals: globals.node } },
-  { files: ["scripts/review.mjs"], languageOptions: { globals: globals.browser } },
+  { files: ["scripts/review.mjs", "review-edition/navigation.mjs"], languageOptions: { globals: globals.browser } },
   { files: ["**/*.{ts,tsx}"], extends: [ts.configs.recommended] },
   {
     files: ["src/**/*.{ts,tsx}", "scripts/offline/*.tsx"],
