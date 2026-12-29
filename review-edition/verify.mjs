@@ -2,20 +2,35 @@ import { render } from "./view.mjs"
 import { resolve, search, allowed } from "./navigation.mjs"
 function verify(model){
  const {paths,redirects,consultations,productUse,serviceUse,sources}=model.map
- const results={pages:0,links:0,redirects:0,checks:0,documents:0}
+ const results={pages:0,links:0,redirects:0,checks:0,documents:0,illustrated:0,placements:0}
  const failures=[]
  const check=(flag,message)=>{results.checks++;if(!flag)failures.push(message)}
  const allowedExternal=Object.values(sources).map(x=>x[1])
  const all={}
+ const {topics,pictures}=model.photography
+ for(const [key,pic] of Object.entries(pictures)){
+  check(pic.en && /[\u0621-\u064a]/.test(pic.ar),key+" image descriptions")
+  check(pic.src.startsWith("data:image/webp;base64,UklGR"),key+" embedded photo")
+ }
+ const skipImages=new Set(["contact","updates","specifications","privacy","terms","accessibility","openSource","security","fallback","error"])
  for(const lang of ["en","ar"]){
   for(const [id,path] of Object.entries(paths)){
    const page=render(model,lang,id)
    all[lang+"/"+id]=page
    results.pages++
-   const output=page.html
+   const output=page.html.replace(/src="data:image\/webp;base64,[A-Za-z0-9+/=]+"/g,'src="[embedded WebP]"')
    check(!/undefined|\[object Object\]|NaN|Offline Preview|Product Vision|NorwynOne Admin|Alpha · Admin/.test(output),id+" unresolved")
    check((output.match(/<h1[ >]/g)||[]).length===1,id+" heading")
    check(!!page.title&&!!page.desc,id+" metadata")
+   const photos=[...output.matchAll(/data-scene="([a-z]+)"><img ([^>]+)>/g)]
+   if(photos.length)results.illustrated++
+   results.placements+=photos.length
+   check(photos.length===(skipImages.has(id)?0:id==="home"?5:id==="clinical"?4:1),lang+" "+id+" image count")
+   if(photos.length)check(photos[0][1]===topics[id],id+" topic image")
+   for(const [,key,attributes] of photos){
+    check(attributes.includes('src="[embedded WebP]"'),id+" offline image")
+    check(attributes.includes('alt="'+pictures[key][lang]+'"')||(id==="home"&&attributes.includes('alt=""')),id+" localized photo description")
+   }
    const ids=[...output.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
    check(new Set(ids).size===ids.length,id+" duplicate id")
    check(resolve(model,lang,"#"+(lang==="ar"?"/ar":"")+path).id===id,"bad route "+path)

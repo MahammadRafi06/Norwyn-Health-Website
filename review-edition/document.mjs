@@ -3,6 +3,11 @@ function reviewHTML(model,lang,style,license,script,base=""){
  const root=render(model,lang,"home")
  const escape=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
  const json=obj=>JSON.stringify(obj).replaceAll("<","\\u003c")
+ // Each photograph is embedded once. The static home page already contains its own images.
+ const bundle=structuredClone(model)
+ for(const [,key] of root.html.matchAll(/data-scene="([a-z]+)"/g)){
+  delete bundle.photography.pictures[key].src
+ }
  const rtl=lang==="ar"
  const metadata=base?`<link rel="canonical" href="${escape(base+(rtl?"/ar/":"/"))}"><link rel="alternate" hreflang="ar" href="${escape(base+"/ar/")}"><link rel="alternate" hreflang="en" href="${escape(base+"/")}"><meta property="og:site_name" content="Norwyn Health"><meta property="og:title" content="${escape(root.title)}"><meta property="og:description" content="${escape(root.desc)}"><meta property="og:locale" content="${rtl?"ar_AE":"en_US"}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="${escape(base+"/share-"+lang+".png")}"><script type="application/ld+json">${json({"@context":"https://schema.org","@type":"Organization",name:"Norwyn Health",url:base,logo:base+"/mark.svg"})}</script>`:'<meta name="robots" content="noindex,nofollow">'
  return `<!doctype html>
@@ -14,11 +19,15 @@ ${metadata}
 <style>${style}</style>
 <script type="text/plain" id="font-notices">${license.replaceAll("</","<\\/")}</script></head>
 <body><div id="site">${root.html}</div><noscript>${rtl?"فعّلوا JavaScript لتصفّح جميع الصفحات.":"Enable JavaScript to explore all pages in this file."}</noscript>
-<script id="data" type="application/json">${json(model)}</script>
+<script id="data" type="application/json">${json(bundle)}</script>
 <script id="navigation">
 "use strict"
 ${script.replaceAll("</script","<\\/script")}
-startReview(JSON.parse(document.getElementById("data").textContent),"${lang}")
+const siteData=JSON.parse(document.getElementById("data").textContent)
+for(const scene of document.querySelectorAll("#site [data-scene]")){
+ siteData.photography.pictures[scene.dataset.scene].src=scene.querySelector("img").getAttribute("src")
+}
+startReview(siteData,"${lang}")
 </script></body></html>
 `
 }

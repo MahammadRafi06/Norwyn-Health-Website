@@ -21,7 +21,11 @@ Open either file in a browser. To jump to a page, append a path such as `#/produ
 | 9 | Explain design partnerships | Design Partnerships sets out eligibility, weekly participation, responsibilities, proposed six-week milestones, and the decision to proceed or stop. Its dedicated inquiry option survives a language switch. |
 | 10 | Make integration requirements concrete | The Technical Evaluation Guide and 20 briefs in each language address inputs, fields, interface scope, record matching, exceptions, controls, and acceptance. The data example accounts separately for 983 accepted, 12 rejected, and five missing records out of 1,000 expected. |
 
-## Verification
+## Photography follow-up
+
+The next visual pass kept the bilingual wording, colors, typography, and the original stylesheet intact and appended layout rules for photographs. It added 22 illustrative images from the website project, with the same visual selection in both languages. Images appear on 70 pages in each language, including every product and IT service. The interactive comparison moved below Who We Serve on the home page. All screenshots and product captures still require separate approval.
+
+## Verification of the content pass
 
 - Run `npm run review:verify` from the repository root to check the generated files, page coverage, internal destinations, 94 legacy route mappings, examples, and product and service content. This command also compares the saved output to a fresh build.
 - Compared the main content of all 80 English and 80 Arabic routes with the baseline. All 160 changed. The complete embedded stylesheet, including fonts, colors, and artwork, matched the baseline byte for byte.

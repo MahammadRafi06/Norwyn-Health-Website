@@ -32,11 +32,23 @@ const practice=k=>practices.find(g=>g.items.includes(k))
 const pathTitle=k=>consultations.includes(k)?d.consult:d.demo
 const ask=k=>a("contact",k==="services"||services.includes(k)?u.serviceAction:consultations.includes(k)?u.salesAction:k==="contact"?u.contact:c.demo,"btn",k==="contact"?"contact":k==="demo"?"request-a-demo":"interest-"+k)
 const breadcrumb=parent=>`<nav class="crumb" aria-label="${enc(u.navPath)}">${a("home")}${parent?[parent].flat().map(k=>arrow+a(k)).join(""):""}</nav>`
-const mast=(parent,head=title(id),lead=desc(id),extra="")=>`<header class="mast"><div class="wrap">${breadcrumb(parent)}${el("h1",head)}${p(lead)}${extra}</div></header>`
+const {topics,pictures}=model.photography
+const photo=(key,style="feature",priority=false)=>{
+ const image=pictures[key]
+ if(!image)throw Error("Missing photo for "+id)
+ const alt=style==="teaser"?"":image[lang]
+ return `<span class="scene ${style}" data-scene="${key}"><img width="${image.width}" height="${image.height}" alt="${enc(alt)}" ${priority?'fetchpriority="high"':'loading="lazy"'} decoding="async" src="${image.src}"></span>`
+}
+const mast=(parent,head=title(id),lead=desc(id),extra="")=>{
+ const text=breadcrumb(parent)+el("h1",head)+p(lead)+extra
+ const scene=topics[id]
+ if(!scene)return `<header class="mast"><div class="wrap">${text}</div></header>`
+ return `<header class="mast illustrated"><div class="wrap"><div class="mast-copy">${text}</div>${photo(scene,"feature",true)}</div></header>`
+}
 const columns=(heading,items,lead="",more="")=>`<section class="wrap split"><div>${h2(heading)}${p(lead)}${more}</div><div class="notes">${items.map(([h,b],i)=>`<section><span class="num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span>${h3(h)}${p(b)}</section>`).join("")}</div></section>`
 const info=rows=>`<dl>${rows.map(([term,body])=>`<div>${el("dt",term)}${el("dd",body)}</div>`).join("")}</dl>`
 const listing=(keys,compact=false)=>`<div class="list">${keys.map(k=>`<a href="${url(k)}" data-key="${k}"><div>${h3(x[k]?.product&&!ar?name(k):title(k))}${x[k]?.product&&ar?el("small",x[k].product):""}${x[k]?.product?el("small",pathTitle(k)):sources[k]?el("small",d.date):""}</div>${compact?"":p(desc(k))}${arrow}</a>`).join("")}</div>`
-const see=(keys,heading=d.learn)=>`<section class="more"><div class="wrap"><div class="sectionHead">${h2(heading)}${heading===u.insightHeading?link("resources",u.allResources):""}</div><div class="cards">${[...new Set(keys.map(k=>map.retired[k]||k))].filter(k=>paths[k]&&k!==id).slice(0,3).map(k=>`<a href="${url(k)}">${sources[k]?sub(d.date):""}${h3(name(k))}${p(desc(k))}${arrow}</a>`).join("")}</div></div></section>`
+const see=(keys,heading=d.learn)=>`<section class="more"><div class="wrap"><div class="sectionHead">${h2(heading)}${heading===u.insightHeading?link("resources",u.allResources):""}</div><div class="cards${id==="home"&&heading===u.insightHeading?" stories":""}">${[...new Set(keys.map(k=>map.retired[k]||k))].filter(k=>paths[k]&&k!==id).slice(0,3).map(k=>`<a href="${url(k)}">${id==="home"&&heading===u.insightHeading?photo(topics[k],"teaser"):""}${sources[k]?sub(d.date):""}${h3(name(k))}${p(desc(k))}${arrow}</a>`).join("")}</div></div></section>`
 const close=()=>`<section class="closing"><div class="wrap"><div>${h2(v.cta)}${p(v.ctaText)}</div><div class="actions">${ask("contact")}${link("pilot",d.seePlan)}</div></div></section>`
 const familiesList=(full=false)=>`<section class="wrap pad families"><div class="sectionHead">${h2(u.productHeading)}${link("products",u.exploreAll)}</div><div class="cards">${groups.map(g=>`<div><a href="${url(g.page)}">${pic(g.i)}${h3(u[g.id])}${p(v.familyNotes[g.i])}${arrow}</a>${full?g.items.map(k=>a(k)).join(""):""}</div>`).join("")}</div>${link("platform",v.viewPlatform)}</section>`
 const quality=(rev=state.rev!==false)=>{
@@ -48,11 +60,12 @@ const contracts=()=>{
  return `<section class="contract" id="settlement"><div class="wrap split"><div>${sub(v.illustration)}${h2(v.proofTitle)}${p(v.proofText)}${p(v.termsLead)}${link(id==="contracts"?"settlementGuide":"contracts")}</div><div class="settle"><div class="tabs" role="group" aria-label="${v.versions}">${[v.first,v.second].map((s,i)=>`<button type="button" data-correct="${i}" aria-pressed="${i===+revised}">${txt(s)}</button>`).join("")}</div><div aria-live="polite" aria-atomic="true">${info([[v.budget,money(budget)],[v.actual,money(spent)],[v.savings,money(savings)],[v.rate,String(rate)+(ar?"٪":"%")],[v.payout,money(payment)]])}${p(revised?v.explainB:v.explainA)}</div></div></div></section>`
 }
 const standards=()=>`<section class="standards"><div class="wrap split"><div>${h2(d.standards)}${p(d.standardsBody)}${link("controls")}</div>${info([[d.clinicalStandard,"FHIR R4 · HL7 v2"],[d.transactions,"X12 · 834, 837, 835"],[d.measures,"CQL · MeasureReport"],[d.terminology,"LOINC · SNOMED CT"]])}</div></section>`
-const home=()=>`<section class="hero"><div class="wrap"><div class="intro">${regionLinks()}<h1>${txt(v.heroA)} <span>${txt(v.heroB)}</span></h1>${p(v.heroText)}<div class="actions">${a("products",v.products,"btn")}${a("services",v.services,"btn outline")}</div></div>${quality()}</div></section>
+const home=()=>`<section class="hero welcome"><div class="wrap"><div class="intro">${regionLinks()}<h1>${txt(v.heroA)} <span>${txt(v.heroB)}</span></h1>${p(v.heroText)}<div class="actions">${a("products",v.products,"btn")}${a("services",v.services,"btn outline")}</div></div>${photo(topics.home,"feature",true)}</div></section>
 <section class="wrap divisions" aria-label="${d.both}">${["platform","services"].map((k,i)=>`<a href="${url(k)}">${pic(i?4:2)}<div>${h2(d[k])}${p(d[k+"Body"])}</div>${arrow}</a>`).join("")}</section>
 <section class="band"><div class="wrap">${h2(u.audiences)}${audiences.map(k=>link(k)).join("")}</div></section>
+<section class="wrap split intro-example"><div>${sub(u.measureDemo.eyebrow)}${h2(u.measureDemo.heading)}${p(u.measureDemo.body)}${link("measure")}</div>${quality()}</section>
 ${familiesList()}${contracts()}
-<section class="wrap split"><div>${sub(v.engage)}${h2(v.servicesTitle)}${p(u.serviceIntro)}${link("services",u.seeAll)}</div><div class="stack">${practices.map(g=>`<a href="${url("services",g.id)}">${h3(u[g.label])}${p(u[g.intro])}${arrow}</a>`).join("")}</div></section>
+<section class="wrap split"><div>${sub(v.engage)}${h2(v.servicesTitle)}${p(u.serviceIntro)}${link("services",u.seeAll)}${photo(topics.services,"editorial")}</div><div class="stack">${practices.map(g=>`<a href="${url("services",g.id)}">${h3(u[g.label])}${p(u[g.intro])}${arrow}</a>`).join("")}</div></section>
 ${columns(d.expect,d.principles,"",links(["company","partner"]))}${standards()}${see(regions,v.allRegions)}${see(articles,u.insightHeading)}${close()}`
 const diagram=entries=>`<ol class="flow">${entries.map(([h,b,k],i)=>`<li>${sub("0"+(i+1))}${h3(h)}${p(b)}${k?link(k):""}${i<entries.length-1?arrow:""}</li>`).join("")}</ol>`
 const block=(title,content,key="")=>`<section class="wrap pad"${key?' id="'+key+'"':""}>${h2(title)}${content}</section>`
@@ -69,7 +82,7 @@ const localContext=k=> {
 }
 const product=k=>{
 const z=x[k],q=d.product[k],g=groupOf(k),example=v.workSamples[k]
-return `<header class="hero product"><div class="wrap"><div>${breadcrumb(["products",g.page])}${ar?sub(z.product):""}${el("h1",ar?title(k):z.product)}${p(z.lead)}<div class="actions">${ask(k)}${a(k,d.support,"link","brief")}</div><small class="availability">${txt(d.available)}</small></div><div class="proof">${sub(d.focus)}${h2(q.question)}${info([[d.owner,z.users],[v.inputs,z.source],[v.outputs,z.result]])}</div></div></header>
+return `<header class="hero product"><div class="wrap"><div>${breadcrumb(["products",g.page])}${ar?sub(z.product):""}${el("h1",ar?title(k):z.product)}${p(z.lead)}<div class="actions">${ask(k)}${a(k,d.support,"link","brief")}</div><small class="availability">${txt(d.available)}</small></div><div class="proof">${photo(topics[k],"context",true)}${sub(d.focus)}${h2(q.question)}${info([[d.owner,z.users],[v.inputs,z.source],[v.outputs,z.result]])}</div></div></header>
 <nav class="anchors" aria-label="${v.productNav}"><div class="wrap">${[["benefits",u.functions],["example",v.example],["brief",d.support],["adoption",v.implementation]].map(([key,l])=>a(k,l,"",key)).join("")}</div></nav>
 <div id="benefits">${columns(z.priority,z.points,[q.problem,k==="population"?c.intended:q.evaluationNote].filter(Boolean).join(" "),g.id==="intelligence"||g.id==="data"?link(g.page):"")}</div>
 <div id="example">${k==="contracts"?contracts():`<section class="example"><div class="wrap split"><div>${sub(d.scenario)}${h2(z.caseTitle)}</div><div>${p(z.take)}${example?info(example.rows.map(([val,lab])=>[lab,val]))+p(example.body):""}${ask(k)}</div></div></section>`}</div>
@@ -136,7 +149,7 @@ function main(){
  if(id==="planning")return mast("products")+article(d.implementation.map(([h,b],i)=>[h,b,link(d.implementationLinks[i])]),d.steps,link("pilot",d.seePlan))+block(c.questions,c.faq.slice(0,6).map(({q,answer})=>`<details class="faq"><summary>${txt(q)}</summary>${p(answer)}</details>`).join(""))+see(["pilot","technical","ehr"])
  if(id==="controls")return mast("company")+columns(d.advisory,d.trust,d.trustIntro,link("security"))+article(c.essays.map(e=>[e.heading,e.body]),c.built,p(c.techLead))+see(["technical","specifications","privacy"])
  if(id==="specifications")return mast("products",c.specs.title,c.specs.summary,link("technical"))+c.specs.sections.map(s=>block(s.title,info(s.rows))).join("")+see(["technical","controls","planning"])
- if(id==="clinical")return mast("resources",title(id),desc(id),ask("ehr"))+article(c.chapters.slice(0,4).map((s,i)=>[map.times[["reception","visit","dispense","patient"][i]]+" · "+s.heading,s.body,sub(s.place)]),d.scenario)+see(["ehr","patient","clinicalSystems"])
+ if(id==="clinical")return mast("resources",title(id),desc(id),ask("ehr"))+article(c.chapters.slice(0,4).map((s,i)=>[map.times[["reception","visit","dispense","patient"][i]]+" · "+s.heading,s.body,sub(s.place)+(i?photo(["","chart","dispensing",topics.patient][i],"chapter"):"")]),d.scenario)+see(["ehr","patient","clinicalSystems"])
  if(id==="qualityExample")return mast("resources")+'<div class="wrap split"><div>'+h2(u.measureDemo.heading)+p(u.measureDemo.body)+'</div>'+quality()+'</div>'+columns(d.review,c.qualityRows)+see(["measure","population","rateGuide"])
  if(id in c.legal)return mast(null)+article(c.legal[id].sections.map(s=>[s.heading,s.body]),u.privacy,links(Object.keys(c.legal).filter(k=>k!==id)))
  if(id in x){
