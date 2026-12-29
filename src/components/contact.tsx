@@ -30,7 +30,8 @@ export function Contact({ lang, form: f, labels, modes, sales }: FormProps) {
   const [mode, setMode] = useState<Mode>("contact")
   const [chosen, setChosen] = useState(initial)
   const [errors, setErrors] = useState<Field[]>([])
-  const [success, setSuccess] = useState(false)
+  const [summary, setSummary] = useState<[string, string][] | null>(null)
+  const success = summary !== null
   const receipt = useRef<HTMLDivElement>(null)
   const interest = chosen[mode],
     current = modes[mode]
@@ -53,9 +54,14 @@ export function Contact({ lang, form: f, labels, modes, sales }: FormProps) {
       if (!next) return
       setChosen((prev) => ({ ...prev, [next]: fragment === "request-a-demo" ? "" : topic }))
       setMode(next)
-      setSuccess(false)
+      setSummary(null)
     }
     choose()
+    function clearOnLeave() {
+      setSummary(null)
+      receipt.current?.parentElement?.querySelector("form")?.reset()
+    }
+    window.addEventListener("pagehide", clearOnLeave)
     function onSameTarget(event: MouseEvent) {
       const link = event.target instanceof Element ? event.target.closest("a") : null
       if (link && link.hash && link.hash === location.hash) choose()
@@ -63,6 +69,7 @@ export function Contact({ lang, form: f, labels, modes, sales }: FormProps) {
     document.addEventListener("click", onSameTarget)
     window.addEventListener("hashchange", choose)
     return () => {
+      window.removeEventListener("pagehide", clearOnLeave)
       window.removeEventListener("hashchange", choose)
       document.removeEventListener("click", onSameTarget)
     }
@@ -86,9 +93,18 @@ export function Contact({ lang, form: f, labels, modes, sales }: FormProps) {
       form.querySelector<HTMLElement>("#field-" + invalid[0])?.focus()
       return
     }
-    // Review builds validate locally. No serialized field names, storage, or network requests.
+    // The offline review keeps only a transient, text-only summary. Nothing is submitted.
+    const rows: [string, string][] = []
+    const selection = current.groups.flatMap((group) => group.options).find((o) => o.id === interest)
+    rows.push([labels.topic, selection?.label ?? current.general])
+    for (const id of fields) {
+      const value = form
+        .querySelector<HTMLInputElement | HTMLTextAreaElement>("#field-" + id)!
+        .value.trim()
+      if (value) rows.push([f.fields[id][0], value])
+    }
     form.reset()
-    setSuccess(true)
+    setSummary(rows)
   }
   const [before, after] = f.previewPolicy.split("{notice}")
   return (
@@ -110,7 +126,7 @@ export function Contact({ lang, form: f, labels, modes, sales }: FormProps) {
                 data-mode={key}
                 aria-pressed={mode === key}
                 onClick={() => {
-                  setSuccess(false)
+                  setSummary(null)
                   setMode(key)
                 }}
               >
@@ -213,11 +229,21 @@ export function Contact({ lang, form: f, labels, modes, sales }: FormProps) {
           <div ref={receipt} className="receipt" tabIndex={-1} hidden={!success}>
             <h3>{t(f.confirmation)}</h3>
             <p>{t(f.receiptText)}</p>
+            {summary && (
+              <dl className="nh-summary">
+                {summary.map(([key, value]) => (
+                  <div key={key}>
+                    <dt>{t(key)}</dt>
+                    <dd dir="auto">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             <button
               type="button"
               className="return-form"
               onClick={() => {
-                setSuccess(false)
+                setSummary(null)
                 requestAnimationFrame(() => document.getElementById("field-name")?.focus())
               }}
             >

@@ -1,6 +1,6 @@
 {
-  "title": "Healthcare IT Services and Enterprise Software | Norwyn Health",
-  "description": "Norwyn Health delivers healthcare software, consulting, data analytics, and digital engineering services for payers, providers, and public health agencies.",
+  "title": "Healthcare Software, Consulting & Engineering | Norwyn Health",
+  "description": "Norwyn Health builds software for clinical quality, population health, and financial performance. We also work with health plans and providers to modernize their technology and operations.",
   "skip": "Skip to main content",
   "home": "Norwyn Health, home",
   "legalNav": "Legal and security",
@@ -40,23 +40,23 @@
     }
   ],
   "intended": "NorwynOne Population Health is for population-level quality measurement and care planning. It does not diagnose, predict disease in an individual, or recommend treatment, and it does not replace clinical judgment.",
-  "built": "Deployment and Access Controls",
+  "built": "Data Protection & Governance",
   "essays": [
     {
-      "heading": "Deployment Options",
-      "body": "Run Norwyn Health in your private cloud, in a data center in your country or on premises. Your security team can review the installation in your own environment."
+      "heading": "Deployment & Data Residency",
+      "body": "Your team selects the deployment environment. Options include a private cloud, a local data center, or on-premises infrastructure. The implementation plan defines where records, backups, and logs reside."
     },
     {
-      "heading": "Access to Clinical Records",
-      "body": "The server checks each request against the user’s role and site. Clinic administrators use two-step sign-in and have no routine access to clinical records."
+      "heading": "Access & Accountability",
+      "body": "Clinical access depends on a user’s role and facility. Administrative access is reviewed separately. In a security review, ask to see what a clinical user, an administrator, and a support engineer can each access."
     },
     {
-      "heading": "Change History",
-      "body": "Each change retains the previous version, who made the change and when. Signed visit notes are locked."
+      "heading": "Audit History",
+      "body": "For a clinical record, review who made each change and when. For a quality report, trace a corrected result back to its reporting period, measure version, and source evidence."
     },
     {
-      "heading": "Data Portability",
-      "body": "Norwyn accepts FHIR R4 Bulk Data and can convert configured payer CSV files to FHIR R4. The reporting system produces FHIR MeasureReports."
+      "heading": "Data Exchange & Portability",
+      "body": "The quality workflow accepts FHIR R4 Bulk Data. Payer CSV files require a mapping for each agreed layout. Results are available as FHIR MeasureReport resources. Export scope and retention periods are part of implementation planning."
     }
   ],
   "questions": "Planning Your Implementation",
@@ -102,7 +102,7 @@
       "answer": "Clinicians retain responsibility for diagnosis and treatment. NorwynOne EHR records their decisions. NorwynOne Population Health applies versioned measure definitions to calculate quality results."
     }
   ],
-  "history": "Product Highlights",
+  "history": "Product Guides",
   "contact": {
     "title": "Request a Demo",
     "intro": "Which product would you like to see? We can tailor the demonstration to your clinical, operational, or financial priorities.",
@@ -116,15 +116,15 @@
     "hint": "Leave out patient and member information, record numbers and claim details.",
     "privacy": "We use these details to respond to your request. Read our {notice}.",
     "notice": "privacy notice",
-    "send": "Request a Demo",
-    "confirmation": "Form Checked",
-    "preview": "Use fictional details only. This form checks your entries locally and sends nothing.",
-    "fallback": "This preview cannot deliver inquiries. Open the file in a browser with JavaScript enabled to try the form with fictional details.",
-    "offline": "Contact Form Preview",
-    "again": "Return to the Form",
-    "previewPolicy": "Read how this preview handles information in the {notice}.",
+    "send": "Review Demo Request",
+    "confirmation": "Inquiry Summary",
+    "preview": "Use fictional details for this review. The form works only in your browser.",
+    "fallback": "Open this file in a browser with JavaScript enabled to review the inquiry form. The form does not send messages.",
+    "offline": "Inquiry Form",
+    "again": "Clear & Start Again",
+    "previewPolicy": "Learn how we handle your information in our {notice}.",
     "invalid": "Check the highlighted fields below.",
-    "receiptText": "Your entries passed the form checks and have been cleared. This offline preview did not send a request.",
+    "receiptText": "This summary is for your review. No inquiry has been sent.",
     "required": "Enter your name, work email and organization."
   },
   "footer": {
@@ -141,7 +141,7 @@
       "sections": [
         {
           "heading": "Inquiry Forms",
-          "body": "The form checks entries in your browser and clears them after a successful check. It does not send a message or store a submission. Use fictional details only."
+          "body": "The form prepares an inquiry summary in your browser. It sends nothing and does not save entries to local storage or a server. Clearing the form or leaving the page discards the summary. Use fictional details only."
         },
         {
           "heading": "Information to Leave Out",
@@ -173,7 +173,7 @@
     },
     "accessibility": {
       "title": "Accessibility Statement",
-      "summary": "The site supports keyboard navigation, visible focus and English and Arabic versions of each page. Product screenshots have text summaries in both languages.",
+      "summary": "Each page is available in English and Arabic. The site supports keyboard navigation, visible focus, and text descriptions of the examples.",
       "sections": [
         {
           "heading": "Keyboard Navigation",
@@ -335,9 +335,9 @@
     ["Revised Report", "400 of the same 500 patients met the measure (80%)."],
     ["Follow-Up Review", "The clinics check the remaining 100 records before deciding whom to contact."]
   ],
-  "techLead": "Your organization selects the hosting environment and manages access to its data, encryption keys and backups.",
+  "techLead": "The first questions in a software review are where the data lives, who can access it, and how a decision can be verified. Our deployment planning covers all three.",
   "questionGroups": ["Deployment and Migration", "Integration and Reporting", "Clinical Operations"],
-  "historyLead": "A closer look at quality, population health, and contract analytics from our December product reviews.",
+  "historyLead": "Select a product to review the roles, data requirements, and acceptance criteria for implementation.",
   "specs": {
     "title": "Technical Overview",
     "intro": "Hosting, access controls and data exchange for NorwynOne EHR and NorwynOne Population Health.",
@@ -421,10 +421,10 @@
     "company": "Company",
     "solutions": "Explore Our Products",
     "servicesLink": "Explore Services",
-    "exploreAll": "View All Products",
-    "seeAll": "View All Services",
+    "exploreAll": "All Products",
+    "seeAll": "All Services",
     "allResources": "View All Insights",
-    "allPeople": "Explore All Markets",
+    "allPeople": "Explore All Sectors",
     "home": "Home",
     "index": "On This Page",
     "about": "About Norwyn Health",
@@ -437,97 +437,97 @@
     "reset": "Clear Search",
     "close": "Close",
     "main": "Main navigation",
-    "footer": "Site links",
+    "footer": "Site Navigation",
     "story": "Healthcare Technology and Services",
     "prev": "Previous topic",
     "next": "Next topic",
     "slide": "Show topic",
-    "all": "All Markets",
-    "filter": "Explore by Market",
-    "related": "NorwynOne Products",
-    "further": "Related Topics",
+    "all": "All Organizations",
+    "filter": "Focus by Organization",
+    "related": "Featured Products",
+    "further": "Related Products & Resources",
     "review": "In Practice",
     "prepare": "What to Bring to the Discussion",
-    "questions": "Working with Norwyn",
+    "questions": "Working With Norwyn",
     "check": "Key Considerations",
-    "work": "Our Expertise",
+    "work": "Our Business",
     "scope": "What the Service Covers",
-    "functions": "Product Capabilities",
-    "needs": "Our Solutions",
-    "examples": "Practical Examples",
-    "briefings": "Industry Perspectives",
-    "reference": "Technical References",
-    "care": "Clinical Solutions",
-    "data": "Data and Interoperability",
-    "quality": "Quality and Risk",
-    "productHeading": "NorwynOne Products",
+    "functions": "Capabilities",
+    "needs": "Business Priorities",
+    "examples": "Worked Examples",
+    "briefings": "Executive Briefs",
+    "reference": "Operational Perspectives",
+    "care": "Clinical & Patient Applications",
+    "data": "Data & Interoperability",
+    "quality": "Quality & Risk Adjustment",
+    "productHeading": "NorwynOne Software",
     "serviceHeading": "Healthcare IT Services",
-    "insightHeading": "Insights for Healthcare Leaders",
+    "insightHeading": "Healthcare Perspectives",
     "companyHeading": "About Norwyn Health",
     "companyLink": "More about Norwyn Health",
     "companyIntro": "Healthcare software, technology consulting, and engineering for health plans, providers, and public health agencies.",
-    "audienceIntro": "Technology and consulting for health plans, health systems, and public health agencies.",
-    "productIntro": "Explore the NorwynOne portfolio of healthcare software for clinical care, payer operations, financial management, analytics, and data exchange.",
-    "productShort": "Software for the clinical, operational, and financial priorities of healthcare organizations.",
-    "serviceIntro": "Our consultants and engineers modernize payer platforms, connect clinical systems, and build analytics capabilities on the technology you already use.",
-    "resourceIntro": "Perspectives on clinical quality, healthcare data, and the business of value-based care.",
+    "audienceIntro": "Healthcare software and services for organizations that fund, deliver, and oversee care.",
+    "productIntro": "Explore NorwynOne by area of work, from clinical quality and population health to payment and financial performance.",
+    "productShort": "Explore clinical, financial, and data applications for health plans, provider networks, and public health agencies.",
+    "serviceIntro": "Our teams work alongside yours on claims platforms, clinical applications, and data infrastructure. You can engage us for a single integration or a broader modernization program.",
+    "resourceIntro": "Explore worked examples and field guides for healthcare executives, clinical leaders, and technology teams.",
     "name": "Norwyn Health",
     "organisation": "Organization",
     "product": "Product",
     "service": "Service",
     "guide": "Guide",
-    "security": "Data and Security",
+    "security": "Trust & Security",
     "privacy": "Legal and Accessibility",
     "selectTopic": "Area of Interest",
-    "general": "General Product Inquiry",
+    "general": "Product Inquiry",
     "formIntro": "Tell us what your team needs to evaluate. We’ll focus the demonstration on your workflows, data sources and implementation questions.",
     "questionLead": "Plan Your Implementation",
     "planning": "Implementation Guide",
     "planningDesc": "Key decisions for migration, integration, and clinical operations.",
-    "clinical": "Connected Outpatient Care",
+    "clinical": "An Outpatient Visit Across Systems",
     "clinicalDesc": "How two clinics coordinate an outpatient visit, medication, and follow-up.",
     "qualityExample": "The Impact of Late Lab Results",
     "qualityExampleDesc": "How 15 additional test results changed a quality rate and the priorities for outreach.",
-    "controlDesc": "How ownership, access, and record history fit into a healthcare deployment.",
+    "controlDesc": "Data ownership, deployment choices, access controls, and the evidence to review with your security team.",
     "techDesc": "Hosting, interoperability, and access controls for clinical and quality programs.",
     "overview": "Overview",
     "contact": "Contact Us",
     "local": "Technology Partnerships",
     "localDesc": "Our teams work with your technology partners from strategy through implementation and ongoing support. You can engage our consultants and engineers independently of a software purchase.",
-    "standards": "HL7® and FHIR® are registered trademarks of Health Level Seven International. Their use does not constitute endorsement by HL7.",
-    "planServices": "Payer Services",
-    "careServices": "Provider Services",
-    "dataServices": "Consulting and Data",
-    "techServices": "Engineering and Operations",
-    "planServicesIntro": "Modernize core administration, strengthen payment integrity, and improve the member experience.",
-    "careServicesIntro": "Improve access to care, clinical productivity, and revenue cycle performance.",
-    "dataServicesIntro": "Align your technology investments with clinical quality, affordability, and growth.",
-    "techServicesIntro": "Build and operate applications that connect healthcare organizations with the people they serve.",
-    "planShort": "Payers",
-    "careShort": "Providers",
-    "dataShort": "Consulting and Data",
-    "techShort": "Engineering",
-    "serviceLead": "Healthcare consulting, software engineering, and managed services for your existing platforms and NorwynOne implementations.",
+    "standards": "HL7® and FHIR® are registered trademarks of Health Level Seven International. HEDIS® is a registered trademark of the National Committee for Quality Assurance. References to these standards and programs do not imply endorsement.",
+    "planServices": "Healthcare Consulting",
+    "careServices": "Data & Interoperability",
+    "dataServices": "Digital Engineering",
+    "techServices": "Implementation & Managed Services",
+    "planServicesIntro": "Plan technology investments, assess payment models, and set priorities for quality and revenue programs.",
+    "careServicesIntro": "Connect claims, clinical, and financial data across organizations while preserving its source and meaning.",
+    "dataServicesIntro": "Build and modernize the applications that members, patients, and operations teams use every day.",
+    "techServicesIntro": "Introduce new platforms, support clinical teams through change, and keep critical applications running.",
+    "planShort": "Consulting",
+    "careShort": "Data & Integration",
+    "dataShort": "Engineering",
+    "techShort": "Managed Services",
+    "serviceLead": "From a claims platform upgrade to a hospital-wide integration, our consultants and engineers work with your existing technology and vendors. You can engage us independently of NorwynOne.",
     "serviceNav": "Service Areas",
     "serviceAction": "Talk to an Expert",
-    "serviceRequest": "Request a Consultation",
-    "serviceAsk": "Tell us about your priorities and the platforms you use. We’ll connect you with a specialist in your area of interest.",
+    "serviceRequest": "Review Consultation Request",
+    "serviceAsk": "Share your priorities, current platforms, and the scope of work you have in mind.",
     "serviceContact": "Talk to a Healthcare IT Expert",
     "serviceGeneral": "General Service Inquiry",
-    "servicePrompt": "How Can We Help?",
-    "servicePromptText": "Connect with a specialist in healthcare consulting, data, or digital engineering.",
-    "serviceScope": "Our Capabilities",
-    "handover": "What We Deliver",
-    "acceptance": "In Practice",
+    "servicePrompt": "Planning a Technology Initiative?",
+    "servicePromptText": "Discuss the platform, the teams involved, and the business decision driving the change.",
+    "serviceScope": "How We Work",
+    "handover": "What You Receive",
+    "acceptance": "A Typical Engagement",
     "otherServices": "Related Services",
-    "productLink": "Our Products",
+    "productLink": "Explore Products",
     "serviceTerms": "IT Services for Payers and Providers",
     "serviceMode": "Type of Inquiry",
     "serviceClose": "Which systems are in scope?",
     "serviceCloseText": "We work with systems selected by your organization. Access to vendor tools, interfaces and licensed content is agreed for each project.",
     "serviceJump": "Browse All Services",
-    "serviceForPlan": "Payer Technology Services",
-    "serviceForCare": "Provider Technology Services",
+    "serviceForPlan": "Services for Health Plans",
+    "serviceForCare": "Services for Healthcare Providers",
     "serviceForData": "Quality, Data and Strategy",
     "serviceForTech": "Engineering and Operations",
     "allServicesIntro": "Healthcare consulting, engineering, and managed services for your existing platforms.",
@@ -535,36 +535,36 @@
     "productChoice": "Products",
     "navPath": "Breadcrumb",
     "worked": "Worked Example",
-    "fieldExamples": "Project Examples",
+    "fieldExamples": "Illustrative Scenarios",
     "exampleAudience": "Choose an example by organization",
     "sampleCase": [
       {
         "label": "Payers",
-        "title": "When a Quality Rate Changes",
-        "question": "Claims received after month-end can change reported performance. What changed for the plan?",
+        "title": "Reconciling a Replacement Claim",
+        "question": "A plan receives a revised bill for a claim it has already paid. What does it still owe?",
         "steps": [
-          "The reporting period and measure remain fixed.",
-          "Late claims document care for additional members.",
-          "The revised rate links each change to its source."
+          "Link the replacement to the original payment.",
+          "Account for any reversal already posted.",
+          "Release only the outstanding balance for review."
         ],
-        "cta": "Explore Quality Reporting"
+        "cta": "Explore Claims & Payment Integrity"
       },
       {
         "label": "Providers",
         "title": "Closing the Referral Loop",
-        "question": "A patient appears on an outreach list after a test at an outside lab.",
+        "question": "A specialist declines a referral. Which team will arrange the next appointment?",
         "steps": [
-          "The care team locates the original order.",
-          "A matching result confirms the test took place.",
-          "Outreach shifts to patients still due for care."
+          "Return the reason to the referring practice.",
+          "Assign the referral to a coordinator.",
+          "Confirm a new appointment with the patient."
         ],
         "cta": "Explore Care Coordination"
       }
     ],
     "measureDemo": {
       "eyebrow": "Quality Measurement",
-      "heading": "A Three-Point Gain in Reported Quality",
-      "body": "An outside lab confirms 15 more patients completed their tests. For the same 500 patients and reporting period, the rate rises from 77% to 80%, leaving 100 records for review.",
+      "heading": "Why a Quality Rate Changed from 77% to 80%",
+      "body": "A lab file confirmed 15 additional tests that had already taken place. The reported rate changed. The care patients received during the period stayed the same.",
       "cta": "Explore the Example",
       "title": "Diabetes Care",
       "version": "Report version",
@@ -575,7 +575,7 @@
     },
     "coverTopics": ["Overview", "Quality", "Payers", "Providers"],
     "coverLabel": "Healthcare IT & Consulting",
-    "insightTypes": ["Quality Spotlight", "Executive Brief", "Technical Guide"],
+    "insightTypes": ["Quality Spotlight", "Financial Strategy", "Technology Strategy"],
     "expertise": [
       {
         "heading": "Quality and Value-Based Care",
@@ -608,23 +608,23 @@
         "secondary": "Managed Services"
       }
     ],
-    "exampleTitle": "Healthcare Technology in Practice",
-    "exampleIntro": "The same missing record can affect a health plan’s performance report and a provider’s decision to contact a patient. Explore how our teams approach each situation.",
+    "exampleTitle": "Healthcare IT in Practice",
+    "exampleIntro": "Two examples of the decisions our project teams address with payers and providers.",
     "contactGeneral": "General Inquiry",
-    "contactLead": "Connect with Norwyn Health about our products, services, or a business opportunity.",
+    "contactLead": "For a general inquiry, tell us about your organization and what you need. Select Products for a demonstration or IT Services to discuss a project.",
     "contactButton": "Review Inquiry",
-    "contactTab": "General",
+    "contactTab": "General Inquiry",
     "legalGroup": "Website Information",
-    "projectExample": "Business Scenario",
-    "planExampleTitle": "When Quality Determines Shared Savings",
+    "projectExample": "Illustrative Scenario",
+    "planExampleTitle": "What Changed the Settlement?",
     "planExampleBody": "A provider network finishes the year under budget. A correction takes one quality measure below the contract minimum, eliminating the network’s share of savings. Both parties need a clear account of the result before settlement.",
-    "careExampleTitle": "The Cost of a Missed Authorization Update",
+    "careExampleTitle": "When a Visit Moves to Another Facility",
     "careExampleBody": "A health system sees denials rise after moving imaging appointments to a second facility. The original approvals still name the first site. Connecting scheduling changes with authorization reviews addresses the issue before billing.",
-    "regionExampleTitle": "A Regional Change in Screening Coverage",
+    "regionExampleTitle": "A Coverage Gap or a Missing Submission?",
     "regionExampleBody": "Screening rates fall after a facility changes its reporting system. A comparison with source totals reveals missing results. The program can correct the report before redirecting outreach resources.",
-    "populationCare": "Population Health and Care Management",
+    "populationCare": "Population Health & Care Management",
     "intelligence": "Healthcare Analytics",
-    "finance": "Payment and Revenue",
+    "finance": "Payments & Revenue",
     "familyFilter": "Product Area",
     "allAreas": "All Product Areas",
     "countLabel": "Products",
@@ -633,43 +633,17 @@
     "clearFilter": "Reset Filters",
     "salesAction": "Talk to an Expert",
     "salesContact": "Discuss a Product",
-    "salesAsk": "Tell us about your organization and the business priorities you want to address. A product specialist can discuss the right fit for your systems and market.",
-    "salesRequest": "Request a Conversation",
-    "suiteTitle": "NorwynOne Product Suite",
-    "buyerCase": "In Practice",
+    "salesAsk": "Which business problem would you like to address? Tell us about your current systems and priorities.",
+    "salesRequest": "Review Product Inquiry",
+    "suiteTitle": "NorwynOne Products",
+    "buyerCase": "Illustrative Scenario",
     "moreProducts": "Related Products and Services"
   },
-  "slides": [
-    {
-      "lines": ["Technology for the", "Business of Healthcare"],
-      "body": "Norwyn Health delivers enterprise software, consulting, and digital engineering for payers, providers, and public health agencies.",
-      "primary": "Explore Products",
-      "secondary": "Explore Services"
-    },
-    {
-      "lines": ["Quality and", "Population Health"],
-      "body": "Connect quality performance with care management. Identify where patients are missing care and focus outreach where it can make a difference.",
-      "primary": "Quality Measurement",
-      "secondary": "Population Health"
-    },
-    {
-      "lines": ["Technology for", "Health Plans"],
-      "body": "Modernize claims and member services, manage medical costs, and improve the accuracy of risk adjustment and payment.",
-      "primary": "Payer Solutions",
-      "secondary": "Risk Adjustment"
-    },
-    {
-      "lines": ["Technology for", "Healthcare Providers"],
-      "body": "Connect clinical systems, expand patient access, and protect revenue across hospitals, physician groups, and outpatient networks.",
-      "primary": "Provider Solutions",
-      "secondary": "Revenue Analytics"
-    }
-  ],
   "offering": {
     "payers": {
-      "label": "Payers",
+      "label": "Health Plans",
       "desc": "Quality performance, risk adjustment, and medical costs.",
-      "lead": "Norwyn Health brings clinical and financial performance together for health plans, from improving member outcomes to managing the cost of care.",
+      "lead": "Norwyn works across claims, enrollment, and clinical data to give health plans a consistent view of quality, medical costs, and provider performance.",
       "points": [
         [
           "Quality and Member Outcomes",
@@ -689,7 +663,7 @@
     "providers": {
       "label": "Healthcare Providers",
       "desc": "Clinical quality, patient access, and revenue cycle performance.",
-      "lead": "Improve continuity of care and protect revenue across hospitals, physician groups, and outpatient networks.",
+      "lead": "For hospitals, physician groups, and outpatient networks, Norwyn connects clinical workflows with the financial systems behind each visit.",
       "points": [
         [
           "Clinical Quality",
@@ -709,7 +683,7 @@
     "agencies": {
       "label": "Public Health Agencies",
       "desc": "Population outcomes, service coverage, and regional reporting.",
-      "lead": "Compare access to care and clinical outcomes across communities using consistent data from participating facilities.",
+      "lead": "Norwyn supports regional reporting across facilities. Program teams can distinguish gaps in access to care from incomplete submissions before allocating resources.",
       "points": [
         [
           "Program Performance",
@@ -727,9 +701,9 @@
       "take": "We work with program leaders and participating facilities to establish common definitions, coordinate data exchange, and support regional reporting."
     },
     "intake": {
-      "label": "Data Intake",
+      "label": "Healthcare Data Intake",
       "desc": "Reconcile incoming healthcare data before it reaches reporting systems.",
-      "lead": "Give data partners and reporting teams a common record of each delivery. Reconcile claims, enrollment, and clinical data before they enter quality measurement or financial reporting.",
+      "lead": "NorwynOne Intake accounts for every file in a delivery. Reporting teams can identify missing records and connect a corrected submission to the original delivery.",
       "points": [
         [
           "Partner Data Submissions",
@@ -748,12 +722,16 @@
       "product": "NorwynOne Intake",
       "headline": "Healthcare Data Intake",
       "priority": "Data Quality at the Point of Intake",
-      "caseTitle": "Reconciling a Month-End Correction"
+      "caseTitle": "Reconciling a Month-End Correction",
+      "users": "Data operations and reporting leads",
+      "source": "FHIR Bulk Data or agreed CSV layouts",
+      "result": "Delivery reconciliation and exceptions",
+      "acceptance": "Test one complete delivery, one missing file, and a corrected submission using the same delivery manifest."
     },
     "validation": {
       "label": "FHIR Validation",
       "desc": "Identify data quality issues at the point of exchange.",
-      "lead": "Assess incoming FHIR data against the profiles, terminology, and reference requirements of each program. Give source teams precise findings they can resolve before reporting.",
+      "lead": "NorwynOne Validator pinpoints the field, code, or reference that prevents a record from meeting the agreed FHIR profile. Data partners get a precise correction request.",
       "points": [
         [
           "Profile Validation",
@@ -772,12 +750,16 @@
       "product": "NorwynOne Validator",
       "headline": "FHIR Validation",
       "priority": "Standards-Based Data Validation",
-      "caseTitle": "Resolving an Inconsistent Laboratory Code"
+      "caseTitle": "Resolving an Inconsistent Laboratory Code",
+      "users": "Interoperability and data quality teams",
+      "source": "FHIR R4 resources and agreed profiles",
+      "result": "Record-level validation findings",
+      "acceptance": "Run known valid and invalid records against the agreed profiles and terminology versions, then verify the findings."
     },
     "population": {
-      "label": "Population Health",
+      "label": "Population Health Management",
       "desc": "Identify gaps in care and direct outreach to the populations that need it most.",
-      "lead": "Identify disparities in access and outcomes across communities. Give care teams a clear view of who needs follow-up, where services are falling short, and how coverage changes over time.",
+      "lead": "NorwynOne Population Health separates patients who need follow-up from cases that need better documentation. Care teams can direct outreach to the right practices and populations.",
       "points": [
         [
           "Population Insights",
@@ -796,12 +778,16 @@
       "product": "NorwynOne Population Health",
       "headline": "Population Health Management",
       "priority": "From Population Trends to Care Priorities",
-      "caseTitle": "Two Clinics, Two Different Interventions"
+      "caseTitle": "Two Clinics, Two Different Interventions",
+      "users": "Population health and care coordination teams",
+      "source": "Patient cohorts, visits, and measure results",
+      "result": "Priority lists for review and outreach",
+      "acceptance": "Check how each practice handles missing evidence, assigns outreach, and records an outcome."
     },
     "contracts": {
-      "label": "Value-Based Care",
+      "label": "Value-Based Contracts",
       "desc": "Evaluate quality targets, provider performance, and shared savings under each contract.",
-      "lead": "Evaluate financial performance under each payer–provider agreement. Reconcile attributed members, medical spending, and quality thresholds before determining the provider’s share of savings.",
+      "lead": "NorwynOne Contracts gives payers and providers a shared basis for settlement. Both parties can see how attribution, spending, and quality thresholds affect the final payment.",
       "points": [
         [
           "Contract Terms",
@@ -818,14 +804,18 @@
       ],
       "take": "A provider network finishes below budget. A corrected quality result falls below the minimum in its agreement. Under those terms, the provider’s share drops to zero. Both parties can trace the change to the measure and the contract provision that determined the settlement.",
       "product": "NorwynOne Contracts",
-      "headline": "Value-Based Contract Management",
+      "headline": "Value-Based Contracts",
       "priority": "Contract Performance and Settlement",
-      "caseTitle": "Why Savings May Produce No Payout"
+      "caseTitle": "Why Savings May Produce No Payout",
+      "users": "Contracting and finance teams",
+      "source": "Contract terms, member rosters, and paid claims",
+      "result": "A settlement with a variance explanation",
+      "acceptance": "Reproduce a closed settlement and compare the roster, cutoff date, and quality conditions with the signed contract."
     },
     "ehr": {
       "label": "Outpatient EHR",
       "desc": "Connect patient records and clinical workflows across outpatient sites.",
-      "lead": "Give clinicians a longitudinal patient record across outpatient locations while each clinic manages its own appointments, orders, dispensing, and billing.",
+      "lead": "NorwynOne EHR brings documentation, orders, and results into the outpatient visit. Authorized clinicians can review a patient’s history across clinic locations.",
       "points": [
         [
           "Clinical Documentation",
@@ -842,14 +832,18 @@
       ],
       "take": "A patient visits a second clinic in the same group. The clinician can review the earlier encounter and results while the receiving site manages its own schedule, pharmacy inventory, and billing.",
       "product": "NorwynOne EHR",
-      "headline": "Outpatient Electronic Health Records",
+      "headline": "Outpatient EHR",
       "priority": "Clinical Operations across Multiple Sites",
-      "caseTitle": "Continuity between Clinics"
+      "caseTitle": "Continuity between Clinics",
+      "users": "Outpatient clinicians and practice managers",
+      "source": "Visits, orders, and results",
+      "result": "A longitudinal outpatient record",
+      "acceptance": "Trace a visit across two clinics, checking role permissions and the handling of corrected results."
     },
     "patient": {
       "label": "Patient App",
       "desc": "Give patients access to appointments, results, and clinic messages in English and Arabic.",
-      "lead": "Extend access to appointments, released results, and clinic messaging beyond the visit. Patients can use the app in Arabic or English.",
+      "lead": "NorwynOne Patient gives patients access to appointments, released results, and clinic messages in English and Arabic.",
       "points": [
         [
           "Appointment Access",
@@ -866,14 +860,18 @@
       ],
       "take": "A patient opens a released result in Arabic and sends a question to the clinic. The care team can see the message in its shared inbox and route it to the appropriate clinician.",
       "product": "NorwynOne Patient",
-      "headline": "Patient Access and Engagement",
+      "headline": "Patient App",
       "priority": "Digital Access before and after the Visit",
-      "caseTitle": "Following Up on a Result"
+      "caseTitle": "Following Up on a Result",
+      "users": "Patients and clinic support teams",
+      "source": "Appointments, released results, and messages",
+      "result": "Visit details and clinic correspondence",
+      "acceptance": "Check when a result becomes visible and how a patient’s question reaches the correct clinic team."
     },
     "integration": {
-      "label": "Interoperability and Integration",
-      "desc": "Connect clinical, payer, and partner systems.",
-      "lead": "Make healthcare data exchange more reliable across organizations. We design interfaces, onboard partners, and reconcile deliveries from source to destination.",
+      "label": "Interoperability & Integration",
+      "desc": "Clinical and administrative data exchange across organizations.",
+      "lead": "We design and test interfaces between health plans, providers, and trading partners, including how teams detect, correct, and replay failed transactions.",
       "points": [
         [
           "Interface Specifications",
@@ -888,9 +886,9 @@
       "take": "A duplicate transaction arrives before a correction. The receiving system applies the change once and retains the history of both messages."
     },
     "programme": {
-      "label": "Quality Measurement and Reporting",
-      "desc": "Implement clinical measures and reconcile performance across systems.",
-      "lead": "Give clinical and quality leaders confidence in the results they report to payers, providers, and oversight bodies. We implement licensed measures and independently reconcile results.",
+      "label": "Clinical Quality Programs",
+      "desc": "Measure implementation, reporting, and independent reconciliation.",
+      "lead": "We work with quality leaders to translate measure specifications into reporting rules and resolve discrepancies before results reach a payer, regulator, or provider network.",
       "points": [
         [
           "Measure Implementation",
@@ -905,9 +903,9 @@
       "take": "A rate falls between reporting periods. The analysis distinguishes a shift in eligibility from changes in the data or the measure definition."
     },
     "rollout": {
-      "label": "Cloud Migration and Modernization",
-      "desc": "Move clinical and payer applications with continuity of service in mind.",
-      "lead": "Modernize healthcare infrastructure through a phased migration that accounts for critical interfaces, operating schedules, costs, and recovery requirements.",
+      "label": "Cloud Migration & Modernization",
+      "desc": "Application migration, cutover, and service continuity.",
+      "lead": "We plan and execute migrations around critical service windows, with reconciliation and recovery steps for clinical and financial workloads.",
       "points": [
         [
           "Workload Assessment",
@@ -923,8 +921,8 @@
     },
     "company": {
       "label": "About Norwyn Health",
-      "desc": "Healthcare software, consulting, and engineering services for payers and providers.",
-      "lead": "Norwyn Health is a healthcare IT company. We develop enterprise software and provide consulting and engineering services to health plans, healthcare providers, and public health agencies.",
+      "desc": "Healthcare software and technology services for the United States and the Gulf.",
+      "lead": "Norwyn Health is a healthcare software, consulting, and engineering company focused on the United States and the Gulf region. We work with health plans, care providers, and public health agencies.",
       "points": [
         [
           "Enterprise Software",
@@ -984,9 +982,9 @@
       "worked": "In the original report, 80 of 100 eligible members met the measure, giving a rate of 80%. When 10 more members qualify and 4 meet the measure, the rate becomes 84 of 110, or 76.4%. The rate fell even though more members met the measure."
     },
     "enrolment": {
-      "label": "Enrollment and Benefits",
-      "desc": "Keep eligibility, premiums, benefits, and claims aligned.",
-      "lead": "Make coverage changes consistent across enrollment, billing, and claims so members receive the benefits they expect.",
+      "label": "Enrollment & Benefits Administration",
+      "desc": "Eligibility, premiums, coverage, and benefit configuration.",
+      "lead": "We implement changes to eligibility and benefit systems, including the effect of retroactive coverage updates on premiums, claims, and member communications.",
       "points": [
         [
           "Coverage and Billing",
@@ -1001,9 +999,9 @@
       "take": "When a dependent’s coverage ends retroactively, the premium changes. Claims teams can also identify payments that require review."
     },
     "claims": {
-      "label": "Claims and Payment Integrity",
-      "desc": "Improve payment accuracy across the claims lifecycle.",
-      "lead": "Reduce the cost of payment errors by addressing how benefits, provider contracts, and claims edits work together.",
+      "label": "Claims & Payment Integrity",
+      "desc": "Claims adjudication, pricing, and payment review.",
+      "lead": "We configure and test the benefit rules, fee schedules, and contract terms that determine how a claim is paid, reversed, or adjusted.",
       "points": [
         [
           "Adjudication Rules",
@@ -1018,9 +1016,9 @@
       "take": "A provider submits a replacement claim. The payment team reconciles the original, reversal, and replacement to establish the net amount paid."
     },
     "networks": {
-      "label": "Provider Network Management",
-      "desc": "Keep provider participation and directory information consistent.",
-      "lead": "Give members reliable information about participating providers while keeping network contracts, service locations, and claims systems aligned.",
+      "label": "Provider Network Data",
+      "desc": "Provider directories, participation, and contract data.",
+      "lead": "We reconcile directory listings, network contracts, and claims configuration so participation changes reach member search and payment systems on the right date.",
       "points": [
         [
           "Roster Management",
@@ -1035,9 +1033,9 @@
       "take": "A physician leaves one practice location. The directory reflects the change while other locations and the terms for earlier claims remain intact."
     },
     "authorisation": {
-      "label": "Prior Authorization Services",
-      "desc": "Streamline authorization requests and provider communication.",
-      "lead": "Reduce administrative delays by connecting provider requests, clinical documentation, and utilization management. Clinical decisions remain with authorized reviewers.",
+      "label": "Prior Authorization Workflows",
+      "desc": "Request intake, documentation, and status exchange.",
+      "lead": "We connect provider requests with payer review systems so missing documentation, changes in status, and decisions reach the team responsible for the next step.",
       "points": [
         [
           "Intake and Routing",
@@ -1052,9 +1050,9 @@
       "take": "An office sends missing documents through another channel. The reviewer sees them on the original request, and the office receives one status update."
     },
     "members": {
-      "label": "Member Experience",
-      "desc": "Connect digital self-service with contact center support.",
-      "lead": "Make it easier for members to understand coverage, find care, and resolve claim questions across digital and assisted channels.",
+      "label": "Digital Member Experience",
+      "desc": "Member portals, digital self-service, and contact center integration.",
+      "lead": "We connect benefits, claims, and service history so members and contact center teams can see the same information when a question moves between channels.",
       "points": [
         [
           "Member Self-Service",
@@ -1069,9 +1067,9 @@
       "take": "A member calls about an adjusted claim. The representative sees the same revised member responsibility shown in the portal."
     },
     "risk": {
-      "label": "Risk Adjustment Services",
-      "desc": "Reconcile encounter submissions and explain risk score changes.",
-      "lead": "Strengthen the integrity of risk adjustment reporting with a consistent view of encounter history, eligibility, and model inputs.",
+      "label": "Risk Adjustment Consulting",
+      "desc": "Risk score analysis, encounter reconciliation, and documentation review.",
+      "lead": "We trace changes in risk scores to enrollment, coding, model revisions, and encounter acceptance so finance and clinical teams can investigate the same evidence.",
       "points": [
         [
           "Encounter Reconciliation",
@@ -1086,9 +1084,9 @@
       "take": "A corrected encounter arrives after the reporting cutoff. The original calculation remains reproducible, and the team can explain the difference in the next period."
     },
     "access": {
-      "label": "Patient Access and Referrals",
-      "desc": "Connect referrals, scheduling, and financial clearance.",
-      "lead": "Shorten the path from referral to appointment by coordinating scheduling, coverage verification, and communication with the referring office.",
+      "label": "Patient Access & Scheduling",
+      "desc": "Referral intake, scheduling, and financial clearance.",
+      "lead": "We connect scheduling with referral, coverage, and authorization checks to identify administrative issues before the patient arrives.",
       "points": [
         [
           "Referral Intake",
@@ -1104,8 +1102,8 @@
     },
     "clinicalSystems": {
       "label": "EHR Optimization",
-      "desc": "Reduce repeated work in documentation, ordering, and results review.",
-      "lead": "Improve clinical productivity by adapting EHR configuration to the way clinicians document visits, place orders, and manage results.",
+      "desc": "Clinical documentation, ordering, and results review.",
+      "lead": "We work with clinicians to simplify documentation and ordering in the existing EHR and verify that critical information still reaches the right team.",
       "points": [
         [
           "Clinical Workflow Review",
@@ -1120,9 +1118,9 @@
       "take": "A lab corrects a result while the ordering clinician is away. The revised workflow directs the report to the designated covering team."
     },
     "revenue": {
-      "label": "Revenue Cycle Management",
-      "desc": "Connect billing, remittance, and denial resolution.",
-      "lead": "Protect earned revenue by identifying the operational causes of denials and underpayments, from registration through final reimbursement.",
+      "label": "Revenue Cycle Consulting",
+      "desc": "Billing performance, denial management, and reimbursement.",
+      "lead": "Our teams investigate where revenue is lost between registration and remittance, then redesign the processes behind recurring denials and underpayments.",
       "points": [
         [
           "Claim and Remittance Matching",
@@ -1138,8 +1136,8 @@
     },
     "diagnostics": {
       "label": "Clinical Systems Integration",
-      "desc": "Link laboratories, imaging, and pharmacy systems to the EHR.",
-      "lead": "Bring orders, results, and medication information into the clinical workflow while preserving the connection to the right patient and visit.",
+      "desc": "Laboratory, imaging, and pharmacy connectivity.",
+      "lead": "We integrate orders and results with the electronic health record, including corrected reports, canceled orders, and results that need clinical acknowledgment.",
       "points": [
         [
           "Interface Design",
@@ -1154,9 +1152,9 @@
       "take": "A corrected laboratory report reaches the intended chart. Clinicians can identify the amendment and trace the earlier result."
     },
     "coordination": {
-      "label": "Care Coordination Services",
-      "desc": "Connect discharge, referral, and follow-up workflows.",
-      "lead": "Support continuity of care by making responsibility for each referral and follow-up clear across inpatient, outpatient, and community settings.",
+      "label": "Care Coordination",
+      "desc": "Discharge planning, referrals, and follow-up.",
+      "lead": "We configure referral and discharge workflows so each team can track who owns the next appointment and when follow-up is overdue.",
       "points": [
         [
           "Handover Design",
@@ -1171,9 +1169,9 @@
       "take": "A receiving service declines a referral. It returns to the responsible team with the reason and history needed to arrange an alternative."
     },
     "operations": {
-      "label": "Hospital Operations and Supply Chain",
-      "desc": "Align staffing, procedure capacity, and inventory.",
-      "lead": "Improve the use of clinical capacity and supplies by connecting procedure schedules with staffing, purchasing, and inventory systems.",
+      "label": "Hospital Operations & Supply Chain",
+      "desc": "Capacity planning, workforce scheduling, and inventory.",
+      "lead": "We connect staffing, procedure schedules, and supply usage to identify capacity constraints and quantify their impact on service availability.",
       "points": [
         [
           "Capacity Analysis",
@@ -1188,9 +1186,9 @@
       "take": "A canceled procedure frees a time slot. Operations can check which supplies returned to stock and where unused capacity remains."
     },
     "strategy": {
-      "label": "Healthcare IT Consulting",
-      "desc": "Align investments, platform choices, and business priorities.",
-      "lead": "Build an investment strategy around the economics and operational impact of extending, integrating, or replacing healthcare platforms.",
+      "label": "Healthcare IT Strategy",
+      "desc": "Technology investment, vendor selection, and modernization planning.",
+      "lead": "We compare the cost, operational impact, and delivery risks of extending a healthcare platform, replacing it, or building a new capability.",
       "points": [
         [
           "Portfolio Assessment",
@@ -1205,9 +1203,9 @@
       "take": "A vendor comparison includes the same clinical scenario for each supplier. Manual work, licensing costs, and required interfaces become visible before selection."
     },
     "analytics": {
-      "label": "Data Engineering and Analytics",
-      "desc": "Build data platforms for clinical and financial reporting.",
-      "lead": "Bring finance, quality, and operations teams together around consistent measures of healthcare cost, utilization, and performance.",
+      "label": "Healthcare Data Platforms",
+      "desc": "Data engineering for clinical, operational, and financial analytics.",
+      "lead": "We build data platforms that give clinical and finance leaders a consistent basis for comparing utilization, quality, and cost across business units.",
       "points": [
         [
           "Data Engineering",
@@ -1222,9 +1220,9 @@
       "take": "An executive asks why a monthly total changed. Analysts trace it to the source records and quantify the effect of a late correction."
     },
     "governance": {
-      "label": "Data Governance and Identity Resolution",
-      "desc": "Improve consistency across patient, provider, and facility records.",
-      "lead": "Establish ownership of critical healthcare data and resolve conflicting identities across clinical, claims, and reporting systems.",
+      "label": "Data Governance & Identity Resolution",
+      "desc": "Data ownership, record matching, and quality controls.",
+      "lead": "Our teams establish how patient, member, and provider records are matched across systems and who can resolve conflicts in the underlying data.",
       "points": [
         [
           "Master Data and Ownership",
@@ -1239,9 +1237,9 @@
       "take": "Two patients share similar details. Reviewers can keep their records separate and document the evidence for that decision."
     },
     "value": {
-      "label": "Value-Based Contract Analytics",
-      "desc": "Model contract terms and reconcile shared savings.",
-      "lead": "Make the financial implications of a value-based agreement clear before negotiation and throughout the performance period.",
+      "label": "Value-Based Contracting",
+      "desc": "Payment models, quality thresholds, and financial reconciliation.",
+      "lead": "We model how attribution rules, quality requirements, and cost benchmarks affect shared savings and financial exposure for both parties to a contract.",
       "points": [
         [
           "Contract Modeling",
@@ -1257,8 +1255,8 @@
     },
     "engineering": {
       "label": "Digital Product Engineering",
-      "desc": "Build applications and APIs for healthcare workflows.",
-      "lead": "Create digital experiences for members, patients, and staff that work with the clinical and administrative platforms already in place.",
+      "desc": "Product design, application development, and API engineering.",
+      "lead": "We design, build, and maintain healthcare applications alongside your product teams, from the first workflow assessment through production release.",
       "points": [
         [
           "User Research and Design",
@@ -1273,9 +1271,9 @@
       "take": "A member starts an inquiry online. A representative can continue it in the service application without asking for the same information twice."
     },
     "automation": {
-      "label": "Intelligent Automation",
-      "desc": "Reduce manual intake and routing across administrative teams.",
-      "lead": "Focus staff time on exceptions by automating routine document intake, routing, and data entry across claims and referral workflows.",
+      "label": "Workflow Automation",
+      "desc": "Administrative task routing and exception management.",
+      "lead": "We automate repeatable administrative decisions and design review queues for cases that require clinical, financial, or operational judgment.",
       "points": [
         [
           "Process Assessment",
@@ -1290,9 +1288,9 @@
       "take": "An incomplete referral reaches a reviewer with the original document and reason for the exception. A correction stays linked to the request."
     },
     "testing": {
-      "label": "Quality Engineering and Testing",
-      "desc": "Assess the business impact of application changes.",
-      "lead": "Protect critical clinical and administrative workflows through independent testing of platform migrations, configuration changes, and software releases.",
+      "label": "Quality Engineering & Testing",
+      "desc": "Release assurance for clinical and payer applications.",
+      "lead": "We test changes against representative claims, clinical records, and payment scenarios to identify business risks before a release.",
       "points": [
         [
           "Test Design",
@@ -1307,9 +1305,9 @@
       "take": "A benefit change affects several claim types. The release owner can see which scenarios passed and which issues still require a decision."
     },
     "identity": {
-      "label": "Identity and Access Management",
-      "desc": "Align application access with staff roles and locations.",
-      "lead": "Give clinicians and staff access appropriate to their responsibilities as they join, transfer, or leave an organization.",
+      "label": "Identity & Access Management",
+      "desc": "Role design, access reviews, and application permissions.",
+      "lead": "We align application permissions with clinical responsibilities, work locations, and employment changes across the healthcare enterprise.",
       "points": [
         [
           "Roles and Permissions",
@@ -1325,8 +1323,8 @@
     },
     "support": {
       "label": "Managed Application Services",
-      "desc": "Keep critical applications and interfaces running reliably.",
-      "lead": "Support day-to-day operations with application monitoring, incident management, and coordinated vendor support across healthcare systems.",
+      "desc": "Ongoing application support and interface operations.",
+      "lead": "We support production applications and interfaces with agreed service levels, incident ownership, and recovery procedures tailored to healthcare operations.",
       "points": [
         [
           "Service Transition",
@@ -1341,9 +1339,9 @@
       "take": "An overnight data transfer fails. The support team coordinates recovery and confirms that downstream reporting has resumed."
     },
     "measure": {
-      "label": "Quality Measurement",
+      "label": "Clinical Quality Measurement",
       "desc": "Measure clinical performance across plans, provider groups, and populations.",
-      "lead": "Compare performance across health plans and provider networks with consistent measure definitions and a clear record of the clinical evidence behind each rate.",
+      "lead": "NorwynOne Quality gives health plans and provider networks a consistent way to measure clinical performance and explain differences between reported rates.",
       "points": [
         [
           "Clinical Quality Reporting",
@@ -1362,12 +1360,16 @@
       "product": "NorwynOne Quality",
       "headline": "Clinical Quality Measurement",
       "priority": "Quality Reporting from Network to Member",
-      "caseTitle": "A Screening Gap or a Reporting Gap?"
+      "caseTitle": "A Screening Gap or a Reporting Gap?",
+      "users": "Quality directors and reporting teams",
+      "source": "Enrollment, claims, and clinical results",
+      "result": "Measure rates with supporting records",
+      "acceptance": "Reconcile the eligible population and exclusions with a reference report before reviewing individual results."
     },
     "stars": {
-      "label": "Star Ratings Analytics",
+      "label": "Medicare Star Ratings Analytics",
       "desc": "Model how changes in individual measures could affect Medicare Star Ratings.",
-      "lead": "Direct Medicare Advantage and Part D quality investments to the measures most likely to influence contract performance. Compare improvement strategies under different rating scenarios.",
+      "lead": "NorwynOne Stars helps Medicare Advantage and Part D leaders compare improvement initiatives before allocating program funding.",
       "points": [
         [
           "Contract Performance",
@@ -1386,12 +1388,16 @@
       "product": "NorwynOne Stars",
       "headline": "Medicare Star Ratings Analytics",
       "priority": "Planning for the Next Ratings Cycle",
-      "caseTitle": "Choosing Where to Invest in Adherence"
+      "caseTitle": "Choosing Where to Invest in Adherence",
+      "users": "U.S. health plan quality leaders",
+      "source": "Contract measures and rating assumptions",
+      "result": "Alternative rating scenarios",
+      "acceptance": "Compare planning estimates against published results for the same contract and year."
     },
     "riskAdjustment": {
       "label": "Risk Adjustment",
       "desc": "Connect risk scores to clinical documentation, coding review, and audit evidence.",
-      "lead": "Give finance, clinical documentation, and coding teams a common view of risk scores, the diagnoses behind them, and the financial impact of changes between payment periods.",
+      "lead": "NorwynOne Risk gives finance, coding, and compliance teams a common explanation for changes in risk scores across models and payment periods.",
       "points": [
         [
           "Risk Score Analytics",
@@ -1410,12 +1416,16 @@
       "product": "NorwynOne Risk",
       "headline": "Risk Adjustment",
       "priority": "Risk Adjustment across the Payment Cycle",
-      "caseTitle": "Explaining a Change in the Risk Forecast"
+      "caseTitle": "Explaining a Change in the Risk Forecast",
+      "users": "Risk, finance, and coding leaders",
+      "source": "Enrollment, diagnoses, and model versions",
+      "result": "Member-level score comparisons",
+      "acceptance": "Compare the same members under two model versions, then isolate the effect of new clinical documentation."
     },
     "retrieval": {
       "label": "Medical Record Retrieval",
       "desc": "Coordinate record requests across quality, risk, and payment reviews.",
-      "lead": "Coordinate chart requests across quality, risk adjustment, and payment integrity programs. Reduce duplicate outreach to providers while preserving separate review histories and access permissions.",
+      "lead": "NorwynOne Records coordinates chart requests across quality and risk programs. Practices receive fewer duplicate requests when an authorized record already meets both needs.",
       "points": [
         [
           "Shared Retrieval Campaigns",
@@ -1434,12 +1444,16 @@
       "product": "NorwynOne Records",
       "headline": "Medical Record Retrieval",
       "priority": "A Coordinated Approach to Chart Retrieval",
-      "caseTitle": "One Visit, Two Review Programs"
+      "caseTitle": "One Visit, Two Review Programs",
+      "users": "Chart retrieval and review teams",
+      "source": "Visit details and record requests",
+      "result": "Matched charts and outstanding requests",
+      "acceptance": "Review overlapping requests, permitted reuse, and the exceptions that require a fresh record."
     },
     "careManagement": {
       "label": "Care Management",
       "desc": "Coordinate outreach, care plans, and transitions across care teams.",
-      "lead": "Coordinate care across programs, practices, and transitions. Care managers can track the patient’s goals, the services arranged, and the barriers that still need attention.",
+      "lead": "NorwynOne Care coordinates care plans across teams and settings. A named care team member owns each follow-up task from referral through resolution.",
       "points": [
         [
           "Program Enrollment",
@@ -1458,12 +1472,16 @@
       "product": "NorwynOne Care",
       "headline": "Care Management",
       "priority": "Continuity of Care across Settings",
-      "caseTitle": "The Days Following Discharge"
+      "caseTitle": "The Days Following Discharge",
+      "users": "Care managers and clinical coordinators",
+      "source": "Referrals, discharges, and care plans",
+      "result": "Assigned tasks and completed follow-ups",
+      "acceptance": "Walk through a hospital discharge that requires coordination across two care teams."
     },
     "authorization": {
       "label": "Prior Authorization",
       "desc": "Manage requests, supporting documentation, and decisions across payer and provider teams.",
-      "lead": "Connect referring practices and health plan reviewers throughout the authorization process, from the initial request and supporting documentation to the decision and its rationale.",
+      "lead": "NorwynOne Authorize brings requests, clinical documentation, and decisions into a single case history for health plans and referring practices.",
       "points": [
         [
           "Request Intake",
@@ -1482,12 +1500,16 @@
       "product": "NorwynOne Authorize",
       "headline": "Prior Authorization",
       "priority": "A Complete Record of Each Request",
-      "caseTitle": "Completing a Specialty Referral"
+      "caseTitle": "Completing a Specialty Referral",
+      "users": "Utilization management and referral teams",
+      "source": "Requests and supporting documents",
+      "result": "Case status and decision history",
+      "acceptance": "Check how a request returns to the assigned reviewer when a practice supplies missing documentation."
     },
     "enterprise": {
-      "label": "Healthcare Analytics",
+      "label": "Enterprise Healthcare Analytics",
       "desc": "Bring clinical, operational, and financial performance into one executive view.",
-      "lead": "Bring clinical quality, utilization, and financial performance into the same executive review. Compare business units on consistent definitions and trace a change in results to the markets or services behind it.",
+      "lead": "NorwynOne Analytics brings clinical, operational, and financial indicators into the same management review. Executives can assess where performance differs across markets and facilities.",
       "points": [
         [
           "Enterprise Performance",
@@ -1503,15 +1525,19 @@
         ]
       ],
       "take": "Outpatient spending rises across a regional network. Before approving additional capacity, leadership can compare visit volume, service mix, and site of care to determine where demand has actually grown.",
-      "product": "NorwynOne Insights",
+      "product": "NorwynOne Analytics",
       "headline": "Enterprise Healthcare Analytics",
       "priority": "Performance across the Enterprise",
-      "caseTitle": "Evaluating an Outpatient Expansion"
+      "caseTitle": "Evaluating an Outpatient Expansion",
+      "users": "Executives and business unit leaders",
+      "source": "Financial, operational, and quality reports",
+      "result": "Comparable performance indicators",
+      "acceptance": "Reconcile one executive indicator to its source system across two facilities."
     },
     "medicalCost": {
       "label": "Cost of Care Analytics",
       "desc": "Explain medical cost trends by price, utilization, and mix of services.",
-      "lead": "Explain changes in medical spending by separating the effects of membership, utilization, unit price, and service mix. Give medical economics and contracting teams a common basis for forecasting.",
+      "lead": "NorwynOne Cost distinguishes changes in utilization, negotiated rates, and site of care so health plans can explain the drivers of medical spending.",
       "points": [
         [
           "Medical Cost Trends",
@@ -1530,12 +1556,16 @@
       "product": "NorwynOne Cost",
       "headline": "Cost of Care Analytics",
       "priority": "The Drivers of Medical Cost Trends",
-      "caseTitle": "When Imaging Costs Rise and Volume Holds Steady"
+      "caseTitle": "When Imaging Costs Rise and Volume Holds Steady",
+      "users": "Medical economics and actuarial teams",
+      "source": "Paid claims and member months",
+      "result": "Cost trends by service and setting",
+      "acceptance": "Compare a single service across care settings while holding the study population constant."
     },
     "network": {
       "label": "Provider Network Analytics",
       "desc": "Evaluate network access, referral patterns, quality, and cost by specialty.",
-      "lead": "Assess provider access, referral patterns, clinical quality, and cost by market and specialty. Identify where a network needs additional capacity or a change in contracting strategy.",
+      "lead": "NorwynOne Network shows where referral patterns, provider capacity, and appointment availability affect access to in-network care.",
       "points": [
         [
           "Network Access",
@@ -1554,12 +1584,16 @@
       "product": "NorwynOne Network",
       "headline": "Provider Network Analytics",
       "priority": "Network Performance by Market and Specialty",
-      "caseTitle": "A Closer Look at Out-of-Network Referrals"
+      "caseTitle": "A Closer Look at Out-of-Network Referrals",
+      "users": "Network development and contracting leaders",
+      "source": "Provider rosters, referrals, and utilization",
+      "result": "Access comparisons by specialty and region",
+      "acceptance": "Compare contracted locations with actual referrals in a specialty that has high out-of-network use."
     },
     "pharmacy": {
       "label": "Pharmacy Analytics",
       "desc": "Identify the therapies and prescribing patterns driving pharmacy spend.",
-      "lead": "Evaluate drug utilization and spending across pharmacy and medical benefits. Identify which therapies, prescribing patterns, and sites of administration account for a change in cost.",
+      "lead": "NorwynOne Pharmacy gives benefit and finance teams a view of drug spending across pharmacy and medical claims, including specialty treatments.",
       "points": [
         [
           "Drug Spend and Utilization",
@@ -1578,12 +1612,16 @@
       "product": "NorwynOne Pharmacy",
       "headline": "Pharmacy Analytics",
       "priority": "Pharmacy Performance across Benefits",
-      "caseTitle": "Understanding Specialty Drug Spend"
+      "caseTitle": "Understanding Specialty Drug Spend",
+      "users": "Pharmacy directors and benefit managers",
+      "source": "Pharmacy and medical claims",
+      "result": "Spend by therapy and site of care",
+      "acceptance": "Trace one therapy across both benefits and reconcile drug and administration charges."
     },
     "pricing": {
       "label": "Price Transparency",
       "desc": "Benchmark negotiated rates and model the impact of contract changes.",
-      "lead": "Benchmark negotiated rates against comparable services in the same market. Model the financial impact of proposed terms using your own contracts and historical service volumes.",
+      "lead": "NorwynOne Rates puts negotiated prices in context. Contracting teams can compare equivalent services, billing components, and settings before entering negotiations.",
       "points": [
         [
           "Market Rate Intelligence",
@@ -1602,12 +1640,16 @@
       "product": "NorwynOne Rates",
       "headline": "Price Transparency",
       "priority": "Market Intelligence for Contract Negotiations",
-      "caseTitle": "Comparing Imaging Rates on Equal Terms"
+      "caseTitle": "Comparing Imaging Rates on Equal Terms",
+      "users": "Contracting and pricing leaders",
+      "source": "Published rates and contract schedules",
+      "result": "Comparable rates by service and market",
+      "acceptance": "Check the comparison set against one known agreement and separate facility fees from professional fees."
     },
     "integrity": {
       "label": "Payment Integrity",
       "desc": "Prioritize potential payment errors before and after claims are paid.",
-      "lead": "Identify potential overpayments before and after claims are paid. Prioritize reviews by financial exposure, preserve the evidence behind each finding, and account for adjustments before initiating recovery.",
+      "lead": "NorwynOne Integrity helps payment teams assess potential overpayments before pursuing a recovery. Reviewers can distinguish billing errors from legitimate claim adjustments.",
       "points": [
         [
           "Prepayment Review",
@@ -1626,12 +1668,16 @@
       "product": "NorwynOne Integrity",
       "headline": "Payment Integrity",
       "priority": "Payment Accuracy across the Claims Lifecycle",
-      "caseTitle": "Avoiding an Unnecessary Recovery"
+      "caseTitle": "Avoiding an Unnecessary Recovery",
+      "users": "Payment integrity and claims audit teams",
+      "source": "Claims, reversals, and contract rules",
+      "result": "Reviewed findings and recoverable balances",
+      "acceptance": "Validate a sample of flagged claims against the complete adjustment history and final paid balance."
     },
     "rcm": {
       "label": "Revenue Cycle Analytics",
       "desc": "Identify preventable denials, underpayments, and delays in reimbursement.",
-      "lead": "Help health systems protect earned revenue. Connect denials, underpayments, and aging receivables to the payer, contract terms, and operational issues behind them.",
+      "lead": "NorwynOne Revenue shows hospital finance teams where denials, underpayments, and aging balances affect collections and which issues recur across sites.",
       "points": [
         [
           "Denial Analytics",
@@ -1650,12 +1696,16 @@
       "product": "NorwynOne Revenue",
       "headline": "Revenue Cycle Analytics",
       "priority": "Revenue Performance from Claim to Collection",
-      "caseTitle": "Why Imaging Claims Were Denied"
+      "caseTitle": "Why Imaging Claims Were Denied",
+      "users": "Revenue cycle and patient financial services teams",
+      "source": "Billed claims, remittances, and contracts",
+      "result": "Denial patterns and payment variances",
+      "acceptance": "Match original denials to resubmissions and payments to distinguish open balances from resolved claims."
     },
     "exchange": {
       "label": "Clinical Data Exchange",
       "desc": "Coordinate clinical information exchange across health plans, providers, and partners.",
-      "lead": "Connect payers, providers, and laboratories across clinical systems. Track records from the sending organization to the receiving workflow, including acknowledgments, amendments, and exceptions.",
+      "lead": "NorwynOne Exchange connects healthcare organizations and tracks clinical information through delivery, matching, and correction.",
       "points": [
         [
           "Partner Connectivity",
@@ -1674,43 +1724,273 @@
       "product": "NorwynOne Exchange",
       "headline": "Clinical Data Exchange",
       "priority": "Reliable Exchange across Organizations",
-      "caseTitle": "Following an Amended Result"
-    }
-  },
-  "updates": [
-    {
-      "date": "2026-12-26",
-      "label": "26 Dec",
-      "items": [
+      "caseTitle": "Following an Amended Result",
+      "users": "Clinical informatics and interface teams",
+      "source": "Clinical messages and patient identifiers",
+      "result": "Delivery and amendment history",
+      "acceptance": "Verify that an amended result reaches the intended chart and the earlier version remains identifiable."
+    },
+    "settlementGuide": {
+      "label": "Why Shared Savings Can Disappear",
+      "desc": "How a quality threshold can change the payment due under a value-based contract.",
+      "lead": "A provider network finishes the year under budget. Before finance records the expected payment, both parties need to establish whether the savings qualify for distribution.",
+      "points": [
         [
-          "Compare the provider share across reporting dates and identify the quality threshold behind a change in shared savings.",
-          "NorwynOne Contracts"
+          "Start With the Agreed Population",
+          "A change in the member roster can alter both spending and quality results. Confirm the attribution date and agree on which claims and corrections belong to the settlement period."
         ],
         [
-          "Reconcile payer CSV files, identify exceptions, and trace corrections to the original submission.",
-          "NorwynOne Intake"
-        ]
-      ]
-    },
-    {
-      "date": "2026-12-25",
-      "label": "25 Dec",
-      "items": [
+          "Check What the Threshold Controls",
+          "Some agreements adjust the share of savings as performance improves. Others require a minimum rate before any payment is due. Establish which rule applies and how the contract handles rounding."
+        ],
         [
-          "Review the measure version, eligibility rules, and clinical evidence behind a reported rate.",
-          "NorwynOne Quality"
+          "Reconcile Each Revision",
+          "Preserve the original calculation alongside the revised measure, source evidence, and effective contract terms. A finance reviewer should be able to explain the change without rebuilding the settlement."
         ]
-      ]
+      ],
+      "take": "When a result is disputed, can both parties identify the exact record and contract provision that changed the payment?"
     },
-    {
-      "date": "2026-12-24",
-      "label": "24 Dec",
-      "items": [
+    "modernizationGuide": {
+      "label": "Replacing a Claims System Without Losing Payment History",
+      "desc": "A practical test for a claims migration when an adjustment crosses the cutover date.",
+      "lead": "A migration can balance at the end of the month and still leave the plan unable to price a corrected claim the following week. A replacement claim is a useful test before switching systems.",
+      "points": [
         [
-          "Compare populations across reporting periods and trace changes in membership to the criteria used at the time.",
-          "NorwynOne Population Health"
+          "Choose a Claim That Has Already Been Paid",
+          "Find an example with an original payment, a later adjustment, and a provider contract change. Document the amounts and dates from the existing system before testing the new one."
+        ],
+        [
+          "Reproduce the Full Transaction",
+          "The original claim paid $1,000. A corrected claim allows $850. If no reversal has posted, the net adjustment is a $150 reduction. A system that treats the correction as new could release another $850."
+        ],
+        [
+          "Confirm What the Provider Sees",
+          "Check that the remittance explains the difference, that the provider portal shows the revised balance, and that the service team can trace both payments to the original claim."
         ]
-      ]
+      ],
+      "take": "Can the migration team reconcile a correction received after launch to the claim and payment recorded before launch?"
     }
-  ]
+  },
+  "edition": {
+    "heroA": "Healthcare Software,",
+    "heroB": "Consulting & Engineering",
+    "heroText": "Norwyn Health builds software for clinical quality, population health, and financial performance. We also work with health plans and providers to modernize their technology and operations.",
+    "products": "Explore Products",
+    "services": "Explore Services",
+    "us": "United States",
+    "gulf": "Gulf Region",
+    "regions": "Markets We Serve",
+    "regionLead": "Local priorities shape the way we design and implement healthcare technology.",
+    "usDesc": "Health plan operations, digital quality measurement, and value-based payment across payer and provider networks.",
+    "gulfDesc": "Insurance transactions, clinical quality programs, and health information exchange in Saudi Arabia and the UAE.",
+    "platform": "NorwynOne Overview",
+    "platformDesc": "See how healthcare data moves from intake and validation to measurement, review, and reporting.",
+    "viewPlatform": "Explore NorwynOne",
+    "capabilityGroup": "Product Families",
+    "engage": "Consulting & Engineering",
+    "servicesTitle": "Modernizing Healthcare Systems",
+    "contact": "Contact Us",
+    "contactDesc": "Discuss a technology initiative, explore a product, or request a demonstration.",
+    "companyTitle": "About Norwyn Health",
+    "proof": "A Closer Look",
+    "proofTitle": "When Savings Don’t Lead to a Payout",
+    "proofText": "A provider network finishes under budget. A correction puts one quality measure below the contract minimum. Compare the two settlements to see what changes for the network.",
+    "proofLink": "Explore Value-Based Contracts",
+    "illustration": "Illustrative Example",
+    "how": "How It Works",
+    "who": "Primary Users",
+    "inputs": "Data Sources",
+    "outputs": "What You Get",
+    "business": "Business Priorities",
+    "overview": "Overview",
+    "implementation": "Implementation",
+    "technical": "Technical Overview",
+    "blueprint": "Data Flow",
+    "next": "Next Steps",
+    "relatedServices": "Related Services",
+    "decision": "Decision",
+    "engagement": "Engagement Scope",
+    "delivery": "Project Deliverables",
+    "fit": "Acceptance Criteria",
+    "buyer": "For Your Team",
+    "review": "Review the Example",
+    "regionScope": "Regional Planning",
+    "allRegions": "Markets",
+    "role": "Who We Work With",
+    "approach": "Our Approach",
+    "example": "Worked Example",
+    "visit": "Explore",
+    "usTitle": "Healthcare Technology for the United States",
+    "gulfTitle": "Healthcare Technology for the Gulf",
+    "benefit": "Choose an Area of Interest",
+    "aboutLead": "Norwyn Health is a healthcare software, consulting, and engineering company focused on the United States and the Gulf region. We work with health plans, care providers, and public health agencies.",
+    "contactTitle": "Talk to Norwyn Health",
+    "contactIntro": "Planning a new implementation or evaluating a change to your existing systems? Choose the conversation that fits your priorities.",
+    "companyCTA": "Meet Norwyn Health",
+    "cta": "What Would You Like to Discuss?",
+    "ctaText": "Explore a product with our team or discuss a consulting and engineering engagement.",
+    "download": "Print Product Brief",
+    "implementationLead": "Before implementation, agree on the data sources, integration points, and acceptance criteria with the teams responsible for the result.",
+    "serviceLead": "Start with a specific operational or technical decision. Our team works with your staff and your existing vendors through delivery and handover.",
+    "regionalDisclaimer": "Program references describe the local context. Specific interfaces, program participation, and reporting responsibilities are agreed for each engagement.",
+    "regTitle": "Markets & Programs",
+    "salesTeam": "Choose a Conversation",
+    "trustIntro": "The first questions in a software review are where the data lives, who can access it, and how a decision can be verified. Our deployment planning covers all three.",
+    "familyNotes": [
+      "Measure clinical performance and review the records behind quality and risk scores.",
+      "Identify care needs across a population and coordinate outreach with care teams.",
+      "Compare medical costs, utilization, and network performance across markets.",
+      "Examine contract performance, payment accuracy, and revenue from billed services.",
+      "Bring claims and clinical records together and validate data before reporting.",
+      "Connect outpatient visits, clinical documentation, and patient follow-up."
+    ],
+    "platformTitle": "The NorwynOne Portfolio",
+    "platformLead": "NorwynOne brings together software for health plans, providers, and public health agencies. Start with a business priority, then explore the applications and data services that support it.",
+    "flow": "From Clinical Records to Quality Reports",
+    "flowLead": "A quality reporting program illustrates how the products work together. Each step gives the next team a result it can check.",
+    "terms": "Contract Terms",
+    "versions": "Compare settlements",
+    "first": "Initial Calculation",
+    "second": "After Correction",
+    "termsLead": "The network earns 50% of savings if its quality rate reaches 80%.",
+    "budget": "Budget",
+    "actual": "Actual Spending",
+    "savings": "Savings",
+    "rate": "Quality Rate",
+    "payout": "Network Payment",
+    "explainA": "The rate clears the threshold. The network earns half of the savings.",
+    "explainB": "The corrected rate falls below 80%. Spending is unchanged, but the network no longer qualifies for a payment.",
+    "marketUS": "U.S. Healthcare Priorities",
+    "marketGulf": "Healthcare Priorities in the Gulf",
+    "highlights": "Product Guides",
+    "howWork": "How We Work With You",
+    "serviceStart": "We start with your existing systems and agree on one workflow, its owners, and the results that will define acceptance.",
+    "selectProduct": "Explore a Product",
+    "selectServices": "Discuss a Project",
+    "productNav": "Product navigation",
+    "implementationCta": "Plan an Implementation",
+    "regionData": {
+      "us": [
+        [
+          "Clinical Quality & Star Ratings",
+          "For a health plan preparing for HEDIS® reporting or a Medicare Star Ratings review, identify the applicable measure year, reconcile member counts, and examine changes by provider network."
+        ],
+        [
+          "Risk Adjustment",
+          "Separate the effects of enrollment, accepted diagnoses, and model changes on Medicare Advantage risk scores before finance teams update their forecasts."
+        ],
+        [
+          "Payer & Provider Data Exchange",
+          "Map X12 transactions and clinical FHIR records to the systems that administer eligibility, claims, quality, and payment. Agree on reconciliation rules for each partner."
+        ]
+      ],
+      "gulf": [
+        [
+          "Saudi Arabia · Insurance Transactions",
+          "For an NPHIES integration, map eligibility, prior authorization, and claims workflows to local requirements. Identify how each rejected transaction reaches the team that can correct it."
+        ],
+        [
+          "Abu Dhabi · Clinical Quality",
+          "For a facility preparing JAWDA indicators, compare local clinical documentation with the applicable definitions and review discrepancies before submission."
+        ],
+        [
+          "Dubai · Health Information Exchange",
+          "For a provider planning a NABIDH connection, assess patient matching, data mapping, and the handling of corrected clinical records across participating systems."
+        ]
+      ]
+    },
+    "flowSteps": [
+      [
+        "Receive Records",
+        "Reconcile file counts against the sender’s totals. Map agreed CSV layouts or load FHIR R4 Bulk Data."
+      ],
+      [
+        "Validate Data",
+        "Identify missing references, invalid codes, and records that do not meet the selected FHIR profile."
+      ],
+      [
+        "Calculate Measures",
+        "Apply the selected CQL measure logic to the eligible population for the reporting period."
+      ],
+      [
+        "Review Results",
+        "Check the reported rate against supporting records and review the FHIR MeasureReport output."
+      ]
+    ],
+    "project": "Roles & Acceptance Criteria",
+    "preparation": "Your Team",
+    "configure": "Norwyn Health",
+    "seeAlso": "Related Software",
+    "guidesLead": "Select a product to review the roles, data requirements, and acceptance criteria for implementation.",
+    "scopeLine": "Data & Security Review",
+    "familyPlan": {
+      "quality": [
+        "Select a reporting year, define the population, and provide a benchmark report and its source records.",
+        "Map the required fields, document the applicable rule versions, and investigate the differences with your quality or risk team."
+      ],
+      "populationCare": [
+        "Identify a patient group, the teams responsible for follow-up, and the criteria for completing a case.",
+        "Map referral and outreach steps to staff roles, then test how unresolved cases return to the responsible team."
+      ],
+      "intelligence": [
+        "Choose a performance question and agree on the reporting period, comparison group, and reference totals.",
+        "Reconcile source records, document metric definitions, and verify that each comparison uses the agreed population."
+      ],
+      "finance": [
+        "Select a closed financial period and provide the applicable rates, contract terms, and payment history.",
+        "Reproduce the calculation and trace variances to the specific terms, claim lines, or adjustments that caused them."
+      ],
+      "data": [
+        "Provide representative records, expected volumes, interface specifications, and the rules for correcting a delivery.",
+        "Configure mappings and validation checks, then test failures and corrections with each source team."
+      ],
+      "care": [
+        "Select a clinic and identify which information staff and patients may view at each stage of a visit.",
+        "Configure roles and release rules, then verify the workflow with clinical and administrative staff."
+      ]
+    },
+    "engagementModels": {
+      "advisory": "A clinical or business sponsor sets the decision to be made. We assess current performance, compare options, and present the costs, dependencies, and operational risks of each.",
+      "data-integration": "The teams responsible for each system agree on representative records and expected results. We test the mapping, resolve discrepancies, and document how to handle future changes.",
+      "engineering": "Your product owner sets release priorities. Our engineers work in short delivery cycles with your team, demonstrating each workflow and testing it against agreed acceptance criteria.",
+      "managed-services": "We agree on operating hours, escalation paths, and continuity requirements with your service owners. Before transition, both teams rehearse a disruption and verify recovery."
+    },
+    "workSamples": {
+      "population": {
+        "rows": [
+          ["120", "Open gaps at each clinic"],
+          ["85", "Clinic A · tests already completed"],
+          ["35", "Clinic A · patients due for outreach"]
+        ],
+        "body": "Clinic B confirms all 120 patients still need follow-up. The network assigns outreach for 155 people and corrects the missing lab records at Clinic A."
+      },
+      "riskAdjustment": {
+        "rows": [
+          ["1.12", "Previous estimate"],
+          ["−0.04", "Model change"],
+          ["1.08", "Same members, revised model"]
+        ],
+        "body": "The latest estimate is 1.06. The model change explains 0.04 of the 0.06 decline. The team investigates the remaining 0.02 against the accepted encounters."
+      },
+      "intake": {
+        "rows": [
+          ["84,000", "Enrollment records at close"],
+          ["240", "Existing records corrected"],
+          ["84,000", "Records after replacement"]
+        ],
+        "body": "The second file replaces 240 records using their original identifiers. The reporting team can distinguish a correction from a new enrollment."
+      },
+      "validation": {
+        "rows": [
+          ["2,400", "Laboratory results received"],
+          ["18", "Results with a unit code issue"],
+          ["2,382", "Results passing the first check"]
+        ],
+        "body": "After the laboratory corrects its mapping, the team rechecks the 18 affected results and reconciles the batch against the original delivery."
+      }
+    },
+    "serviceLinks": "Related Services & Software",
+    "breakdown": "By the Numbers",
+    "contractDetail": "The quality rate determines whether the network earns a share of savings. Compare the two settlement calculations, then trace the difference to the contract minimum."
+  }
 }

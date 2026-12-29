@@ -271,35 +271,6 @@ export function Specifications({ site }: SiteProps) {
     </article>
   )
 }
-export function Updates({ site }: SiteProps) {
-  const { lang, c } = site,
-    t = translate(lang)
-  return (
-    <article className="history wrap" id="product-updates">
-      <div className="log-heading">
-        <h1>{t(c.history)}</h1>
-        <span>{c.updates[0].date.slice(0, 4)}</span>
-      </div>
-      <p className="resource-deck">{t(c.historyLead)}</p>
-      <div className="ledger">
-        {c.updates.map(({ date, label, items }) => (
-          <div className="log-date" key={date}>
-            <time dateTime={date}>{label}</time>
-            <div>
-              {items.map(([text, name]) => (
-                <div className="item" key={text}>
-                  <p>{t(text)}</p>
-                  <span>{t(name)}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-      <PageLink site={site} to="home" className="back" label={c.back} />
-    </article>
-  )
-}
 export function DocumentPage({ site }: SiteProps) {
   const { lang, c, u, id } = site,
     t = translate(lang),

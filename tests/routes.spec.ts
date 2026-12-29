@@ -26,7 +26,7 @@ test("Exported routes, bilingual metadata, public links and section targets", ()
       references.add(href.startsWith("#") ? path + href : href)
     }
   }
-  expect(paths.size).toBe(136)
+  expect(paths.size).toBe(148)
   expect(products.length).toBe(20)
   expect(services.length).toBe(24)
   for (const ref of references) {
@@ -44,6 +44,10 @@ test("Exported routes, bilingual metadata, public links and section targets", ()
         const item = site.items[id]!
         expect(item.product).toMatch(/^NorwynOne /)
         expect(item.points).toHaveLength(3)
+        const content = site.c.offering[id as keyof typeof site.c.offering]
+        for (const key of ["source", "result", "users", "acceptance"]) {
+          expect(content, site.title(id)).toHaveProperty(key, expect.any(String))
+        }
       }
       if (site.section === "services") expect(site.items[id]?.delivery).toBeTruthy()
     }

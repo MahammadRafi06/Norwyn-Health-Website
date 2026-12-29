@@ -1,16 +1,16 @@
-import { families, practices, featured, audiences } from "@/content/site"
+import { portfolio, practices, audiences } from "@/content/site"
 import { isConsultation, type SiteProps } from "@/lib/content"
 import { translate } from "./text"
 import { Icon, Pictogram } from "./icons"
-import { Jump } from "./links"
-import { Hero, Expertise, Report } from "./features"
-import { Rows, ReadingList } from "./sections"
+import { Jump, PageLink, InquiryLink } from "./links"
+import { ContractExample } from "./illustrations"
+import { Mast, ReadingList } from "./sections"
 import { Contact } from "./contact"
 
-function Inquiries({ site }: SiteProps) {
+export function Inquiries({ site }: SiteProps) {
   const { lang, u, c } = site,
     f = c.contact
-  const groups = families.map((g) => ({
+  const groups = portfolio(lang).map((g) => ({
     label: u[g.id],
     options: g.items.map((id) => {
       const name = c.offering[id].product
@@ -22,92 +22,220 @@ function Inquiries({ site }: SiteProps) {
     }),
   }))
   return (
-    <Contact
-      lang={lang}
-      form={f}
-      labels={{ mode: u.serviceMode, topic: u.selectTopic }}
-      sales={{ title: u.salesContact, intro: u.salesAsk, send: u.salesRequest }}
-      modes={{
-        contact: {
-          title: u.contact,
-          intro: u.contactLead,
-          send: u.contactButton,
-          tab: u.contactTab,
-          general: u.contactGeneral,
-          groups: [],
-        },
-        product: {
-          title: f.title,
-          intro: f.intro,
-          send: f.send,
-          tab: u.productChoice,
-          general: u.general,
-          groups,
-        },
-        service: {
-          title: u.serviceContact,
-          intro: u.serviceAsk,
-          send: u.serviceRequest,
-          tab: u.serviceChoice,
-          general: u.serviceGeneral,
-          groups: practices.map((p) => ({
-            label: u[p.label],
-            options: p.items.map((id) => ({ id, label: site.title(id) })),
-          })),
-        },
-      }}
-    />
+    <>
+      <Mast
+        site={site}
+        title={site.v.contactTitle}
+        lead={site.v.contactIntro}
+        variant="nh-contact-head"
+      />
+      <Contact
+        lang={lang}
+        form={f}
+        labels={{ mode: u.serviceMode, topic: u.selectTopic }}
+        sales={{ title: u.salesContact, intro: u.salesAsk, send: u.salesRequest }}
+        modes={{
+          contact: {
+            title: u.contact,
+            intro: u.contactLead,
+            send: u.contactButton,
+            tab: u.contactTab,
+            general: u.contactGeneral,
+            groups: [],
+          },
+          product: {
+            title: f.title,
+            intro: f.intro,
+            send: f.send,
+            tab: u.productChoice,
+            general: u.general,
+            groups,
+          },
+          service: {
+            title: u.serviceContact,
+            intro: u.serviceAsk,
+            send: u.serviceRequest,
+            tab: u.serviceChoice,
+            general: u.serviceGeneral,
+            groups: practices.map((p) => ({
+              label: u[p.label],
+              options: p.items.map((id) => ({ id, label: site.title(id) })),
+            })),
+          },
+        }}
+      />
+    </>
+  )
+}
+export function RegionLinks({ site, compact = false }: SiteProps & { compact?: boolean }) {
+  const { lang, v } = site,
+    t = translate(lang)
+  const keys = lang === "ar" ? (["gulf", "us"] as const) : (["us", "gulf"] as const)
+  if (compact)
+    return (
+      <div className="nh-markets">
+        <Icon name="globe" />
+        {keys.map((id) => (
+          <PageLink key={id} site={site} to={id} />
+        ))}
+      </div>
+    )
+  return (
+    <section className="nh-regions">
+      <div className="wrap nh-regions-inner">
+        <div>
+          <h2>{t(v.regions)}</h2>
+          <p>{t(v.regionLead)}</p>
+        </div>
+        {keys.map((key) => (
+          <a href={site.href(key)} key={key}>
+            <h3>
+              {t(site.title(key))}
+              <Icon name="out" />
+            </h3>
+            <p>{t(site.intro(key))}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+export function Families({ site, full = false }: SiteProps & { full?: boolean }) {
+  const { v, u, lang } = site,
+    t = translate(lang)
+  return (
+    <section className="wrap nh-families">
+      <div className="nh-section">
+        <div>
+          <h2>{t(full ? v.capabilityGroup : u.productHeading)}</h2>
+          {!full && <p>{t(u.productShort)}</p>}
+        </div>
+        <Jump site={site} to="products" label={u.exploreAll} />
+      </div>
+      <div className="nh-groups">
+        {portfolio(lang).map((group) => (
+          <article key={group.id}>
+            <a href={site.href("products", "area-" + group.id)}>
+              <div className="nh-emblem">
+                <Pictogram
+                  name={
+                    ["measure", "population", "enterprise", "contracts", "validation", "ehr"][
+                      group.index
+                    ]
+                  }
+                />
+                <Icon name="out" />
+              </div>
+              <h3>{t(u[group.id])}</h3>
+              <p>{t(v.familyNotes[group.index])}</p>
+            </a>
+            {full && (
+              <ul>
+                {group.items.map((id) => (
+                  <li key={id}>
+                    <PageLink site={site} to={id} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+      {!full && (
+        <div className="nh-platform-row">
+          <Jump site={site} to="platform" label={v.viewPlatform} />
+          <span>{t(v.platformDesc)}</span>
+        </div>
+      )}
+    </section>
+  )
+}
+export function Close({ site }: SiteProps) {
+  const { v, lang } = site,
+    t = translate(lang)
+  return (
+    <section className="nh-close">
+      <div className="wrap">
+        <div>
+          <h2>{t(v.cta)}</h2>
+          <p>{t(v.ctaText)}</p>
+        </div>
+        <InquiryLink site={site} />
+      </div>
+    </section>
   )
 }
 export function Home({ site }: SiteProps) {
-  const { lang, c, u, href, title, intro } = site,
+  const { lang, u, v, href, title, intro } = site,
     t = translate(lang)
-  const { story, coverLabel, coverTopics, prev, next } = u
   return (
     <>
-      <Hero lang={lang} content={c.slides} labels={{ story, coverLabel, coverTopics, prev, next }} />
+      <section className="nh-hero">
+        <div aria-hidden="true" className="nh-drawing" />
+        <div className="wrap">
+          <div className="nh-copy">
+            <RegionLinks site={site} compact />
+            <h1 className="nh-display">
+              {t(v.heroA)} <span>{t(v.heroB)}</span>
+            </h1>
+            <p>{t(v.heroText)}</p>
+            <div className="feature-links nh-actions">
+              <PageLink site={site} to="products" className="button primary" label={v.products} arrow />
+              <PageLink
+                site={site}
+                to="services"
+                label={v.services}
+                className="button nh-outline"
+                arrow
+              />
+            </div>
+          </div>
+        </div>
+      </section>
       <section className="audience-band">
         <div className="wrap audience-links">
           <h2>{t(u.audiences)}</h2>
-          {audiences.map((id) => (
-            <a href={href(id)} key={id}>
-              <Pictogram name={id} />
+          {audiences.map((key) => (
+            <a href={href(key)} key={key}>
+              <Pictogram name={key} />
               <div>
-                <h3>{t(title(id))}</h3>
-                <p>{t(intro(id))}</p>
+                <h3>{t(title(key))}</h3>
+                <p>{t(intro(key))}</p>
               </div>
               <Icon name="out" />
             </a>
           ))}
         </div>
       </section>
-      <section className="portfolio">
-        <div className="wrap show-grid">
-          <div className="section-name">
-            <div>
-              <h2>{t(u.productHeading)}</h2>
-              <p>{t(u.productShort)}</p>
-            </div>
-            <Jump site={site} to="products" label={u.exploreAll} />
-          </div>
-          <Rows rows={featured.map(site.row)} lang={lang} />
-        </div>
-      </section>
-      <section className="expertise wrap">
-        <div className="expertise-heading">
-          <h2>{t(u.serviceHeading)}</h2>
+      <Families site={site} />
+      <ContractExample lang={lang} copy={v} />
+      <section className="wrap nh-practices">
+        <div>
+          <div className="nh-label">{t(v.engage)}</div>
+          <h2>{t(v.servicesTitle)}</h2>
           <p>{t(u.serviceIntro)}</p>
+          <Jump site={site} to="services" label={u.seeAll} />
         </div>
-        <Expertise lang={lang} items={u.expertise} all={u.seeAll} />
+        <div>
+          {practices.map((p) => (
+            <a href={href("services", p.id)} key={p.id}>
+              <h3>
+                {t(u[p.label])}
+                <Icon />
+              </h3>
+              <p>{t(u[p.intro])}</p>
+            </a>
+          ))}
+        </div>
       </section>
-      <Report lang={lang} x={u.measureDemo} />
+      <RegionLinks site={site} />
       <ReadingList
         site={site}
         title={u.insightHeading}
-        keys={["qualityExample", "rateGuide", "fileGuide"]}
+        keys={["qualityExample", "settlementGuide", "modernizationGuide"]}
         all="resources"
       />
-      <Inquiries site={site} />
+      <Close site={site} />
     </>
   )
 }
