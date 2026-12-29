@@ -968,16 +968,21 @@ html[lang="ar"] .nh-actions .button {
     margin-bottom: 8px;
   }
 }
-@media (max-width: 423px) {
+@media (max-width: 480px) {
+  .nh-hero .nh-copy .nh-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+  }
   .nh-hero .nh-actions .button,
   html[lang="ar"] .nh-hero .nh-actions .button {
     font-size: clamp(0.78rem, 3.55vw, 0.91rem);
-    gap: 6px;
-    padding-inline: 10px;
+    gap: 5px;
+    padding-inline: 5px;
   }
-  .nh-hero .nh-actions {
-    gap: 8px;
-  }
+}
+@media (max-width: 423px) {
   .nh-contract {
     padding: 18px;
   }
