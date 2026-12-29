@@ -1,6 +1,6 @@
 # Norwyn Health Website
 
-This repository contains the English and Arabic editions of the Norwyn Health 8.3 design. Next.js App Router generates the website as static HTML. React handles the interactive controls. The site can run on a static host with no application server, remote fonts or third-party page requests.
+This repository contains the English and Arabic editions of the Norwyn Health corporate website. Next.js App Router generates the website as static HTML. React handles the interactive controls. The site can run on a static host with no application server, remote fonts or third-party page requests.
 
 ## Local development
 
@@ -43,19 +43,19 @@ The workflow in `.github/workflows/quality.yml` runs the checks on pull requests
 - `src/content/en.json` and `src/content/ar.json` hold localized copy. Keep the object keys and product names aligned. The English file defines the structural TypeScript contract for both.
 - `src/lib/content.ts` resolves page titles, descriptions, product and service labels, and search records. The server generates the search files under `/search/`. The browser requests one file on first use.
 - `src/components/` holds the page layouts and interactive components. Reuse these in both delivery formats. `scripts/offline/` adapts asset loading and hash navigation for local files.
-- `src/styles/index.css` defines the cascade order. Layouts use logical properties for right-to-left support. Art direction and mobile crops live in `src/styles/assets.css`, `photography.css` and `edition.css`.
-- `public/` contains the logo, local fonts and their license notices, and the 36 illustrative photographs and nine small-screen variants from version 8.3. These scenes use generated imagery. They do not depict customers or actual patient records. The quality illustration is a count-based SVG.
+- `src/styles/index.css` defines the cascade order. Layouts use logical properties for right-to-left support. Art direction and mobile crops live in `src/styles/assets.css`, `photography.css` `edition.css` and `enterprise.css`.
+- `public/` contains the logo, local fonts and their license notices, and the 36 illustrative photographs and nine small-screen variants from version 8.3. These scenes use generated imagery. They do not depict customers or actual patient records. The homepage artwork is an original SVG. The quality and shared-savings examples use illustrative inputs and calculations in React.
 - `tests/` covers public URLs, internal anchors, both text directions, phone and desktop widths, buyer journeys, search, filters, keyboard controls, form privacy, offline navigation and selected accessibility checks.
 
 ## Editing the portfolio
 
-For a new offering, add its route, family or practice, audience associations, related links, photo and search terms in `site.ts`. Add the same key to `offering` in both language files. A product has a brand name, local function, short description, page headline, introductory copy, capability list and buyer example. A service has a scope, deliverables and acceptance criteria. Update the expected portfolio counts in the route tests when the inventory changes.
+For a new offering, add its route, family or practice, audience associations, related links, photo and search terms in `site.ts`. Add the same key to `offering` in both language files. A product has a brand name, local function, short description, page headline, introductory copy, intended users, inputs, output, capability list, buyer example and acceptance criteria. A service has a scope, deliverables, a worked example and a link to related software. Update the expected portfolio counts in the route tests when the inventory changes.
 
 The `consultations` list sends prospective products to a specialist discussion. Other products use a demo request. General contact and services each have a separate path through the form. Only recognized public targets are carried between languages.
 
 ## Release boundary
 
-The default build is a review edition with indexing disabled. The inquiry form validates locally, clears valid entries and sends nothing. The confirmation explicitly reports a local check. Do not enter personal health information.
+The default build is a review edition with indexing disabled. The inquiry form validates locally, clears the fields and displays a temporary summary. No inquiry is sent. Clearing the summary or leaving the page discards it. Do not enter personal health information.
 
 Before publication, confirm product availability and brand approvals, approve legal and contact details in both languages, and integrate the organization's approved inquiry service with server-side validation, privacy controls and abuse prevention. Verify the content and run a manual accessibility review. Automated checks do not establish full conformance.
 

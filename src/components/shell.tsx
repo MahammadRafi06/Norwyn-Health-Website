@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { audiences, families, practices, reading } from "@/content/site"
+import { audiences, portfolio, practices, reading } from "@/content/site"
 import { sections, legalPages, type SiteProps, type Category } from "@/lib/content"
 import type { Page } from "@/lib/routing"
 import { Icon } from "./icons"
@@ -54,7 +54,7 @@ function Flyout({ site, category }: SiteProps & { category: Category }) {
                   className="column-heading"
                   label={u[p.label]}
                 />
-                <PageList site={site} keys={p.featured} />
+                <PageList site={site} keys={p.items} />
               </div>
             ))}
           </div>
@@ -62,7 +62,7 @@ function Flyout({ site, category }: SiteProps & { category: Category }) {
       </div>
     )
   const suite = category === "products",
-    columns = suite ? families : reading
+    columns = suite ? portfolio(lang) : reading
   return (
     <div className="flyout">
       <div className="wrap fly-body">
@@ -70,6 +70,13 @@ function Flyout({ site, category }: SiteProps & { category: Category }) {
           <strong>{suite ? <SuiteMark /> : t(title(category))}</strong>
           <p>{t(intro(category))}</p>
           <Jump site={site} to={category} label={u[all[category]]} />
+          {suite && <Jump site={site} to="platform" label={site.v.viewPlatform} />}
+          {category === "audiences" && (
+            <div className="nh-markets">
+              <PageLink site={site} to={lang === "ar" ? "gulf" : "us"} />
+              <PageLink site={site} to={lang === "ar" ? "us" : "gulf"} />
+            </div>
+          )}
         </div>
         <div className={"fly-links" + (suite ? " product-menu" : "")}>
           {category === "audiences"
@@ -100,9 +107,9 @@ export function Header({ site }: SiteProps) {
   const topic =
     section === "services" || section === "products"
       ? id
-      : id === "services" || id === "company"
+      : id === "services"
         ? "services"
-        : section === "audiences" || id === "products"
+        : section === "audiences" || id === "products" || id === "platform"
           ? "demo"
           : "contact"
   const { searchLabel, search, close, searchInput, suggestions, results, noMatch, reset } = u
@@ -130,7 +137,14 @@ export function Header({ site }: SiteProps) {
           <details
             name="nav-menu"
             key={key}
-            className={"subnav" + (section === key || id === key ? " current" : "")}
+            className={
+              "subnav" +
+              (section === key ||
+              id === key ||
+              (key === "products" && ["platform", "updates"].includes(id))
+                ? " current"
+                : "")
+            }
           >
             <summary>
               {t(title(key))}
@@ -139,7 +153,43 @@ export function Header({ site }: SiteProps) {
             <Flyout site={site} category={key} />
           </details>
         ))}
-        <PageLink site={site} to="company" label={u.company} className="company-link" />
+        <details
+          name="nav-menu"
+          className={
+            "subnav" +
+            (["company", "us", "gulf", "contact", "controls", "planning", "specifications"].includes(id)
+              ? " current"
+              : "")
+          }
+        >
+          <summary>
+            {t(u.company)}
+            <Icon name="chevron" />
+          </summary>
+          <div className="flyout">
+            <div className="wrap fly-body">
+              <div className="fly-intro">
+                <strong>{t(site.v.companyTitle)}</strong>
+                <p>{t(site.intro("company"))}</p>
+                <Jump site={site} to="company" label={site.v.companyCTA} />
+              </div>
+              <div className="fly-links">
+                <div>
+                  <p>{t(u.company)}</p>
+                  <PageList site={site} keys={["company", "controls", "contact"]} />
+                </div>
+                <div>
+                  <p>{t(site.v.allRegions)}</p>
+                  <PageList site={site} keys={lang === "ar" ? ["gulf", "us"] : ["us", "gulf"]} />
+                </div>
+                <div>
+                  <p>{t(site.v.implementation)}</p>
+                  <PageList site={site} keys={["platform", "updates", "specifications", "planning"]} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
       </Navigation>
     </>
   )
@@ -176,7 +226,13 @@ export function Footer({ site }: SiteProps) {
                 </ul>
               ) : key === "products" ? (
                 <ul>
-                  {families.map((f) => (
+                  <li>
+                    <PageLink site={site} to="platform" />
+                  </li>
+                  <li>
+                    <PageLink site={site} to="updates" />
+                  </li>
+                  {portfolio(lang).map((f) => (
                     <li key={f.id}>
                       <PageLink site={site} to="products" fragment={"area-" + f.id} label={u[f.id]} />
                     </li>
@@ -185,20 +241,7 @@ export function Footer({ site }: SiteProps) {
               ) : (
                 <PageList
                   site={site}
-                  keys={
-                    key === "audiences"
-                      ? audiences
-                      : [
-                          "rateGuide",
-                          "fileGuide",
-                          "qualityExample",
-                          "clinical",
-                          "planning",
-                          "controls",
-                          "specifications",
-                          "updates",
-                        ]
-                  }
+                  keys={key === "audiences" ? audiences : reading.flatMap((g) => [...g.items])}
                 />
               )}
             </div>
@@ -206,14 +249,23 @@ export function Footer({ site }: SiteProps) {
           <div>
             <PageLink site={site} to="company" label={u.company} className="foot-title" />
             <ul>
+              {(
+                ["company", "us", "gulf", "controls", "planning", "specifications", "contact"] as const
+              ).map((key) => (
+                <li key={key}>
+                  <PageLink site={site} to={key} />
+                </li>
+              ))}
               <li>
-                <PageLink site={site} to="company" />
+                <PageLink site={site} to="contact" fragment="request-a-demo" label={c.demo} />
               </li>
               <li>
-                <PageLink site={site} to="home" fragment="request-a-demo" label={c.demo} />
-              </li>
-              <li>
-                <PageLink site={site} to="home" fragment="interest-services" label={u.serviceAction} />
+                <PageLink
+                  site={site}
+                  to="contact"
+                  fragment="interest-services"
+                  label={u.serviceAction}
+                />
               </li>
               <li>
                 <LanguageLink id={id} lang={lang} label={c.switchLang} />

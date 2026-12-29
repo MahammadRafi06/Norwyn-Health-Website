@@ -24,7 +24,16 @@ export type Entry = {
   worked?: string
   delivery?: string
 }
-export type Product = Entry & { product: string; headline: string; priority: string; caseTitle: string }
+export type Product = Entry & {
+  product: string
+  headline: string
+  priority: string
+  caseTitle: string
+  users: string
+  source: string
+  result: string
+  acceptance: string
+}
 export type Audience = (typeof audiences)[number]
 export type Category = "audiences" | "products" | "services" | "resources"
 export type Practice = (typeof practices)[number]
@@ -46,12 +55,17 @@ export function isAudience(id: Page): id is Audience {
 }
 export function getSite({ id, lang }: Route) {
   const c = locales[lang],
-    u = c.corp
+    u = c.corp,
+    v = c.edition
   const section = sections.find((key) => categories[key].some((item) => item === id))
   const items: Partial<Record<Page, Entry>> = c.offering
   const legal: Partial<Record<Page, Copy["legal"][Legal]>> = c.legal
   const labels: Partial<Record<Page, string>> = {
     home: u.home,
+    contact: v.contact,
+    us: v.us,
+    gulf: v.gulf,
+    platform: v.platform,
     specifications: c.specs.link,
     updates: c.history,
     controls: u.security,
@@ -67,6 +81,10 @@ export function getSite({ id, lang }: Route) {
   }
   const summaries: Partial<Record<Page, string>> = {
     home: c.description,
+    contact: v.contactDesc,
+    us: v.usDesc,
+    gulf: v.gulfDesc,
+    platform: v.platformDesc,
     clinical: u.clinicalDesc,
     qualityExample: u.qualityExampleDesc,
     controls: u.controlDesc,
@@ -114,6 +132,7 @@ export function getSite({ id, lang }: Route) {
     lang,
     c,
     u,
+    v,
     section,
     items,
     legal,
@@ -138,7 +157,15 @@ export function searchIndex(lang: Language) {
     ...products,
     ...services,
     ...resources,
+    "updates",
+    "specifications",
+    "planning",
+    "controls",
     "company",
+    "platform",
+    "us",
+    "gulf",
+    "contact",
     ...legalPages,
   ]
   return keys.map((key) => {

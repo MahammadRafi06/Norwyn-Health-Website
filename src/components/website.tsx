@@ -2,7 +2,8 @@ import { SectionTracker } from "./section-tracker"
 import { getSite, type SiteProps } from "@/lib/content"
 import type { Route } from "@/lib/routing"
 import { Header, Footer } from "./shell"
-import { Home } from "./home"
+import { Company, Region, Platform, Guides } from "./company"
+import { Home, Inquiries } from "./home"
 import { Detail, Directory, ProductPage, Services, ServicePage } from "./offerings"
 import {
   ClinicalStory,
@@ -10,7 +11,6 @@ import {
   Security,
   Questions,
   Specifications,
-  Updates,
   DocumentPage,
 } from "./resources"
 
@@ -35,7 +35,16 @@ function Content({ site }: SiteProps) {
     case "specifications":
       return <Specifications site={site} />
     case "updates":
-      return <Updates site={site} />
+      return <Guides site={site} />
+    case "us":
+    case "gulf":
+      return <Region site={site} />
+    case "company":
+      return <Company site={site} />
+    case "platform":
+      return <Platform site={site} />
+    case "contact":
+      return <Inquiries site={site} />
   }
   if (site.section === "products") return <ProductPage site={site} />
   if (site.section === "services") return <ServicePage site={site} />

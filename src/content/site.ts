@@ -1,5 +1,9 @@
 export const paths = {
   home: "/",
+  contact: "/contact/",
+  platform: "/products/overview/",
+  us: "/markets/united-states/",
+  gulf: "/markets/gulf/",
   audiences: "/who-we-serve/",
   products: "/products/",
   services: "/services/",
@@ -52,6 +56,8 @@ export const paths = {
   testing: "/services/software-testing/",
   identity: "/services/identity-access/",
   support: "/services/application-support/",
+  settlementGuide: "/resources/shared-savings-settlements/",
+  modernizationGuide: "/resources/claims-system-migration/",
   fileGuide: "/resources/reconciling-a-file/",
   rateGuide: "/resources/quality-rates/",
   planning: "/resources/implementation/",
@@ -96,38 +102,44 @@ export const families = [
   },
 ] as const
 
+// Put regional priorities first without changing a product’s stable URL or its family.
+export function portfolio(lang: "en" | "ar") {
+  const order = lang === "ar" ? [0, 1, 4, 5, 3, 2] : [0, 1, 2, 3, 4, 5]
+  return order.map((index) => {
+    const group = families[index]
+    const items =
+      lang === "ar" && group.id === "quality"
+        ? (["measure", "retrieval", "riskAdjustment", "stars"] as const)
+        : group.items
+    return { ...group, index, items }
+  })
+}
 export const practices = [
   {
-    id: "health-plans",
+    id: "advisory",
     label: "planServices",
-    buyer: "payers",
-    items: ["enrolment", "claims", "networks", "authorisation", "members", "risk"],
-    featured: ["claims", "enrolment", "risk"],
+    items: ["strategy", "programme", "risk", "value", "revenue", "operations"],
     short: "planShort",
     intro: "planServicesIntro",
   },
   {
-    id: "healthcare-providers",
+    id: "data-integration",
     label: "careServices",
-    buyer: "providers",
-    items: ["coordination", "clinicalSystems", "access", "diagnostics", "revenue", "operations"],
-    featured: ["coordination", "clinicalSystems", "revenue"],
+    items: ["analytics", "integration", "governance", "diagnostics", "networks", "identity"],
     short: "careShort",
     intro: "careServicesIntro",
   },
   {
-    id: "strategy-data",
+    id: "engineering",
     label: "dataServices",
-    items: ["programme", "value", "integration", "analytics", "governance", "strategy"],
-    featured: ["programme", "analytics", "integration"],
+    items: ["engineering", "members", "claims", "authorisation", "automation", "testing"],
     short: "dataShort",
     intro: "dataServicesIntro",
   },
   {
-    id: "engineering-operations",
+    id: "managed-services",
     label: "techServices",
-    items: ["engineering", "rollout", "automation", "testing", "identity", "support"],
-    featured: ["engineering", "rollout", "support"],
+    items: ["rollout", "clinicalSystems", "enrolment", "coordination", "access", "support"],
     short: "techShort",
     intro: "techServicesIntro",
   },
@@ -138,7 +150,7 @@ export const audiences = ["payers", "providers", "agencies"] as const
 export const reading = [
   {
     id: "briefings",
-    items: ["rateGuide", "fileGuide", "planning"],
+    items: ["settlementGuide", "modernizationGuide"],
   },
   {
     id: "examples",
@@ -146,7 +158,7 @@ export const reading = [
   },
   {
     id: "reference",
-    items: ["controls", "specifications", "updates"],
+    items: ["rateGuide", "fileGuide"],
   },
 ] as const
 
@@ -186,15 +198,6 @@ export const markets = {
   },
 } as const
 
-export const featured = [
-  "measure",
-  "population",
-  "riskAdjustment",
-  "enterprise",
-  "pricing",
-  "rcm",
-] as const
-
 export const productUse = {
   payers: [
     "measure",
@@ -202,7 +205,6 @@ export const productUse = {
     "riskAdjustment",
     "retrieval",
     "population",
-    "careManagement",
     "authorization",
     "enterprise",
     "medicalCost",
@@ -211,43 +213,26 @@ export const productUse = {
     "contracts",
     "pricing",
     "integrity",
-    "intake",
-    "validation",
-    "exchange",
   ],
   providers: [
     "measure",
-    "riskAdjustment",
-    "retrieval",
     "population",
     "careManagement",
     "authorization",
-    "enterprise",
-    "medicalCost",
-    "network",
-    "pharmacy",
     "contracts",
     "pricing",
     "rcm",
-    "intake",
-    "validation",
     "exchange",
     "ehr",
     "patient",
   ],
-  agencies: [
-    "measure",
-    "population",
-    "careManagement",
-    "enterprise",
-    "network",
-    "medicalCost",
-    "intake",
-    "validation",
-    "exchange",
-  ],
+  agencies: ["measure", "population", "enterprise", "intake", "validation", "exchange"],
 } as const
-
+export const serviceUse = {
+  payers: ["enrolment", "claims", "networks", "authorisation", "members", "risk"],
+  providers: ["coordination", "clinicalSystems", "access", "diagnostics", "revenue", "operations"],
+  agencies: ["programme", "integration", "governance", "analytics", "rollout", "identity"],
+} as const
 export const consultations = [
   "stars",
   "riskAdjustment",
@@ -264,17 +249,43 @@ export const consultations = [
   "exchange",
 ] as const
 
+export const serviceProducts = {
+  strategy: "enterprise",
+  programme: "measure",
+  risk: "riskAdjustment",
+  value: "contracts",
+  revenue: "rcm",
+  operations: "enterprise",
+  analytics: "enterprise",
+  integration: "exchange",
+  governance: "validation",
+  diagnostics: "exchange",
+  networks: "network",
+  identity: "ehr",
+  engineering: "patient",
+  members: "careManagement",
+  claims: "integrity",
+  authorisation: "authorization",
+  automation: "retrieval",
+  testing: "validation",
+  rollout: "intake",
+  clinicalSystems: "ehr",
+  enrolment: "intake",
+  coordination: "careManagement",
+  access: "patient",
+  support: "exchange",
+} as const
 export const related = {
-  stars: ["measure", "population", "pharmacy"],
+  stars: ["measure", "population", "programme"],
   riskAdjustment: ["retrieval", "risk", "measure"],
-  retrieval: ["riskAdjustment", "measure", "integrity"],
+  retrieval: ["riskAdjustment", "measure", "risk"],
   careManagement: ["population", "coordination", "patient"],
   authorization: ["careManagement", "authorisation", "exchange"],
   enterprise: ["medicalCost", "network", "analytics"],
-  medicalCost: ["pharmacy", "contracts", "network"],
+  medicalCost: ["pharmacy", "contracts", "analytics"],
   network: ["pricing", "medicalCost", "networks"],
-  pharmacy: ["medicalCost", "stars", "population"],
-  pricing: ["network", "contracts", "rcm"],
+  pharmacy: ["medicalCost", "stars", "analytics"],
+  pricing: ["network", "contracts", "value"],
   integrity: ["claims", "retrieval", "medicalCost"],
   rcm: ["pricing", "revenue", "authorization"],
   exchange: ["validation", "intake", "integration"],
@@ -282,10 +293,12 @@ export const related = {
   intake: ["validation", "population", "integration", "fileGuide"],
   validation: ["intake", "integration", "specifications", "fileGuide"],
   population: ["measure", "coordination", "qualityExample"],
-  contracts: ["intake", "population", "rateGuide", "planning"],
+  contracts: ["intake", "population", "value", "planning"],
   ehr: ["patient", "rollout", "clinical", "controls"],
-  patient: ["ehr", "clinical", "planning"],
+  patient: ["ehr", "clinical", "access"],
   fileGuide: ["intake", "validation", "integration"],
+  settlementGuide: ["contracts", "value", "measure"],
+  modernizationGuide: ["claims", "rollout", "testing"],
   rateGuide: ["measure", "programme", "qualityExample"],
   company: ["population", "programme", "services"],
   enrolment: ["claims", "members"],
@@ -370,6 +383,8 @@ export const banners = {
   planning: "software",
   controls: "cloud",
   fileGuide: "analysis",
+  modernizationGuide: "development",
+  settlementGuide: "finance",
   rateGuide: "rates",
   qualityExample: "campus",
 } as const
@@ -418,59 +433,16 @@ export const synonyms = {
   intake: "file receipt ingestion",
   validation: "validator",
   contracts: "VBC shared savings",
-  measure: "CQM eCQM quality measures clinical quality indicators",
+  platform: "NorwynOne platform products portfolio المنصة",
+  us: "Medicare Advantage CMS United States HEDIS NCQA",
+  gulf: "Saudi Arabia UAE NPHIES DOH JAWDA NABIDH دبي أبوظبي السعودية نفيس",
+  contact: "contact demo sales اتصل بنا",
+  measure: "HEDIS digital CQM eCQM quality measures clinical quality indicators",
   population: "PHM population health management صحة السكان قياس مؤشرات الجودة",
   ehr: "EMR",
   patient: "patient portal",
   controls: "privacy access",
 } as const
-
-export const slides = [
-  {
-    primary: "products",
-    secondary: "services",
-  },
-  {
-    primary: "measure",
-    secondary: "population",
-  },
-  {
-    primary: "payers",
-    secondary: "riskAdjustment",
-  },
-  {
-    primary: "providers",
-    secondary: "rcm",
-  },
-] as const
-
-export const expertise = [
-  {
-    photo: "software",
-    primary: "programme",
-    secondary: "value",
-  },
-  {
-    photo: "analysis",
-    primary: "analytics",
-    secondary: "governance",
-  },
-  {
-    photo: "informatics",
-    primary: "integration",
-    secondary: "diagnostics",
-  },
-  {
-    photo: "development",
-    primary: "engineering",
-    secondary: "automation",
-  },
-  {
-    photo: "cloud",
-    primary: "rollout",
-    secondary: "support",
-  },
-] as const
 
 export const times = {
   reception: "08:42",

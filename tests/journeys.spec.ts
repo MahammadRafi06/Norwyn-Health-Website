@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test"
 import { languages, url } from "@/lib/routing"
-import { slides, productUse, practices } from "@/content/site"
+import { productUse, practices } from "@/content/site"
 import { getSite } from "@/lib/content"
 import { resolve } from "node:path"
 import { pathToFileURL } from "node:url"
@@ -8,18 +8,18 @@ for (const lang of languages) {
   const other = lang === "en" ? "ar" : "en"
   const site = getSite({ lang, id: "home" }),
     { href, u } = site
-  test(lang + " hero, keyboard, illustrated rates and expertise", async ({ page }) => {
+  test(lang + " homepage, settlement comparison, keyboard and quality rates", async ({ page }) => {
     await page.goto(href("home"))
-    for (const [i, slide] of slides.entries()) {
-      await page.locator('[data-jump="' + i + '"]').click()
-      await expect(page.locator(".feature-links a").first()).toHaveAttribute("href", href(slide.primary))
-      await expect(page.locator(".feature-links a").last()).toHaveAttribute(
-        "href",
-        href(slide.secondary),
-      )
-    }
-    await page.keyboard.press(lang === "en" ? "ArrowRight" : "ArrowLeft")
-    await expect(page.locator(".spotlight")).toHaveAttribute("data-view", "0")
+    await expect(page.locator(".nh-hero h1")).toContainText(site.v.heroA)
+    await expect(page.locator(".feature-links a").first()).toHaveAttribute("href", href("products"))
+    await expect(page.locator(".feature-links a").last()).toHaveAttribute("href", href("services"))
+    await expect(page.locator(".nh-groups article")).toHaveCount(6)
+    await expect(page.locator(".nh-payout dd").last()).toHaveText("$300,000")
+    await page.locator(".nh-compare button").last().press("Enter")
+    await expect(page.locator(".nh-payout dd").last()).toHaveText("$0")
+    await page.locator(".nh-compare button").first().press("Space")
+    await expect(page.locator(".nh-payout dd").last()).toHaveText("$300,000")
+    await page.goto(href("measure"))
     for (const i of [1, 0]) {
       await page.locator('[data-version="' + i + '"]').click()
       await expect(page.locator(".measure-result dd")).toHaveText(
@@ -27,11 +27,24 @@ for (const lang of languages) {
       )
       await expect(page.locator(".measure-result strong")).toContainText(i ? "80" : "77")
     }
-    for (const [i, scene] of ["software", "analysis", "informatics", "development", "cloud"].entries()) {
-      if (i) await page.locator(".expertise summary").nth(i).press("Enter")
-      await expect(page.locator(".expertise-photo")).toHaveAttribute("data-photo", scene)
-      await expect(page.locator(".expertise details[open]")).toHaveCount(1)
-    }
+  })
+  test(lang + " regional priorities, company navigation and product guides", async ({ page }) => {
+    await page.goto(href("home"))
+    const first = lang === "ar" ? "gulf" : "us"
+    await expect(page.locator(".nh-hero .nh-markets a").first()).toHaveAttribute("href", href(first))
+    await page.locator(".subnav summary").last().click()
+    await page.locator(".subnav[open] a[href='" + href(first) + "']").click()
+    await expect(page).toHaveURL(href(first))
+    await page
+      .locator("footer a[href='" + href("platform") + "']")
+      .first()
+      .click()
+    await expect(page.locator(".nh-architecture li")).toHaveCount(4)
+    await expect(page.locator(".nh-groups li a")).toHaveCount(20)
+    await page.locator(".nh-groups li a[href='" + href("contracts") + "']").click()
+    await page.locator(".nh-anchors a[href='#use-case']").click()
+    await page.locator(".nh-compare button").last().click()
+    await expect(page.locator(".nh-payout dd").last()).toHaveText("$0")
   })
   test(lang + " catalogue and cross-language search", async ({ page }) => {
     await page.goto(href("products"))
@@ -67,7 +80,7 @@ for (const lang of languages) {
     await expect(page.locator("#field-interest")).toHaveValue("claims")
     await page.fill("#field-name", "Fictional")
     await page.locator(".masthead .language").click()
-    await expect(page).toHaveURL(url(other, "home", "interest-claims"))
+    await expect(page).toHaveURL(url(other, "contact", "interest-claims"))
     await expect(page.locator("#field-interest")).toHaveValue("claims")
     await expect(page.locator("#field-name")).toHaveValue("")
     const submissions: string[] = []
@@ -81,7 +94,11 @@ for (const lang of languages) {
     await page.fill("#field-organisation", "Review")
     await page.locator(".submit").click()
     await expect(page.locator(".receipt")).toBeVisible()
+    await expect(page.locator(".receipt")).toContainText("example@example.invalid")
     await expect(page.locator("#field-email")).toHaveValue("")
+    await page.locator(".return-form").click()
+    await expect(page.locator(".nh-summary")).toHaveCount(0)
+    await expect(page.locator("#field-name")).toBeFocused()
     expect(submissions).toEqual([])
   })
   test(lang + " mobile menu, public anchors and payer demonstration", async ({ page }) => {
@@ -95,7 +112,7 @@ for (const lang of languages) {
     await page.locator(".mobile-request a").click()
     await expect(page.locator("#demo-name")).toHaveText(u.contact)
     await page.goto(href("payers"))
-    await page.locator(".buyer-actions .primary").click()
+    await page.locator(".page-mast .nh-actions .primary").click()
     await expect(page.locator("#field-interest")).toHaveValue("")
     await expect(page.locator("#demo-name")).toHaveText(site.c.contact.title)
     await page.goto(href("services", practices[1].id))
@@ -114,7 +131,7 @@ for (const lang of languages) {
         pathToFileURL(resolve("artifacts/Norwyn-Health-Nextjs-" + lang.toUpperCase() + ".html")).href,
       )
       await expect(page.locator("html")).toHaveAttribute("lang", lang)
-      await page.locator(".feature-links .button").click()
+      await page.locator(".feature-links .primary").click()
       await expect(page.locator(".catalogue")).toBeVisible()
       await page.locator("[data-item=measure]").click()
       await page.locator(".solution-cta a").click()

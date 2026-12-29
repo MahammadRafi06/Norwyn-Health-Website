@@ -1,9 +1,20 @@
-import { audiences, families, markets, practices, reading } from "@/content/site"
+import {
+  audiences,
+  families,
+  portfolio,
+  serviceProducts,
+  markets,
+  practices,
+  serviceUse,
+  reading,
+} from "@/content/site"
 import { isAudience, type SiteProps, type Practice, type Product } from "@/lib/content"
 import { Mast, Rows, ReadingList } from "./sections"
 import { Jump, PageLink, InquiryLink } from "./links"
 import { Icon } from "./icons"
-import { translate } from "./text"
+import { ContractExample, PrintButton } from "./illustrations"
+import { Pictogram } from "./icons"
+import { translate, SuiteMark } from "./text"
 import { Report, CaseStudies } from "./features"
 import { Catalogue } from "./catalogue"
 
@@ -13,14 +24,16 @@ export function Directory({ site }: SiteProps) {
   const { filter, all, familyFilter, allAreas, countLabel, clearFilter } = u
   return (
     <>
-      <Mast site={site} title={id === "products" ? u.suiteTitle : undefined} />
+      <Mast site={site} title={id === "products" ? u.suiteTitle : undefined}>
+        {id === "products" && <Jump site={site} to="platform" label={site.v.viewPlatform} />}
+      </Mast>
       <div className="wrap listing">
         {id === "products" ? (
           <>
             <Catalogue
               lang={lang}
               labels={{ filter, all, familyFilter, allAreas, countLabel, clearFilter }}
-              groups={families.map((f) => ({ id: f.id, label: u[f.id], rows: f.items.map(row) }))}
+              groups={portfolio(lang).map((f) => ({ id: f.id, label: u[f.id], rows: f.items.map(row) }))}
               markets={audiences.map((id) => ({ id, label: site.title(id) }))}
             />
             <section className="print-services">
@@ -47,19 +60,62 @@ export function ProductPage({ site }: SiteProps) {
   const { id, lang, c, u } = site,
     t = translate(lang)
   const item = site.items[id] as Product
+  const family = families.find((f) => f.items.some((key) => key === id))!
+  const plan = site.v.familyPlan[family.id]
+  const examples = site.v.workSamples
+  const sample = Object.hasOwn(examples, id) ? examples[id as keyof typeof examples] : undefined
   return (
     <article className="solution">
-      <Mast
-        site={site}
-        variant="product-mast"
-        title={item.headline}
-        lead={item.lead}
-        signature={item.product}
-      >
-        <div className="solution-cta">
-          <InquiryLink site={site} topic={id} />
+      <header className="nh-product">
+        <div className="wrap nh-product-grid">
+          <div>
+            <nav className="crumbs" aria-label={u.navPath}>
+              <PageLink site={site} to="home" />
+              <Icon />
+              <PageLink site={site} to="products" />
+              <Icon />
+              <PageLink site={site} to="products" fragment={"area-" + family.id} label={u[family.id]} />
+            </nav>
+            <div className="signature">
+              <SuiteMark product={item.product} />
+            </div>
+            <h1 className="nh-display">{t(item.headline)}</h1>
+            <p>{t(item.lead)}</p>
+            <div className="solution-cta nh-actions">
+              <InquiryLink site={site} topic={id} />
+              <PrintButton label={site.v.download} />
+            </div>
+          </div>
+          <dl className="nh-flow">
+            {[
+              [site.v.who, item.users, "population"],
+              [site.v.inputs, item.source, "intake"],
+              [site.v.outputs, item.result, "measure"],
+            ].map(([term, value, symbol]) => (
+              <div key={term}>
+                <dt>
+                  <Pictogram name={symbol} />
+                  {t(term)}
+                </dt>
+                <dd>{t(value)}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </Mast>
+      </header>
+      <nav className="nh-anchors" aria-label={site.v.productNav}>
+        <div className="wrap">
+          {[
+            ["benefit-title", u.functions],
+            ["use-case", site.v.example],
+            ["implementation", site.v.implementation],
+          ].map(([anchor, label]) => (
+            <a key={anchor} href={"#" + anchor}>
+              {t(label)}
+            </a>
+          ))}
+        </div>
+      </nav>
       <section className="benefits wrap" aria-labelledby="benefit-title">
         <div className="feature-label">{t(u.functions)}</div>
         <h2 id="benefit-title">{t(item.priority)}</h2>
@@ -73,19 +129,57 @@ export function ProductPage({ site }: SiteProps) {
         </div>
         {id === "population" && <p className="intended">{t(c.intended)}</p>}
       </section>
-      <section className="application">
-        <div className="wrap">
-          <div>
-            <div className="feature-label">{t(u.buyerCase)}</div>
-            <h2>{t(item.caseTitle)}</h2>
+      {id === "contracts" ? (
+        <ContractExample lang={lang} copy={site.v} detail />
+      ) : (
+        <section className="application" id="use-case">
+          <div className="wrap">
+            <div>
+              <div className="feature-label">{t(u.buyerCase)}</div>
+              <h2>{t(item.caseTitle)}</h2>
+            </div>
+            <div>
+              <p>{t(item.take)}</p>
+              {sample && (
+                <div className="nh-sample">
+                  <h3>{t(site.v.breakdown)}</h3>
+                  <dl>
+                    {sample.rows.map(([value, label]) => (
+                      <div key={label}>
+                        <dt>{t(label)}</dt>
+                        <dd dir="ltr">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p>{t(sample.body)}</p>
+                </div>
+              )}
+              <InquiryLink site={site} topic={id} inline />
+            </div>
           </div>
-          <div>
-            <p>{t(item.take)}</p>
-            <InquiryLink site={site} topic={id} inline />
+        </section>
+      )}
+      {id === "measure" && <Report lang={lang} x={u.measureDemo} standalone />}
+      <section id="implementation" className="wrap nh-accept">
+        <div>
+          <span className="nh-label">{t(site.v.implementation)}</span>
+          <h2>{t(site.v.project)}</h2>
+        </div>
+        <div>
+          <dl className="nh-plan">
+            {[site.v.preparation, site.v.configure, site.v.fit].map((label, i) => (
+              <div key={label}>
+                <dt>{t(label)}</dt>
+                <dd>{t(i === 2 ? item.acceptance : plan[i])}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="inline-links">
+            <Jump site={site} to="planning" label={site.v.implementationCta} />
+            <Jump site={site} to="controls" />
           </div>
         </div>
       </section>
-      {(id === "measure" || id === "population") && <Report lang={lang} x={u.measureDemo} standalone />}
       <ReadingList site={site} all="products" />
     </article>
   )
@@ -95,19 +189,30 @@ function PracticeBand({
   site,
   practice: p,
   buyer,
-}: SiteProps & { practice: Practice; buyer?: boolean }) {
+}: SiteProps &
+  ({ practice: Practice; buyer?: never } | { buyer: keyof typeof serviceUse; practice?: never })) {
   const { lang, u, href } = site,
     t = translate(lang)
   return (
-    <section className="practice-band" id={p.id} tabIndex={-1}>
+    <section className="practice-band" id={buyer ? "related-services" : p.id} tabIndex={-1}>
       <div className="wrap practice-layout">
         <div className="practice-title">
-          <h2>{t(buyer ? (site.id === "payers" ? u.serviceForPlan : u.serviceForCare) : u[p.label])}</h2>
-          <p>{t(u[p.intro])}</p>
+          <h2>
+            {t(
+              buyer
+                ? site.id === "payers"
+                  ? u.serviceForPlan
+                  : site.id === "providers"
+                    ? u.serviceForCare
+                    : site.v.relatedServices
+                : u[p.label],
+            )}
+          </h2>
+          {!buyer && <p>{t(u[p.intro])}</p>}
           {buyer && <Jump site={site} to="services" label={u.seeAll} />}
         </div>
         <div className="service-list">
-          {p.items.map((key) => (
+          {(buyer ? serviceUse[buyer] : p.items).map((key) => (
             <a key={key} data-service={key} href={href(key)}>
               <h3>
                 {t(site.title(key))}
@@ -206,16 +311,25 @@ export function ServicePage({ site }: SiteProps) {
             </section>
           ))}
           <section className="delivery">
-            <h3>{t(u.handover)}</h3>
+            <h3>{t(site.v.delivery)}</h3>
             <p>{t(item.delivery!)}</p>
           </section>
+          <section>
+            <h3>{t(site.v.howWork)}</h3>
+            <p>{t(site.v.engagementModels[practice.id])}</p>
+          </section>
           <div className="detail-note">
-            <h2>{t(u.acceptance)}</h2>
+            <h2>{t(site.v.illustration)}</h2>
             <p>{t(item.take)}</p>
           </div>
         </div>
       </article>
-      <ReadingList site={site} title={u.otherServices} all="services" />
+      <ReadingList
+        site={site}
+        title={site.v.serviceLinks}
+        all="services"
+        keys={[...site.more, serviceProducts[id as keyof typeof serviceProducts]]}
+      />
     </>
   )
 }
@@ -225,22 +339,15 @@ function MarketSections({ site }: SiteProps) {
     t = translate(lang)
   if (!isAudience(id)) return null
   const market = markets[id]
-  const own = practices.find((p) => "buyer" in p && p.buyer === id)
   return (
     <>
-      {own && (
-        <>
-          <PracticeBand site={site} practice={own} buyer />
-          <div className="wrap across">
-            <h2>{t(u.serviceNav)}</h2>
-            {practices
-              .filter((p) => !("buyer" in p))
-              .map((p) => (
-                <Jump key={p.id} site={site} to="services" fragment={p.id} label={u[p.label]} />
-              ))}
-          </div>
-        </>
-      )}
+      <PracticeBand site={site} buyer={id} />
+      <div className="wrap across">
+        <h2>{t(u.serviceNav)}</h2>
+        {practices.map((p) => (
+          <Jump key={p.id} site={site} to="services" fragment={p.id} label={u[p.label]} />
+        ))}
+      </div>
       <section className="wrap list-group buyer-index">
         <div>
           <h2>{t(u.related)}</h2>
@@ -271,16 +378,18 @@ export function Detail({ site }: SiteProps) {
     t = translate(lang),
     item = site.items[id]!
   const market = isAudience(id) ? markets[id] : null,
-    company = id === "company",
     article = site.section === "resources",
     Heading = article ? "h2" : "h3"
   return (
     <>
-      <Mast
-        site={site}
-        lead={item.lead}
-        variant={company ? "company-head" : article ? "reading-head" : ""}
-      />
+      <Mast site={site} lead={item.lead} variant={article ? "reading-head" : ""}>
+        {market && (
+          <div className="nh-actions">
+            <InquiryLink site={site} topic="demo" />
+            <InquiryLink site={site} topic="services" inline />
+          </div>
+        )}
+      </Mast>
       <article className="wrap detail">
         <div className="detail-rail">
           {article ? (
@@ -299,10 +408,7 @@ export function Detail({ site }: SiteProps) {
             <>
               <h2>{t(market ? u.needs : u.work)}</h2>
               {market ? (
-                <div className="buyer-actions">
-                  <InquiryLink site={site} topic="demo" />
-                  <InquiryLink site={site} topic="services" inline />
-                </div>
+                <Jump site={site} to={id} fragment="related-services" label={site.v.relatedServices} />
               ) : (
                 <InquiryLink site={site} topic="services" />
               )}
@@ -330,12 +436,12 @@ export function Detail({ site }: SiteProps) {
             </section>
           )}
           <div className="detail-note">
-            <h2>{t(market ? u.questions : company ? u.local : u.check)}</h2>
-            <p>{t(company ? u.localDesc : item.take)}</p>
-            {company && <Jump site={site} to="controls" />}
+            <h2>{t(market ? u.questions : u.check)}</h2>
+            <p>{t(item.take)}</p>
           </div>
         </div>
       </article>
+      {id === "settlementGuide" && <ContractExample lang={lang} copy={site.v} />}
       {market ? <MarketSections site={site} /> : <ReadingList site={site} />}
     </>
   )

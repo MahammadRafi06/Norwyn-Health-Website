@@ -1,0 +1,81 @@
+/* Context photographs share the original type, colors and border radii.
+   Object positions use the source photograph's coordinates in both locales. */
+.scene{display:block;overflow:hidden;position:relative;background:var(--wash);border-radius:var(--curve);width:100%;isolation:isolate}
+.scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.scene[data-scene="provider"] img{object-position:82% 42%}
+.scene[data-scene="development"] img{object-position:64% 48%}
+.scene[data-scene="reporting"] img{object-position:50% 12%}
+.scene[data-scene="analysis"] img{object-position:44% 45%}
+.scene[data-scene="finance"] img{object-position:56% 8%}
+.scene[data-scene="outreach"] img{object-position:58% 11%}
+.scene[data-scene="regional"] img{object-position:50% 44%}
+.scene[data-scene="software"] img{object-position:55% 20%}
+.scene[data-scene="inventory"] img{object-position:48% 9%}
+.scene[data-scene="diagnostics"] img{object-position:61% 14%}
+.scene[data-scene="informatics"] img{object-position:50% 18%}
+.scene[data-scene="rounds"] img{object-position:50% 14%}
+/* Focus these two compositions on the phone and workstation. */
+.scene[data-scene="home"] img{object-position:50% 100%;transform:scale(1.73);transform-origin:67% 100%}
+.scene[data-scene="claims"] img{object-position:78% 29%;transform:scale(1.56);transform-origin:99% 28%}
+.welcome>.wrap{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:4.5%;padding-block:clamp(48px,5.2vw,90px)}
+.welcome .feature{aspect-ratio:1.31}
+.intro-example{grid-template-columns:1fr 1fr;align-items:center}
+.intro-example .proof{max-width:580px}
+.intro-example>div>p{font-size:1.09rem;max-width:52ch}
+.welcome:before,.illustrated:before{opacity:.42}
+.illustrated>.wrap{display:grid;align-items:center;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:5.2%;padding-block:clamp(40px,4.15vw,76px)}
+.illustrated>.wrap>*{max-width:none}
+.illustrated .feature{aspect-ratio:1.55}
+.mast-copy>p{font-size:clamp(1.08rem,1.32vw,1.33rem);line-height:1.63;max-width:650px}
+[dir=rtl] .mast-copy>p{line-height:1.88;font-size:clamp(1rem,1.2vw,1.23rem)}
+.mast-copy>p+.btn{margin-top:24px}
+.product>.wrap{padding-block:clamp(38px,3.65vw,70px);grid-template-columns:1.35fr 1fr}
+.product .proof{--inset:clamp(22px,2vw,38px);padding:0 var(--inset) calc(var(--inset) - 10px);overflow:hidden}
+.product .context{border-radius:0;width:calc(100% + 2 * var(--inset));aspect-ratio:2.07;margin-inline:calc(-1 * var(--inset));margin-bottom:var(--inset)}
+.product .proof h2{margin:8px 0 16px}
+.product .proof dl>div{padding-block:12px}
+.editorial,.chapter{margin-block-start:30px;aspect-ratio:1.5}
+.chapter{aspect-ratio:2;max-width:650px}
+.scene.chapter[data-scene=home]{max-width:480px}
+.stories>a{border-top:0;padding-top:0}
+.stories .teaser{aspect-ratio:1.82;margin-bottom:20px;border-radius:calc(var(--curve) * .75)}
+.stories>a>.arrow{top:auto;bottom:10px}
+.stories>a{padding-bottom:47px}
+@media(max-width:1200px){
+  .welcome>.wrap{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+  .product>.wrap{grid-template-columns:1.32fr 1fr}
+  .product .context{aspect-ratio:2.06}
+}
+@media(max-width:940px){
+  .welcome>.wrap,.product>.wrap,.intro-example{grid-template-columns:1fr;gap:28px}
+  .welcome:before,.product:before{inset-block-start:58%;opacity:.25}
+  .welcome .feature,.feature,.illustrated .feature{aspect-ratio:1.82}
+  .illustrated>.wrap{grid-template-columns:1fr 41%;gap:28px}
+  .illustrated .feature{aspect-ratio:1.06}
+  .illustrated h1{font-size:clamp(2.08rem,4.4vw,2.62rem)}
+  [dir=rtl] .illustrated h1{font-size:clamp(1.94rem,3.85vw,2.34rem)}
+  .product .proof,.intro-example .proof{max-width:100%}
+  .product .context{aspect-ratio:2.07}
+  .editorial{max-width:620px;aspect-ratio:1.9}
+  .stories.cards>a:last-child:nth-child(odd){grid-column:auto}
+}
+@media(max-width:760px){
+  .illustrated>.wrap{grid-template-columns:1fr;gap:26px}
+  .welcome>.wrap,.product>.wrap,.illustrated>.wrap{padding-block:32px}
+  .welcome .feature,.illustrated .feature{aspect-ratio:1.6}
+  .scene{border-radius:calc(var(--curve) * .75)}
+  .illustrated h1{font-size:clamp(2.12rem,8.55vw,3rem)}
+  [dir=rtl] .illustrated h1{font-size:clamp(1.72rem,6.4vw,2.3rem)}
+  .mast-copy>p,.intro-example>div>p{font-size:1.03rem}
+  .product .proof{--inset:20px}
+  .product .context{aspect-ratio:1.96}
+  .stories>a{padding-bottom:36px}
+  .editorial,.chapter,.stories .teaser{aspect-ratio:1.65}
+}
+/* Preserve the map and hands in the wide product card. */
+.product .context[data-scene=regional]{aspect-ratio:1.63}
+.scene[data-scene=home]{aspect-ratio:1.94}
+@media print{
+  .scene{display:none}
+  .illustrated>.wrap,.welcome>.wrap{display:block}
+}

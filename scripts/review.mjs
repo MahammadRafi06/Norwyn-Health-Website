@@ -50,16 +50,10 @@ async function render(lang, [width, height]) {
     }
     if (key === "home") {
       await shot("cover", false)
-      for (const [i, name] of ["quality", "payers", "providers"].entries()) {
-        await page.locator('[data-jump="' + (i + 1) + '"]').click()
-        await page.evaluate(() => window.scrollTo(0, 0))
-        await page.waitForTimeout(250)
-        await shot("slide-" + name, false)
-      }
-      await page.locator("[data-version='1']").click()
+      await page.locator(".nh-compare button").last().click()
       await page
-        .locator(".evidence-demo")
-        .screenshot({ path: prefix + "quality-example.png", animations: "disabled" })
+        .locator(".nh-example")
+        .screenshot({ path: prefix + "settlement-example.png", animations: "disabled" })
     }
   }
   await page.close()

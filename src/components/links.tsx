@@ -46,7 +46,7 @@ export function InquiryLink({
   return (
     <PageLink
       site={site}
-      to="home"
+      to="contact"
       label={name}
       fragment={fragment}
       className={inline ? "jump" : "button primary"}

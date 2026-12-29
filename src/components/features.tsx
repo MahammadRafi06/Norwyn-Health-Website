@@ -1,150 +1,12 @@
 "use client"
-import { useState, useRef } from "react"
-import { slides, expertise } from "@/content/site"
+import { useState } from "react"
+
 import { url, type Language } from "@/lib/routing"
-import type { UI, Copy } from "@/lib/content"
+import type { UI } from "@/lib/content"
 import { translate } from "./text"
 import { Icon } from "./icons"
 
 type Local = { lang: Language }
-export function Hero({
-  lang,
-  content,
-  labels,
-}: Local & {
-  content: Copy["slides"]
-  labels: Pick<UI, "story" | "coverLabel" | "coverTopics" | "prev" | "next">
-}) {
-  const t = translate(lang),
-    [active, setActive] = useState(0)
-  const refs = useRef<(HTMLButtonElement | null)[]>([])
-  const step = (delta: number) => (active + delta + content.length) % content.length
-  const current = content[active]
-  return (
-    <section className="spotlight" aria-label={labels.story} data-view={active}>
-      <div className="wrap feature-body">
-        <div className="feature-copy" aria-live="polite" aria-atomic="true">
-          <div className="focus-slide">
-            <div className="feature-label">{t(labels.coverLabel)}</div>
-            <h1>
-              <span data-heading={active}>
-                {current.lines.map((line, i) => (
-                  <span key={line}>
-                    {t(line)}
-                    {i === 0 ? " " : ""}
-                  </span>
-                ))}
-              </span>
-            </h1>
-            <div data-panel={active}>
-              <p>{t(current.body)}</p>
-              <div className="feature-links">
-                <a className="button white" href={url(lang, slides[active].primary)}>
-                  {t(current.primary)}
-                  <Icon />
-                </a>
-                <a className="more" href={url(lang, slides[active].secondary)}>
-                  {t(current.secondary)}
-                  <Icon />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          className="controls"
-          onKeyDown={(e) => {
-            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
-            e.preventDefault()
-            const target = step((e.key === "ArrowLeft" ? -1 : 1) * (lang === "ar" ? -1 : 1))
-            setActive(target)
-            if ((e.target as Element).closest(".progress")) refs.current[target]?.focus()
-          }}
-        >
-          <div className="turn">
-            <button
-              type="button"
-              data-step="-1"
-              aria-label={labels.prev}
-              onClick={() => setActive(step(-1))}
-            >
-              <Icon name="back" />
-            </button>
-            <button
-              type="button"
-              data-step="1"
-              aria-label={labels.next}
-              onClick={() => setActive(step(1))}
-            >
-              <Icon />
-            </button>
-          </div>
-          <div className="progress">
-            <span className="position" dir="ltr">
-              {String(active + 1).padStart(2, "0")}
-            </span>
-            {labels.coverTopics.map((name, i) => (
-              <button
-                type="button"
-                ref={(el) => {
-                  refs.current[i] = el
-                }}
-                key={name}
-                data-jump={i}
-                aria-label={name}
-                aria-pressed={i === active}
-                onClick={() => setActive(i)}
-              >
-                <span>{t(name)}</span>
-              </button>
-            ))}
-            <span dir="ltr">{String(content.length).padStart(2, "0")}</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-export function Expertise({ lang, items, all }: Local & { items: UI["expertise"]; all: string }) {
-  const [active, setActive] = useState(0),
-    t = translate(lang)
-  return (
-    <div className="expertise-layout">
-      <div className="expertise-rows">
-        {items.map((item, i) => (
-          <details
-            name="practice"
-            key={item.heading}
-            data-scene={expertise[i].photo}
-            open={active === i}
-            onToggle={(e) => {
-              if (e.currentTarget.open) setActive(i)
-            }}
-          >
-            <summary>
-              {t(item.heading)}
-              <span aria-hidden="true" />
-            </summary>
-            <p>{t(item.body)}</p>
-            <div className="inline-links">
-              {(["primary", "secondary"] as const).map((key) => (
-                <a key={key} href={url(lang, expertise[i][key])} className="jump">
-                  {t(item[key])}
-                  <Icon />
-                </a>
-              ))}
-            </div>
-          </details>
-        ))}
-        <a className="jump all-expertise" href={url(lang, "services")}>
-          {t(all)}
-          <Icon />
-        </a>
-      </div>
-      <div className="expertise-photo" data-photo={expertise[active].photo} aria-hidden="true" />
-    </div>
-  )
-}
 export function Report({
   lang,
   x,
@@ -267,7 +129,7 @@ export function CaseStudies({
                 <li key={s}>{t(s)}</li>
               ))}
             </ol>
-            <a className="jump" href={url(lang, i ? "coordination" : "programme")}>
+            <a className="jump" href={url(lang, i ? "coordination" : "claims")}>
               {t(entry.cta)}
               <Icon />
             </a>
