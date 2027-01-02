@@ -61,7 +61,6 @@ export function ProductPage({ site }: SiteProps) {
     t = translate(lang)
   const item = site.items[id] as Product
   const family = families.find((f) => f.items.some((key) => key === id))!
-  const plan = site.v.familyPlan[family.id]
   const examples = site.v.workSamples
   const sample = Object.hasOwn(examples, id) ? examples[id as keyof typeof examples] : undefined
   return (
@@ -82,22 +81,21 @@ export function ProductPage({ site }: SiteProps) {
             <h1 className="nh-display">{t(item.headline)}</h1>
             <p>{t(item.lead)}</p>
             <div className="solution-cta nh-actions">
-              <InquiryLink site={site} topic={id} />
+              <a className="button primary" href="#use-case">
+                {t(u.seeProduct)}
+                <Icon />
+              </a>
               <PrintButton label={site.v.download} />
             </div>
           </div>
           <dl className="nh-flow">
-            {[
-              [site.v.who, item.users, "population"],
-              [site.v.inputs, item.source, "intake"],
-              [site.v.outputs, item.result, "measure"],
-            ].map(([term, value, symbol]) => (
+            {item.points.map(([term], i) => (
               <div key={term}>
                 <dt>
-                  <Pictogram name={symbol} />
+                  <Pictogram name={["population", "enterprise", "validation"][i]} />
                   {t(term)}
                 </dt>
-                <dd>{t(value)}</dd>
+                <dd>{t(item.highlights[i])}</dd>
               </div>
             ))}
           </dl>
@@ -108,7 +106,7 @@ export function ProductPage({ site }: SiteProps) {
           {[
             ["benefit-title", u.functions],
             ["use-case", site.v.example],
-            ["implementation", site.v.implementation],
+            ["implementation", site.v.productDetails],
           ].map(([anchor, label]) => (
             <a key={anchor} href={"#" + anchor}>
               {t(label)}
@@ -132,7 +130,7 @@ export function ProductPage({ site }: SiteProps) {
       {id === "contracts" ? (
         <ContractExample lang={lang} copy={site.v} detail />
       ) : (
-        <section className="application" id="use-case">
+        <section className="application" id="use-case" tabIndex={-1}>
           <div className="wrap">
             <div>
               <div className="feature-label">{t(u.buyerCase)}</div>
@@ -154,7 +152,6 @@ export function ProductPage({ site }: SiteProps) {
                   <p>{t(sample.body)}</p>
                 </div>
               )}
-              <InquiryLink site={site} topic={id} inline />
             </div>
           </div>
         </section>
@@ -162,20 +159,27 @@ export function ProductPage({ site }: SiteProps) {
       {id === "measure" && <Report lang={lang} x={u.measureDemo} standalone />}
       <section id="implementation" className="wrap nh-accept">
         <div>
-          <span className="nh-label">{t(site.v.implementation)}</span>
-          <h2>{t(site.v.project)}</h2>
+          <span className="nh-label">{t(site.v.atGlance)}</span>
+          <h2>{t(item.label)}</h2>
         </div>
         <div>
           <dl className="nh-plan">
-            {[site.v.preparation, site.v.configure, site.v.fit].map((label, i) => (
+            {[
+              [site.v.who, item.users],
+              [site.v.inputs, item.source],
+              [site.v.outputs, item.result],
+            ].map(([label, value]) => (
               <div key={label}>
                 <dt>{t(label)}</dt>
-                <dd>{t(i === 2 ? item.acceptance : plan[i])}</dd>
+                <dd>{t(value)}</dd>
               </div>
             ))}
           </dl>
           <div className="inline-links">
-            <Jump site={site} to="planning" label={site.v.implementationCta} />
+            {site.v.guides.some(({ product }) => product === id) && (
+              <Jump site={site} to="updates" fragment={"guide-" + id} label={site.v.guideLink} />
+            )}
+            <InquiryLink site={site} topic={id} inline />
             <Jump site={site} to="controls" />
           </div>
         </div>
@@ -302,6 +306,16 @@ export function ServicePage({ site }: SiteProps) {
         <div className="detail-rail">
           <h2>{t(u.serviceScope)}</h2>
           <InquiryLink site={site} topic={id} />
+          {["integration", "analytics", "programme", "authorisation", "engineering"].includes(id) && (
+            <div className="inline-links">
+              <Jump
+                site={site}
+                to="specifications"
+                fragment="fhir-integration"
+                label={site.v.standardsLink}
+              />
+            </div>
+          )}
         </div>
         <div className="detail-copy">
           {item.points.map(([h, p]) => (
@@ -315,7 +329,7 @@ export function ServicePage({ site }: SiteProps) {
             <p>{t(item.delivery!)}</p>
           </section>
           <section>
-            <h3>{t(site.v.howWork)}</h3>
+            <h3>{t(site.v.partnership)}</h3>
             <p>{t(site.v.engagementModels[practice.id])}</p>
           </section>
           <div className="detail-note">
@@ -383,6 +397,12 @@ export function Detail({ site }: SiteProps) {
   return (
     <>
       <Mast site={site} lead={item.lead} variant={article ? "reading-head" : ""}>
+        {article && (
+          <p className="nh-byline">
+            {t(site.v.byline)} <span aria-hidden="true"> · </span>{" "}
+            <time dateTime="2026-12-29">{site.v.published}</time>
+          </p>
+        )}
         {market && (
           <div className="nh-actions">
             <InquiryLink site={site} topic="demo" />

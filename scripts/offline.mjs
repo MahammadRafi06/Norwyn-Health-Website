@@ -2,6 +2,15 @@ import { build } from "esbuild"
 import { readFile, readdir, writeFile, mkdir } from "node:fs/promises"
 import { resolve, extname } from "node:path"
 
+const licenses = (
+  await Promise.all(
+    ["inter", "dmsans", "alexandria"].map((name) =>
+      readFile("public/fonts/" + name + "-OFL.txt", "utf8"),
+    ),
+  )
+)
+  .map((text) => text.trim())
+  .join("\n\n")
 const assets = {}
 const types = { ".woff2": "font/woff2", ".webp": "image/webp", ".svg": "image/svg+xml" }
 async function add(path) {
@@ -44,7 +53,7 @@ for (const lang of ["en", "ar"]) {
   const name = "artifacts/Norwyn-Health-Nextjs-" + lang.toUpperCase() + ".html"
   const html = `<!doctype html><html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">
  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Norwyn Health</title><link rel="icon" href="${assets["/mark.svg"]}"><style>${css}</style></head>
- <body><div id="app"></div><script>window.norwynAssets=${JSON.stringify(embedded)};</script><script>${js}</script></body></html>`
+ <body><div id="app"></div><script type="text/plain" id="font-licenses">${licenses}</script><script>window.norwynAssets=${JSON.stringify(embedded)};</script><script>${js}</script></body></html>`
   await writeFile(name, html)
   console.log(name)
 }

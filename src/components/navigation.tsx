@@ -36,7 +36,7 @@ export function LanguageLink({ lang, id, label }: { lang: Language; id: Page; la
         // Only carry public section identifiers. Never pass arbitrary fragments or form values.
         const section = document.getElementById(anchor)
         const keep = section?.matches(
-          ".target,.list-group,.practice-band,.demo,.spec-sections section,.moment,.topic",
+          ".target,.list-group,.practice-band,.demo,.spec-sections section,.moment,.topic,.nh-guide",
         )
         event.currentTarget.href = base + (keep ? "#" + anchor : "")
       }}

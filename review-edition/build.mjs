@@ -10,8 +10,11 @@ const here = new URL(".",import.meta.url)
 const read = (path,encoding="utf8") => readFile(new URL(path,here),encoding)
 const copy = async lang => JSON.parse(await read("../src/content/"+lang+".json"))
 const names = ["paths","families","practices","audiences","reading","markets","productUse",
-  "serviceUse","consultations","serviceProducts","related","synonyms","times"]
+  "serviceUse","serviceProducts","related","synonyms","times"]
 const map = structuredClone(Object.fromEntries(names.map(k=>[k,site[k]])))
+// This filter belongs to the historic review files only.
+map.consultations = ["stars","riskAdjustment","retrieval","careManagement","authorization","enterprise",
+  "medicalCost","network","pharmacy","pricing","integrity","rcm","exchange"]
 const model = buildModel(await copy("en"),await copy("ar"),map)
 model.mark = await read("../public/mark.svg")
 model.photography = await loadPhotography(path=>readFile(new URL(path,here)))

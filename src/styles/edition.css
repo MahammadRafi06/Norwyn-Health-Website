@@ -246,7 +246,7 @@
     gap: 3px;
     color: var(--ink);
     font:
-      530 0.87rem/1 "DM Sans",
+      530 0.87rem/1 var(--latin-face),
       sans-serif;
     font-variant-numeric: tabular-nums;
   }
@@ -807,7 +807,7 @@
   }
   .measure-dial strong {
     font:
-      560 clamp(2.26rem, 3.48vw, 3.77rem)/1 "DM Sans",
+      560 clamp(2.26rem, 3.48vw, 3.77rem)/1 var(--latin-face),
       sans-serif;
     letter-spacing: -0.045em;
     direction: ltr;
@@ -841,7 +841,7 @@
     margin: 0;
     color: var(--ink);
     font:
-      580 clamp(1.29rem, 1.53vw, 1.65rem)/1.32 "DM Sans",
+      580 clamp(1.29rem, 1.53vw, 1.65rem)/1.32 var(--latin-face),
       sans-serif;
   }
   .measure-result dl div:nth-child(2) dd {
@@ -2072,7 +2072,7 @@ html[lang="ar"] .corp-foot .fine bdi {
 
 /* NorwynOne uses one English wordmark in both reading directions. */
 .suite-mark {
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--latin-face), sans-serif;
   display: block;
   letter-spacing: -0.012em;
   font-weight: 505;

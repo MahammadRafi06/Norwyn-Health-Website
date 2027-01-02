@@ -1,7 +1,7 @@
 import { applyEditorial } from "./editorial.mjs"
 function buildModel(en,ar,map) {
   const data={en,ar}
-  const {paths,practices,serviceProducts,synonyms,families}=map
+  const {paths,practices,synonyms,families}=map
   const retired={enrolment:"claims",members:"engineering",authorisation:"automation",access:"coordination",operations:"clinicalSystems",identity:"governance",networks:"governance",diagnostics:"integration"}
   const ids=families.flatMap(f=>f.items)
   const grouped=practices.map(g=>({...g,items:g.items.filter(k=>!(k in retired))}))

@@ -36,7 +36,11 @@ export function ContractExample({
     rate = corrected ? 79.8 : 80.2,
     payment = rate >= 80 ? savings * 0.5 : 0
   return (
-    <section className="nh-example" id={detail ? "use-case" : undefined}>
+    <section
+      className="nh-example"
+      id={detail ? "use-case" : undefined}
+      tabIndex={detail ? -1 : undefined}
+    >
       <div className="wrap nh-example-grid">
         <div>
           <div className="nh-label">{t(v.proof)}</div>

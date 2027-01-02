@@ -1,4 +1,5 @@
 import Image from "next/image"
+import company from "@/content/company.json" with { type: "json" }
 import { times } from "@/content/site"
 import type { Copy, SiteProps } from "@/lib/content"
 import type { Language } from "@/lib/routing"
@@ -243,17 +244,18 @@ export function Specifications({ site }: SiteProps) {
       <div className="spec-content">
         <nav aria-label={s.toc}>
           <ul>
-            {s.sections.map(({ title }, i) => (
+            {s.sections.map(({ title, anchor }, i) => (
               <li key={title}>
-                <a href={"#topic-" + (i + 1)}>{t(title)}</a>
+                <a href={"#" + (anchor ?? "topic-" + (i + 1))}>{t(title)}</a>
               </li>
             ))}
           </ul>
         </nav>
         <div className="spec-sections">
-          {s.sections.map(({ title, rows }, i) => (
-            <section key={title} id={"topic-" + (i + 1)}>
+          {s.sections.map(({ title, rows, anchor, intro }, i) => (
+            <section key={title} id={anchor ?? "topic-" + (i + 1)} tabIndex={-1}>
               <h2>{t(title)}</h2>
+              {intro && <p className="resource-deck">{t(intro)}</p>}
               <dl>
                 {rows.map(([label, value]) => (
                   <div key={label}>
@@ -274,16 +276,25 @@ export function Specifications({ site }: SiteProps) {
 export function DocumentPage({ site }: SiteProps) {
   const { lang, c, u, id } = site,
     t = translate(lang),
-    doc = site.legal[id]
+    doc = site.legal[id],
+    recipient = id === "privacy" || id === "accessibility" || id === "security" ? company[id] : "",
+    subject = site.v.legalSubjects[["privacy", "accessibility", "security"].indexOf(id)]
   return (
     <article className="utility wrap">
       <h1>{t(site.documentTitle)}</h1>
-      <div className="document" data-draft={doc ? "true" : undefined}>
+      <div className="document">
         <div className="document-date">{doc ? t(u.legalGroup) : null}</div>
         <div>
           {doc ? (
             <>
               {doc.summary && <Lines body={doc.summary} lang={lang} />}
+              {recipient && (
+                <p className="nh-recipient">
+                  <a href={"mailto:" + recipient + "?subject=" + encodeURIComponent(subject)}>
+                    <bdi dir="ltr">{recipient}</bdi>
+                  </a>
+                </p>
+              )}
               {doc.sections.map(({ heading, body }) => (
                 <section key={heading}>
                   <h2>{t(heading)}</h2>
@@ -293,6 +304,11 @@ export function DocumentPage({ site }: SiteProps) {
             </>
           ) : (
             <p>{t(site.description)}</p>
+          )}
+          {id === "fallback" && (
+            <p>
+              <PageLink site={site} to="contact" />
+            </p>
           )}
           {id === "error" && (
             <ul>

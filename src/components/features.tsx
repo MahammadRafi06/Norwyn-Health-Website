@@ -15,7 +15,9 @@ export function Report({
   const [version, setVersion] = useState(0),
     t = translate(lang)
   const total = 500,
-    met = version ? 400 : 385,
+    baseline = 385,
+    added = version ? 15 : 0,
+    met = baseline + added,
     remaining = total - met
   return (
     <section
@@ -86,6 +88,34 @@ export function Report({
               </dl>
             </div>
           </div>
+          <div className="nh-target" role="status" aria-atomic="true">
+            <strong>
+              {t(x.detail.target)} <bdi dir="ltr">{lang === "ar" ? "80٪" : "80%"}</bdi>
+            </strong>
+            <span>{t(x.detail.estimate[version])}</span>
+          </div>
+          <details className="nh-proof">
+            <summary>{t(x.detail.heading)}</summary>
+            <table>
+              <thead>
+                <tr>
+                  {x.detail.labels.map((label) => (
+                    <th key={label} scope="col">
+                      {t(label)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {[baseline, added, remaining, total].map((value, i) => (
+                  <tr key={x.detail.rows[i]}>
+                    <th scope="row">{t(x.detail.rows[i])}</th>
+                    <td>{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </details>
           <div className="measure-bottom">{t(x.note)}</div>
         </div>
       </div>

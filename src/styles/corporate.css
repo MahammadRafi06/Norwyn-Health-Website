@@ -1577,31 +1577,33 @@ html[lang="ar"] .catalogue select {
   }
 }
 
-/* Display type is reserved for page and section headings. Long text, controls and
-   compact labels use the sans family. Arabic type keeps its native spacing. */
-html[lang="en"] :is(h1, h2, .service-fly-title strong, .fly-intro strong) {
-  font-family: "Source Serif 4", Georgia, serif;
+/* English typography. Arabic headings keep the native type and spacing. */
+html[lang="en"] :is(.service-fly-title strong, .fly-intro strong) {
   letter-spacing: -0.024em;
   word-spacing: normal;
   font-weight: 480;
 }
-html[lang="en"] .focus-slide h1 {
-  font-weight: 455;
-  letter-spacing: -0.023em;
-  line-height: 1.055;
+html[lang="en"] :is(h1, h2) {
+  font-weight: 575;
+  letter-spacing: -0.043em;
+  line-height: 1.155;
+  word-spacing: normal;
+  text-wrap: balance;
 }
-html[lang="en"] .page-mast h1 {
-  font-weight: 465;
-  line-height: 1.07;
+html[lang="en"] p {
+  font-weight: 405;
+  letter-spacing: -0.012em;
 }
-html[lang="en"] :is(.detail-note h2, .find-title h2, .spec-sections h2, .across h2) {
-  font-family: inherit;
-  letter-spacing: -0.018em;
-  font-weight: 590;
+html[lang="en"] :is(.subnav summary, .nh-markets a, .company-link) {
+  font-weight: 545;
+  letter-spacing: -0.013em;
 }
-html[lang="en"] :is(.subnav summary, .company-link, .button, .language) {
-  font-weight: 580;
-  letter-spacing: -0.008em;
+html:root[lang="en"] :is(.button, .jump, .nh-compare button) {
+  font-weight: 570;
+  letter-spacing: -0.013em;
+}
+html[lang="en"] :is(h3, .nh-label, .foot-title, .nh-contract-head strong) {
+  font-weight: 585;
 }
 html[lang="en"] :is(.directory span, .line-link, .fly-links p, .reading-list h3, .audience-band h3) {
   letter-spacing: -0.021em;

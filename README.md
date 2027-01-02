@@ -44,19 +44,19 @@ The workflow in `.github/workflows/quality.yml` runs the checks on pull requests
 - `src/lib/content.ts` resolves page titles, descriptions, product and service labels, and search records. The server generates the search files under `/search/`. The browser requests one file on first use.
 - `src/components/` holds the page layouts and interactive components. Reuse these in both delivery formats. `scripts/offline/` adapts asset loading and hash navigation for local files.
 - `src/styles/index.css` defines the cascade order. Layouts use logical properties for right-to-left support. Art direction and mobile crops live in `src/styles/assets.css`, `photography.css` `edition.css` and `enterprise.css`.
-- `public/` contains the logo, local fonts and their license notices, and the 36 illustrative photographs and nine small-screen variants from version 8.3. These scenes use generated imagery. They do not depict customers or actual patient records. The homepage artwork is an original SVG. The quality and shared-savings examples use illustrative inputs and calculations in React.
-- `tests/` covers public URLs, internal anchors, both text directions, phone and desktop widths, buyer journeys, search, filters, keyboard controls, form privacy, offline navigation and selected accessibility checks.
+- `public/` contains the logo, local fonts and their license notices, and the illustrative photographs with their small-screen variants. These scenes use generated imagery. They do not depict customers or actual patient records. The homepage uses a healthcare technology photograph in WebP format. English uses Inter. Arabic uses Alexandria with DM Sans for Latin text. The quality and shared-savings examples use illustrative inputs and calculations in React.
+- `tests/` covers public URLs, internal anchors, both text directions, phone and desktop widths, buyer journeys, search, filters, keyboard controls, project planning, offline navigation and selected accessibility checks.
 
 ## Editing the portfolio
 
 For a new offering, add its route, family or practice, audience associations, related links, photo and search terms in `site.ts`. Add the same key to `offering` in both language files. A product has a brand name, local function, short description, page headline, introductory copy, intended users, inputs, output, capability list, buyer example and acceptance criteria. A service has a scope, deliverables, a worked example and a link to related software. Update the expected portfolio counts in the route tests when the inventory changes.
 
-The `consultations` list sends prospective products to a specialist discussion. Other products use a demo request. General contact and services each have a separate path through the form. Only recognized public targets are carried between languages.
+Every product page links to a use case and a project planner. The catalog filters by audience and product family. Each product has three short highlights aligned to the three capabilities. The planner uses its implementation notes and acceptance criteria. Switching language preserves the chosen product, service or guide.
 
 ## Release boundary
 
-The default build is a review edition with indexing disabled. The inquiry form validates locally, clears the fields and displays a temporary summary. No inquiry is sent. Clearing the summary or leaving the page discards it. Do not enter personal health information.
+The default build disables indexing. The planner collects no personal details and sends no messages. If an approved sales address is configured in `src/content/company.json`, the inquiry action opens an email draft in the visitor's mail client. Legal addresses, organization details and the business phone remain hidden until supplied. Never place credentials in this public file.
 
-Before publication, confirm product availability and brand approvals, approve legal and contact details in both languages, and integrate the organization's approved inquiry service with server-side validation, privacy controls and abuse prevention. Verify the content and run a manual accessibility review. Automated checks do not establish full conformance.
+Use `npm run offline` to generate the current English and Arabic portable builds. The separate `review-edition` directory holds an older design and is outside the production export.
 
 Set `SITE_URL` to the approved HTTPS origin at build time to enable canonical URLs, alternate language metadata, the sitemap and indexing of public pages. Configure the host to serve directory indexes, `/404.html` and `/ar/404.html` with the correct HTTP status. The export requires the domain root. No deployment credentials are stored here.

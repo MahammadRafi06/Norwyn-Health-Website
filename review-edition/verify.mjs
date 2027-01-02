@@ -106,7 +106,7 @@ function verify(model){
    for(const [product,service] of focus)check(products.includes(product)&&services.includes(service)&&
     [product,service].every(k=>all[lang+"/"+id].html.includes('href="'+to(k)+'"')),lang+" buyer links "+id)
   }
-  check(d.implementation.length===7&&d.implementation.every(([h,b])=>pageText("planning").includes(b)),lang+" seven stages")
+  check(d.implementation.length===7&&d.implementation.every(([,b])=>pageText("planning").includes(b)),lang+" seven stages")
   check(c.faq.slice(0,6).every(t=>pageText("planning").includes(t.answer)),lang+" implementation FAQ")
   check(d.pages.technical.parts.length>=6&&d.pages.technical.parts.every(([,b])=>pageText("technical").includes(b)),lang+" integration guide")
   check(d.pages.partner.parts.length===6&&all[lang+"/partner"].html.includes(to("contact")+"#partnership"),lang+" partnership route")

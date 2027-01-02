@@ -32,19 +32,19 @@ export const paths = {
   integrity: "/products/payment-integrity/",
   rcm: "/products/revenue-cycle-analytics/",
   exchange: "/products/clinical-data-exchange/",
-  enrolment: "/services/enrolment-benefits/",
+  enrolment: "/services/enrollment-benefits/",
   claims: "/services/claims-payment-integrity/",
   networks: "/services/provider-networks/",
-  authorisation: "/services/prior-authorisation/",
+  authorisation: "/services/prior-authorization/",
   members: "/services/member-experience/",
   risk: "/services/risk-adjustment/",
   coordination: "/services/care-coordination/",
-  clinicalSystems: "/services/ehr-optimisation/",
+  clinicalSystems: "/services/ehr-optimization/",
   access: "/services/patient-access/",
   diagnostics: "/services/clinical-interfaces/",
   revenue: "/services/revenue-cycle/",
   operations: "/services/hospital-operations/",
-  programme: "/services/quality-programmes/",
+  programme: "/services/quality-programs/",
   value: "/services/value-based-contracts/",
   integration: "/services/data-integration/",
   analytics: "/services/data-platforms/",
@@ -65,7 +65,7 @@ export const paths = {
   qualityExample: "/resources/quality-measure-review/",
   controls: "/data-and-security/",
   specifications: "/technical-overview/",
-  updates: "/product-updates/",
+  updates: "/product-guides/",
   privacy: "/legal/privacy/",
   terms: "/legal/terms/",
   accessibility: "/legal/accessibility/",
@@ -233,22 +233,6 @@ export const serviceUse = {
   providers: ["coordination", "clinicalSystems", "access", "diagnostics", "revenue", "operations"],
   agencies: ["programme", "integration", "governance", "analytics", "rollout", "identity"],
 } as const
-export const consultations = [
-  "stars",
-  "riskAdjustment",
-  "retrieval",
-  "careManagement",
-  "authorization",
-  "enterprise",
-  "medicalCost",
-  "network",
-  "pharmacy",
-  "pricing",
-  "integrity",
-  "rcm",
-  "exchange",
-] as const
-
 export const serviceProducts = {
   strategy: "enterprise",
   programme: "measure",
@@ -328,6 +312,11 @@ export const related = {
 } as const
 
 export const banners = {
+  contact: "members",
+  us: "benefits",
+  gulf: "campus",
+  platform: "development",
+  updates: "reporting",
   stars: "rates",
   riskAdjustment: "reporting",
   retrieval: "outreach",
@@ -393,7 +382,8 @@ export const synonyms = {
   enrolment: "enrolment enrollment eligibility premium billing 834 820 core administration",
   claims: "payment integrity services adjudication overpayment pricing recovery claims processing",
   networks: "provider directory network management credentialing rosters",
-  authorisation: "prior authorisation prior authorization utilization management UM ePA preapproval",
+  authorisation:
+    "prior authorisation prior authorization utilization management UM ePA preapproval Da Vinci CRD DTR PAS electronic prior authorization",
   members: "member portal member engagement contact centre self service EOB",
   risk: "risk adjustment encounter reporting coding reconciliation",
   coordination: "discharge transitions referrals follow up outreach patient follow-up متابعة المرضى",
@@ -403,13 +393,14 @@ export const synonyms = {
   revenue: "denial management remittance 835 837 billing",
   operations: "capacity supply chain inventory theatre operating room utilization",
   programme:
-    "healthcare quality program implementation measurement reporting eCQM CQL جودة الرعاية الصحية تقارير الجودة",
+    "healthcare quality program implementation measurement reporting eCQM CQL QI-Core DEQM جودة الرعاية الصحية تقارير الجودة",
   value: "value based care contracts attribution shared savings reconciliation",
-  integration: "interoperability integration FHIR HL7 X12 API EDI",
-  analytics: "data engineering data warehouse dashboards BI analytics",
+  integration: "interoperability HL7 FHIR integration HL7 v2 X12 API EDI تكامل الأنظمة الربط",
+  analytics:
+    "data engineering data warehouse dashboards BI healthcare analytics FHIR Bulk Data تحليلات البيانات",
   governance: "MDM MPI master data patient matching identity resolution",
   strategy: "IT strategy consulting RFP vendor evaluation selection",
-  engineering: "software development digital engineering modernization custom portals",
+  engineering: "software development digital engineering modernization custom portals SMART on FHIR",
   rollout: "cloud infrastructure deployment hosting migration modernization",
   automation: "document classification artificial intelligence AI workflow automation RPA",
   testing: "QA UAT release test automation performance regression",
@@ -442,6 +433,7 @@ export const synonyms = {
   ehr: "EMR",
   patient: "patient portal",
   controls: "privacy access",
+  specifications: "HL7 Da Vinci CDex Clinical Documentation Exchange SMART on FHIR",
 } as const
 
 export const times = {

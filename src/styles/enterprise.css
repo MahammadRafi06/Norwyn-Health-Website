@@ -1,7 +1,4 @@
 /* Shared editorial layouts. Typography and color tokens come from the existing edition. */
-:root {
-  --nh-field: url(/photos/field.svg);
-}
 .nh-product {
   position: relative;
   isolation: isolate;
@@ -23,7 +20,7 @@
   inset: 0;
   background:
     linear-gradient(90deg, #052e2df7 0%, #052e2dde 29%, #052e2dbd 44%, #052e2d00 57%),
-    url(/photos/park-care.svg) 59% 6% / cover no-repeat;
+    url(/photos/healthcare-technology.webp) 74% 10% / cover no-repeat;
 }
 [dir="rtl"] .nh-drawing {
   transform: scaleX(-1);
@@ -79,11 +76,12 @@
   line-height: 1.1;
   text-wrap: initial;
 }
-html[lang="en"] .nh-display {
-  font-family: "Source Serif 4", serif;
-  font-weight: 450;
-  letter-spacing: -0.05em;
-  word-spacing: 0;
+html[lang="en"] .nh-hero h1.nh-display {
+  font-size: min(3.82vw, 4.06rem);
+  font-weight: 595;
+  letter-spacing: -0.046em;
+  line-height: 1.108;
+  word-spacing: 0.035em;
 }
 .nh-display span {
   display: block;
@@ -383,8 +381,11 @@ html[lang="ar"] .nh-product-grid > div > p {
   font-size: 0.9rem;
   color: var(--muted);
 }
+html[lang="en"] :is(.nh-budget, .nh-payout) dd {
+  font-variant-numeric: tabular-nums;
+}
 .nh-contract dd {
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--latin-face), sans-serif;
   font-weight: 600;
   letter-spacing: -0.025em;
   margin-block-start: 4px;
@@ -622,19 +623,6 @@ html[lang="ar"] .nh-product h1 {
 .page-mast .wrap > .nh-actions {
   margin-top: 25px;
 }
-.page-mast:not([data-photo]):before {
-  background: var(--nh-field) center/cover no-repeat;
-  mask-image: linear-gradient(to right, transparent, #000 32%);
-  border-radius: 0;
-  inset-block: 0;
-  inset-inline-end: 0;
-  inline-size: 48%;
-  height: auto;
-}
-.page-mast.nh-contact-head > .wrap {
-  min-height: 0;
-  padding-block: 44px;
-}
 .nh-contact-head .wrap > .crumbs {
   margin-bottom: 16px;
 }
@@ -797,13 +785,25 @@ html[lang="ar"] .nh-actions .button {
   .nh-drawing {
     position: relative;
     height: min(65vw, 375px);
-    background: url(/photos/park-care.svg) right 5% / cover no-repeat;
+    background: url(/photos/healthcare-technology.webp) right 10% / cover no-repeat;
     mask-image: linear-gradient(to bottom, black 68%, transparent 100%);
   }
   .nh-hero h1.nh-display {
     font-size: min(7.95vw, 3.35rem);
     margin-block: 16px 14px;
     line-height: 1.13;
+  }
+  html[lang="en"] .nh-hero h1.nh-display {
+    font-size: min(7.6vw, 3.35rem);
+  }
+  @supports (font-size: 1cqi) {
+    html[lang="en"] .nh-copy {
+      container-type: inline-size;
+      width: 100%;
+    }
+    html[lang="en"] .nh-hero h1.nh-display {
+      font-size: min(7.6vw, 8.55cqi, 3.35rem);
+    }
   }
   html[lang="ar"] .nh-hero h1.nh-display {
     font-size: min(5.9vw, 2.6rem);
@@ -1162,7 +1162,7 @@ html[lang="ar"] .nh-actions .button {
   font-weight: 430;
 }
 .application .nh-sample dd {
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--latin-face), sans-serif;
   font-weight: 600;
   font-size: 1.28rem;
   flex: none;

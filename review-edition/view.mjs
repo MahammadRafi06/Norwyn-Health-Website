@@ -1,6 +1,6 @@
 function render(model,lang,id,anchor="",state={}) {
 const {data,map,mark}=model,{families,practices,paths,consultations,sources,audiences,reading,markets,related}=map
-const c=data[lang],x=c.offering,v=c.edition,d=c.study,u=c.corp,ar=lang==="ar",other=ar?"en":"ar",pick=(a,b)=>ar?b:a
+const c=data[lang],x=c.offering,v=c.edition,d=c.study,u=c.corp,ar=lang==="ar",other=ar?"en":"ar"
 const enc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")
 const txt=s=>{if(s===undefined||s===null)throw Error("Missing copy "+id)
  const out=enc(s).replaceAll("\n","<br>")

@@ -10,17 +10,19 @@ export default async function RootLayout({ children, params }: Props) {
         <link
           rel="preload"
           as="font"
-          href="/fonts/dmsans.woff2"
+          href={arabic ? "/fonts/dmsans.woff2" : "/fonts/inter.woff2"}
           type="font/woff2"
           crossOrigin="anonymous"
         />
-        <link
-          rel="preload"
-          as="font"
-          href={arabic ? "/fonts/alexandria.woff2" : "/fonts/sourceserif.woff2"}
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
+        {arabic && (
+          <link
+            rel="preload"
+            as="font"
+            href="/fonts/alexandria.woff2"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        )}
       </head>
       <body>{children}</body>
     </html>

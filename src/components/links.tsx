@@ -1,4 +1,4 @@
-import { isConsultation, services, type SiteProps } from "@/lib/content"
+import { services, type SiteProps } from "@/lib/content"
 import type { Page } from "@/lib/routing"
 import { Icon } from "./icons"
 import { translate } from "./text"
@@ -38,9 +38,7 @@ export function InquiryLink({
         ? c.demo
         : topic === "services" || services.includes(topic)
           ? u.serviceAction
-          : isConsultation(topic)
-            ? u.salesAction
-            : c.demo
+          : u.productAction
   const fragment =
     topic === "contact" ? "contact" : topic === "demo" ? "request-a-demo" : "interest-" + topic
   return (

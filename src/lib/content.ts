@@ -1,15 +1,7 @@
+import company from "@/content/company.json" with { type: "json" }
 import en from "@/content/en.json" with { type: "json" }
 import ar from "@/content/ar.json" with { type: "json" }
-import {
-  audiences,
-  families,
-  practices,
-  reading,
-  consultations,
-  synonyms,
-  banners,
-  related,
-} from "@/content/site"
+import { audiences, families, practices, reading, synonyms, banners, related } from "@/content/site"
 import { url, type Page, type Language, type Route } from "./routing"
 
 export type Copy = typeof en
@@ -32,6 +24,8 @@ export type Product = Entry & {
   users: string
   source: string
   result: string
+  highlights: string[]
+  implementation: string[]
   acceptance: string
 }
 export type Audience = (typeof audiences)[number]
@@ -40,16 +34,25 @@ export type Practice = (typeof practices)[number]
 export type Legal = keyof Copy["legal"]
 export type Site = ReturnType<typeof getSite>
 export type SiteProps = { site: Site }
-const locales: Record<Language, Copy> = { en, ar }
+// Keep all project and evaluation links useful until an inbox is configured.
+function localizedCopy(copy: Copy): Copy {
+  if (company.sales) return copy
+  const { planner } = copy
+  return {
+    ...copy,
+    demo: planner.demo,
+    contact: { ...copy.contact, ...planner.contact },
+    corp: { ...copy.corp, ...planner.corp },
+    edition: { ...copy.edition, ...planner.edition },
+  }
+}
+const locales: Record<Language, Copy> = { en: localizedCopy(en), ar: localizedCopy(ar) }
 export const products: readonly Page[] = families.flatMap((f) => f.items)
 export const services: readonly Page[] = practices.flatMap((p) => p.items)
 export const resources: readonly Page[] = reading.flatMap((r) => r.items)
 const categories = { audiences, products, services, resources } as const
 export const sections = Object.keys(categories) as Category[]
 export const legalPages = Object.keys(en.legal) as Legal[]
-export function isConsultation(id: string) {
-  return consultations.some((item) => item === id)
-}
 export function isAudience(id: Page): id is Audience {
   return audiences.some((item) => item === id)
 }
@@ -149,7 +152,7 @@ export function getSite({ id, lang }: Route) {
 }
 
 export function searchIndex(lang: Language) {
-  const { c, u, items, legal, fullName, href, intro } = getSite({ lang, id: "home" })
+  const { c, items, legal, fullName, href, intro } = getSite({ lang, id: "home" })
   const alias: Partial<Record<Page, string>> = synonyms
   const keys: Page[] = [
     ...sections,
@@ -180,15 +183,22 @@ export function searchIndex(lang: Language) {
       item?.points.flat().join(" "),
       item?.delivery,
       item?.worked,
+      key === "updates"
+        ? c.edition.guides.map((g) => [g.title, g.scenario, ...g.steps, g.check].join(" ")).join(" ")
+        : "",
+      legal[key]?.sections.map((s) => s.heading + " " + s.body).join(" "),
+      key === "us" || key === "gulf" ? c.edition.regionData[key].flat().join(" ") : "",
       key === "specifications"
-        ? c.specs.sections.map((section) => section.rows.flat().join(" ")).join(" ")
+        ? c.specs.sections
+            .map((section) => [section.title, section.intro, ...section.rows.flat()].join(" "))
+            .join(" ")
         : "",
       key === "planning" ? c.faq.map((f) => f.q).join(" ") : "",
     ]
     const product = item as Product | undefined
     return {
       title: fullName(key),
-      summary: legal[key] ? u.privacy : intro(key),
+      summary: intro(key),
       href: href(key),
       alias: [...translations, alias[key], product?.headline].filter(Boolean).join(" "),
       text: [...details, product?.caseTitle, product?.priority].filter(Boolean).join(" "),

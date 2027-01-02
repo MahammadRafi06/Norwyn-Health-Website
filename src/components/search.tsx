@@ -28,8 +28,19 @@ function find(records: SearchRecord[], query: string) {
         alias = normalize(record.alias),
         summary = normalize(record.summary)
       const corpus = [title, alias, summary, normalize(record.text)].join(" ")
-      if (!words.every((word) => corpus.includes(word))) return []
-      const exact = title.split(" · ").includes(phrase) ? 30 : 0
+      if (
+        !words.every((word) =>
+          /^(pas|crd|dtr|hl7|cql)$/.test(word)
+            ? corpus.split(/[^a-z0-9]+/).includes(word)
+            : corpus.includes(word),
+        )
+      )
+        return []
+      const exact = title.split(" · ").includes(phrase)
+        ? 30
+        : words.length > 1 && alias.includes(phrase)
+          ? 5
+          : 0
       const score = words.reduce(
         (sum, w) => sum + (title.includes(w) ? 9 : alias.includes(w) ? 6 : summary.includes(w) ? 2 : 0),
         exact,

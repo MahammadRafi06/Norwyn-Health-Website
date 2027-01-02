@@ -3,5 +3,57 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "out",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/services/enrolment-benefits/",
+      "destination": "/services/enrollment-benefits/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/services/enrolment-benefits/",
+      "destination": "/ar/services/enrollment-benefits/",
+      "permanent": true
+    },
+    {
+      "source": "/services/prior-authorisation/",
+      "destination": "/services/prior-authorization/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/services/prior-authorisation/",
+      "destination": "/ar/services/prior-authorization/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ehr-optimisation/",
+      "destination": "/services/ehr-optimization/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/services/ehr-optimisation/",
+      "destination": "/ar/services/ehr-optimization/",
+      "permanent": true
+    },
+    {
+      "source": "/services/quality-programmes/",
+      "destination": "/services/quality-programs/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/services/quality-programmes/",
+      "destination": "/ar/services/quality-programs/",
+      "permanent": true
+    },
+    {
+      "source": "/product-updates/",
+      "destination": "/product-guides/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/product-updates/",
+      "destination": "/ar/product-guides/",
+      "permanent": true
+    }
+  ]
 }

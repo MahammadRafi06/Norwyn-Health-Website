@@ -1,3 +1,5 @@
+// The offline build concatenates view.mjs and this script in one scope.
+/* global render */
 function resolve(model,start,hash){
  const {paths,redirects}=model.map
  const [path,rawAnchor=""]=hash.replace(/^#/,"").split("#")
@@ -48,7 +50,7 @@ function startReview(model,start){
    document.title=view.title
    document.querySelector('meta[name="description"]').content=view.desc
    app.innerHTML=view.html
-   wire(lang,id)
+   wire(lang)
   }else{
    closeNav()
    if($("dialog").open)$("dialog").close()
@@ -65,7 +67,7 @@ function startReview(model,start){
    scrollTo(0,0)
   }
  }
- function wire(lang,id){
+ function wire(lang){
   const c=model.data[lang],m=model.map,u=c.corp
   const dialog=$("dialog")
   $(".hamb").onclick=e=>{

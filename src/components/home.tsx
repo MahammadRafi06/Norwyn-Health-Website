@@ -1,10 +1,11 @@
 import { portfolio, practices, audiences } from "@/content/site"
-import { isConsultation, type SiteProps } from "@/lib/content"
+import type { SiteProps } from "@/lib/content"
 import { translate } from "./text"
 import { Icon, Pictogram } from "./icons"
 import { Jump, PageLink, InquiryLink } from "./links"
 import { ContractExample } from "./illustrations"
 import { Mast, ReadingList } from "./sections"
+import { Report } from "./features"
 import { Contact } from "./contact"
 
 export function Inquiries({ site }: SiteProps) {
@@ -17,7 +18,7 @@ export function Inquiries({ site }: SiteProps) {
       return {
         id,
         label: lang === "ar" ? site.title(id) + " · \u2066" + name + "\u2069" : name,
-        consultation: isConsultation(id),
+        checks: [...c.offering[id].implementation, c.offering[id].acceptance],
       }
     }),
   }))
@@ -33,7 +34,6 @@ export function Inquiries({ site }: SiteProps) {
         lang={lang}
         form={f}
         labels={{ mode: u.serviceMode, topic: u.selectTopic }}
-        sales={{ title: u.salesContact, intro: u.salesAsk, send: u.salesRequest }}
         modes={{
           contact: {
             title: u.contact,
@@ -59,11 +59,16 @@ export function Inquiries({ site }: SiteProps) {
             general: u.serviceGeneral,
             groups: practices.map((p) => ({
               label: u[p.label],
-              options: p.items.map((id) => ({ id, label: site.title(id) })),
+              options: p.items.map((id) => ({
+                id,
+                label: site.title(id),
+                checks: [c.offering[id].lead, c.offering[id].delivery],
+              })),
             })),
           },
         }}
       />
+      <ReadingList site={site} title={site.v.special} keys={["privacy", "accessibility", "security"]} />
     </>
   )
 }
@@ -100,15 +105,15 @@ export function RegionLinks({ site, compact = false }: SiteProps & { compact?: b
     </section>
   )
 }
-export function Families({ site, full = false }: SiteProps & { full?: boolean }) {
+function Families({ site }: SiteProps) {
   const { v, u, lang } = site,
     t = translate(lang)
   return (
     <section className="wrap nh-families">
       <div className="nh-section">
         <div>
-          <h2>{t(full ? v.capabilityGroup : u.productHeading)}</h2>
-          {!full && <p>{t(u.productShort)}</p>}
+          <h2>{t(u.productHeading)}</h2>
+          <p>{t(u.productShort)}</p>
         </div>
         <Jump site={site} to="products" label={u.exploreAll} />
       </div>
@@ -129,24 +134,13 @@ export function Families({ site, full = false }: SiteProps & { full?: boolean })
               <h3>{t(u[group.id])}</h3>
               <p>{t(v.familyNotes[group.index])}</p>
             </a>
-            {full && (
-              <ul>
-                {group.items.map((id) => (
-                  <li key={id}>
-                    <PageLink site={site} to={id} />
-                  </li>
-                ))}
-              </ul>
-            )}
           </article>
         ))}
       </div>
-      {!full && (
-        <div className="nh-platform-row">
-          <Jump site={site} to="platform" label={v.viewPlatform} />
-          <span>{t(v.platformDesc)}</span>
-        </div>
-      )}
+      <div className="nh-platform-row">
+        <Jump site={site} to="platform" label={v.viewPlatform} />
+        <span>{t(v.platformDesc)}</span>
+      </div>
     </section>
   )
 }
@@ -178,7 +172,17 @@ export function Home({ site }: SiteProps) {
             <h1 className="nh-display">
               {t(v.heroA)} <span>{t(v.heroB)}</span>
             </h1>
-            <p>{t(v.heroText)}</p>
+            <p>
+              {v.heroText.split(/(\S+-\S+)/g).map((part, index) =>
+                index % 2 ? (
+                  <span key={index} style={{ whiteSpace: "nowrap" }}>
+                    {t(part)}
+                  </span>
+                ) : (
+                  t(part)
+                ),
+              )}
+            </p>
             <div className="feature-links nh-actions">
               <PageLink site={site} to="products" className="button primary" label={v.products} arrow />
               <PageLink
@@ -208,13 +212,20 @@ export function Home({ site }: SiteProps) {
         </div>
       </section>
       <Families site={site} />
-      <ContractExample lang={lang} copy={v} />
+      {lang === "ar" ? (
+        <Report lang={lang} x={v.gulfDemo} standalone />
+      ) : (
+        <ContractExample lang={lang} copy={v} />
+      )}
       <section className="wrap nh-practices">
         <div>
           <div className="nh-label">{t(v.engage)}</div>
           <h2>{t(v.servicesTitle)}</h2>
           <p>{t(u.serviceIntro)}</p>
-          <Jump site={site} to="services" label={u.seeAll} />
+          <div className="inline-links">
+            <Jump site={site} to="specifications" fragment="fhir-integration" label={v.standardsLink} />
+            <Jump site={site} to="services" label={u.seeAll} />
+          </div>
         </div>
         <div>
           {practices.map((p) => (

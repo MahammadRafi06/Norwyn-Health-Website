@@ -44,7 +44,14 @@ test("Exported routes, bilingual metadata, public links and section targets", ()
         const item = site.items[id]!
         expect(item.product).toMatch(/^NorwynOne /)
         expect(item.points).toHaveLength(3)
+        const html = readFileSync("out" + site.href(id) + "index.html", "utf8")
+        expect(html).not.toMatch(
+          /class="nh-status"|Planned product|منتج قيد التخطيط|Review Requirements/i,
+        )
+        expect(html).toContain('href="#use-case"')
         const content = site.c.offering[id as keyof typeof site.c.offering]
+        expect(content).toHaveProperty("highlights", expect.arrayContaining([expect.any(String)]))
+        expect((content as { highlights: string[] }).highlights).toHaveLength(3)
         for (const key of ["source", "result", "users", "acceptance"]) {
           expect(content, site.title(id)).toHaveProperty(key, expect.any(String))
         }
