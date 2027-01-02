@@ -50,10 +50,10 @@ async function render(lang, [width, height]) {
     }
     if (key === "home") {
       await shot("cover", false)
-      await page.locator(".nh-compare button").last().click()
+      await page.locator(".nh-example figcaption .app-step button").last().click()
       await page
         .locator(".nh-example")
-        .screenshot({ path: prefix + "settlement-example.png", animations: "disabled" })
+        .screenshot({ path: prefix + "product-spotlight.png", animations: "disabled" })
     }
   }
   await page.close()

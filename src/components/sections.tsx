@@ -4,6 +4,15 @@ import type { Page } from "@/lib/routing"
 import { Icon } from "./icons"
 import { translate, SuiteMark } from "./text"
 import { PageLink, Jump } from "./links"
+import { pageScreens } from "@/content/screens"
+import { AppScreens } from "./app-screens"
+
+export function PageScreens({ site }: SiteProps) {
+  const screens = pageScreens[site.id]
+  return screens ? (
+    <AppScreens lang={site.lang} copy={site.c.screens} screens={screens} lazy={site.id === "home"} />
+  ) : null
+}
 
 export function Mast({
   site,
@@ -23,7 +32,7 @@ export function Mast({
 }) {
   const t = translate(site.lang)
   return (
-    <div className={"page-mast " + variant} data-photo={site.photo}>
+    <div className={"page-mast " + variant} data-photo={pageScreens[site.id] ? undefined : site.photo}>
       <div className="wrap">
         <nav className="crumbs" aria-label={site.u.navPath}>
           <PageLink site={site} to="home" />
@@ -48,6 +57,7 @@ export function Mast({
         <h1>{t(title ?? site.title(site.id))}</h1>
         <p>{t(lead ?? site.intro(site.id))}</p>
         {children}
+        <PageScreens site={site} />
       </div>
     </div>
   )

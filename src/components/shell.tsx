@@ -70,7 +70,18 @@ function Flyout({ site, category }: SiteProps & { category: Category }) {
           <strong>{suite ? <SuiteMark /> : t(title(category))}</strong>
           <p>{t(intro(category))}</p>
           <Jump site={site} to={category} label={u[all[category]]} />
-          {suite && <Jump site={site} to="platform" label={site.v.viewPlatform} />}
+          {suite && (
+            <>
+              <Jump site={site} to="platform" label={site.v.viewPlatform} />
+              <Jump site={site} to="home" fragment="inside-norwynone" label={site.c.screens.tour} />
+              <Jump
+                site={site}
+                to="home"
+                fragment="clinic-and-patient"
+                label={site.c.screens.providerTour}
+              />
+            </>
+          )}
           {category === "audiences" && (
             <div className="nh-markets">
               <PageLink site={site} to={lang === "ar" ? "gulf" : "us"} />

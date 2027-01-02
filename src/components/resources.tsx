@@ -1,177 +1,41 @@
-import Image from "next/image"
 import company from "@/content/company.json" with { type: "json" }
-import { times } from "@/content/site"
-import type { Copy, SiteProps } from "@/lib/content"
+import type { SiteProps } from "@/lib/content"
 import type { Language } from "@/lib/routing"
 import { translate } from "./text"
-import { InquiryLink, PageLink } from "./links"
+import { Jump, PageLink } from "./links"
 import { Mast, ReadingList } from "./sections"
 
 function Lines({ body, lang }: { body: string; lang: Language }) {
   return body.split("\n").map((text, i) => <p key={i}>{translate(lang)(text)}</p>)
 }
-function Time({ value, lang }: { value: string; lang: Language }) {
-  const [hours, minutes] = value.split(":")
-  const morning = Number(hours) < 12
-  const period = lang === "ar" ? (morning ? "ص" : "م") : morning ? "AM" : "PM"
-  return (
-    <time dir="ltr" dateTime={value}>
-      {Number(hours) % 12 || 12}:{minutes}&nbsp;{period}
-    </time>
-  )
-}
-type Scene = keyof Copy["media"]
-function Figure({ site, scene }: SiteProps & { scene: Scene }) {
-  const { c, lang } = site,
-    t = translate(lang),
-    note = c.media[scene]
-  const image = (
-    <picture>
-      <Image
-        src={note.image}
-        width={760}
-        height={504}
-        alt={note.photoAlt}
-        loading={scene === "P01" ? "eager" : "lazy"}
-      />
-    </picture>
-  )
-  return (
-    <figure className={("product" in note ? "screen " : "scene ") + scene + " has-image editorial"}>
-      {"product" in note ? (
-        <div className="sheet">
-          <div className="workflow-art">{image}</div>
-          <div className="sheet-ref">{t(note.product)}</div>
-          <div className="sheet-body">
-            <div className="sheet-topic">{t(note.moment)}</div>
-            <p>{t(note.detail)}</p>
-          </div>
-          {scene === "S6" && (
-            <div className="terms">
-              <p>{t(c.qualityEvidence)}</p>
-              <dl>
-                {c.qualityRows.map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{t(label)}</dt>
-                    <dd>{t(value)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
-        </div>
-      ) : (
-        <div className="visual">{image}</div>
-      )}
-      <figcaption>
-        <Time value={note.time} lang={lang} /> {t(note.caption)}
-        {"second" in note && (
-          <>
-            {" "}
-            <Time value={times.visit} lang={lang} /> {t(note.second)}
-          </>
-        )}
-      </figcaption>
-    </figure>
-  )
-}
-const chapters = ["reception", "visit", "dispense", "patient", "quality"] as const
-const sequence: ("copy" | Scene)[][] = [
-  ["copy", "S1"],
-  ["P02", "copy", "S2"],
-  ["copy", "S3", "P03", "S4"],
-  ["P04", "copy", "S5"],
-  ["P05", "copy", "S6"],
-]
-function Chapter({ site, index }: SiteProps & { index: number }) {
-  const { lang, c } = site,
-    t = translate(lang),
-    id = chapters[index],
-    entry = c.chapters[index]
-  return (
-    <article id={id} className={"moment " + id} data-chapter={id} aria-labelledby={id + "-title"}>
-      {sequence[index].map((item) =>
-        item === "copy" ? (
-          <div className="story-copy" key={item}>
-            <div className="story-title">
-              <p className="dateline">
-                <Time value={times[id]} lang={lang} />{" "}
-                <span>
-                  {index === 4 && t(c.morning + " · ")}
-                  {t(entry.place)}
-                </span>
-              </p>
-              <h3 id={id + "-title"}>{t(entry.heading)}</h3>
-            </div>
-            <div className="prose">
-              <Lines body={entry.body} lang={lang} />
-            </div>
-          </div>
-        ) : (
-          <Figure site={site} key={item} scene={item} />
-        ),
-      )}
-    </article>
-  )
-}
-export function ClinicalStory({ site }: SiteProps) {
-  const { lang, c, u } = site,
-    t = translate(lang),
-    day = chapters.slice(0, 4)
-  return (
-    <>
-      <div className="hero resource-cover">
-        <div className="cover-copy">
-          <PageLink site={site} to="resources" className="jump" />
-          <h1>{t(u.clinical)}</h1>
-          <p>{t(u.clinicalDesc)}</p>
-          <div className="cover-actions">
-            <InquiryLink site={site} topic="ehr" />
-          </div>
-        </div>
-        <Figure site={site} scene="P01" />
-      </div>
-      <section className="day" id="clinical-care" aria-labelledby="day-name">
-        <div className="wrap">
-          <div className="intro">
-            <h2 id="day-name">{t(c.day)}</h2>
-            <p>{t(c.lead)}</p>
-          </div>
-          <div className="reader">
-            <nav className="moments" aria-label={u.index}>
-              {day.map((id, i) => (
-                <a key={id} href={"#" + id}>
-                  <Time lang={lang} value={times[id]} /> <span>{t(c.chapters[i].head)}</span>
-                </a>
-              ))}
-            </nav>
-            <div className="stories">
-              {day.map((id, i) => (
-                <Chapter key={id} site={site} index={i} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
-  )
-}
-export function QualityExample({ site }: SiteProps) {
-  const { lang, c } = site,
+export function SolutionBrief({ site }: SiteProps) {
+  const { c, lang, id } = site,
     t = translate(lang)
+  const clinical = id === "clinical"
+  const sections = clinical ? c.clinicalFeatures : c.qualityFeatures
   return (
     <>
-      <Mast site={site} />
-      <section className="population" id="population-health" aria-labelledby="population-name">
-        <div className="wrap">
-          <div className="intro">
-            <h2 id="population-name">{t(c.qualityTitle)}</h2>
-            <p>{t(c.qualityIntro)}</p>
-          </div>
-          <Chapter site={site} index={4} />
+      <Mast site={site}>
+        <Jump site={site} to={clinical ? "ehr" : "measure"} />
+      </Mast>
+      <section className="wrap detail" id={clinical ? "clinical-care" : "population-health"}>
+        <div className="detail-rail">
+          <h2>{t(site.u.functions)}</h2>
+          <Jump site={site} to={clinical ? "patient" : "population"} />
+        </div>
+        <div className="detail-copy">
+          {sections.map(({ anchor, title, description }) => (
+            <section key={anchor} id={anchor} tabIndex={-1}>
+              <h3>{t(title)}</h3>
+              <p>{t(description)}</p>
+            </section>
+          ))}
         </div>
       </section>
-      <ReadingList site={site} keys={["measure", "programme", "rateGuide"]} />
+      <ReadingList
+        site={site}
+        keys={clinical ? ["ehr", "patient", "diagnostics"] : ["measure", "programme", "rateGuide"]}
+      />
     </>
   )
 }
@@ -201,27 +65,27 @@ export function Security({ site }: SiteProps) {
     </>
   )
 }
-export function Questions({ site }: SiteProps) {
+export function Implementation({ site }: SiteProps) {
   const { lang, c } = site,
     t = translate(lang)
   const groups = [
     { id: "deployment", start: 0, end: 3 },
     { id: "interfaces", start: 3, end: 6 },
-    { id: "operations", start: 6, end: c.faq.length },
+    { id: "operations", start: 6, end: c.topics.length },
   ]
   return (
     <>
       <Mast site={site} />
       <section className="questions wrap" id="implementation" aria-labelledby="questions-name">
-        <h2 id="questions-name">{t(c.questions)}</h2>
+        <h2 id="questions-name">{t(c.implementationTitle)}</h2>
         {groups.map(({ id, start, end }, i) => (
           <section key={id} className="topic" id={id} aria-labelledby={id + "-heading"}>
-            <h3 id={id + "-heading"}>{t(c.questionGroups[i])}</h3>
+            <h3 id={id + "-heading"}>{t(c.topicGroups[i])}</h3>
             <div>
-              {c.faq.slice(start, end).map((item) => (
-                <div className="qa" key={item.q}>
-                  <h4>{t(item.q)}</h4>
-                  <Lines body={item.answer} lang={lang} />
+              {c.topics.slice(start, end).map((item) => (
+                <div className="qa" key={item.title}>
+                  <h4>{t(item.title)}</h4>
+                  <Lines body={item.description} lang={lang} />
                 </div>
               ))}
             </div>

@@ -435,12 +435,3 @@ export const synonyms = {
   controls: "privacy access",
   specifications: "HL7 Da Vinci CDex Clinical Documentation Exchange SMART on FHIR",
 } as const
-
-export const times = {
-  reception: "08:42",
-  nurse: "08:58",
-  visit: "09:10",
-  dispense: "10:30",
-  patient: "15:15",
-  quality: "06:40",
-} as const

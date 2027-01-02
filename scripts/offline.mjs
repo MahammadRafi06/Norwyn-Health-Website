@@ -1,6 +1,7 @@
 import { build } from "esbuild"
 import { readFile, readdir, writeFile, mkdir } from "node:fs/promises"
 import { resolve, extname } from "node:path"
+import { screenPath, screenSizes } from "../src/content/screens.ts"
 
 const licenses = (
   await Promise.all(
@@ -21,6 +22,12 @@ for (const folder of ["photos", "fonts"]) {
   for (const file of await readdir("public/" + folder)) await add("/" + folder + "/" + file)
 }
 await add("/mark.svg")
+const screens = [
+  ...new Set(
+    Object.keys(screenSizes).flatMap((name) => [screenPath(name, "en"), screenPath(name, "ar")]),
+  ),
+]
+for (const screen of screens) await add(screen)
 const bundle = await build({
   entryPoints: ["scripts/offline/reader.tsx"],
   write: false,
@@ -45,9 +52,8 @@ const css = styles.outputFiles[0].text.replace(/url\(["']?(\/[^"')]+)["']?\)/g, 
   return "url(" + assets[path] + ")"
 })
 await mkdir("artifacts", { recursive: true })
-// Only story images need an img source in addition to their CSS background.
-const content = JSON.parse(await readFile("src/content/en.json", "utf8"))
-const inline = new Set(["/mark.svg", ...Object.values(content.media).map((note) => note.image)])
+// Store each screenshot once, even when multiple pages use it.
+const inline = new Set(["/mark.svg", ...screens])
 const embedded = Object.fromEntries([...inline].map((path) => [path, assets[path]]))
 for (const lang of ["en", "ar"]) {
   const name = "artifacts/Norwyn-Health-Nextjs-" + lang.toUpperCase() + ".html"

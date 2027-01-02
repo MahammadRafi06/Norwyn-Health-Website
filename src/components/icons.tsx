@@ -34,6 +34,8 @@ const arrows = {
   close: "m5 5 14 14M19 5 5 19",
   menu: "M2 5h20M2 12h20M2 19h20",
   search: "M20.5 20.5 16 16M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0",
+  expand: "M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5",
+  fit: "M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5",
   globe: "M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM2 12h20M12 2C6 7 6 17 12 22c6-5 6-15 0-20Z",
 }
 export function Icon({ name = "forward" }: { name?: keyof typeof arrows }) {

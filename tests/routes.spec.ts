@@ -17,6 +17,20 @@ test("Exported routes, bilingual metadata, public links and section targets", ()
       '<html lang="' + route.lang + '" dir="' + (route.lang === "ar" ? "rtl" : "ltr") + '"',
     )
     expect(html).toContain('name="description"')
+    const body = html
+      .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, "")
+      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "")
+    const visible = body.replace(/<[^>]+>/g, " ")
+    expect(visible, path).not.toMatch(
+      /[?؟]|\$300,000|401 of 500|399 of 500|Illustrative (?:Scenario|Example)|Evaluation Checklist|مثال توضيحي|قائمة التحقق/,
+    )
+    for (const [, heading] of body.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)) {
+      expect(heading.replace(/<[^>]+>/g, "").trim(), path).not.toMatch(
+        /^(?:(?:why|who|what|how|where|which|when)\b|(?:لماذا|كيف|ماذا|هل|متى|ما الذي)\s)/i,
+      )
+    }
+    expect(body, path).not.toMatch(/class="(?:measure-preview|nh-contract|nh-sample|nh-proof)"/)
+
     expect(html).not.toContain("norwyn.invalid")
     expect(html.match(/<h1[ >]/g), path).toHaveLength(1)
     expect(html).not.toMatch(/(Product Vision|21 Avenue Health|\{north\}|\{east\})/)
@@ -52,7 +66,7 @@ test("Exported routes, bilingual metadata, public links and section targets", ()
         const content = site.c.offering[id as keyof typeof site.c.offering]
         expect(content).toHaveProperty("highlights", expect.arrayContaining([expect.any(String)]))
         expect((content as { highlights: string[] }).highlights).toHaveLength(3)
-        for (const key of ["source", "result", "users", "acceptance"]) {
+        for (const key of ["source", "result", "users", "featureTitle"]) {
           expect(content, site.title(id)).toHaveProperty(key, expect.any(String))
         }
       }

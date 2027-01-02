@@ -8,7 +8,7 @@ for (const lang of languages) {
   const other = lang === "en" ? "ar" : "en"
   const site = getSite({ lang, id: "home" }),
     { href, u } = site
-  test(lang + " homepage, settlement comparison, keyboard and quality rates", async ({ page }) => {
+  test(lang + " homepage feature navigation and keyboard access to app screens", async ({ page }) => {
     await page.goto(href("home"))
     await expect(page.locator(".nh-hero h1")).toContainText(site.v.heroA)
     await expect(page.locator(".feature-links a").first()).toHaveAttribute("href", href("products"))
@@ -16,25 +16,21 @@ for (const lang of languages) {
     await expect(page.locator(".nh-groups article")).toHaveCount(6)
     await expect(page.locator(".nh-copy > p")).toHaveText(site.v.heroText)
     await expect(page.locator('.nh-practices a[href$="#fhir-integration"]')).toHaveCount(1)
-    if (lang === "ar") {
-      await expect(page.locator(".nh-payout")).toHaveCount(0)
-      await page.locator('[data-version="1"]').press("Enter")
-      await expect(page.locator(".measure-result strong")).toContainText("80")
-      await page.goto(href("contracts"))
-    }
-    await expect(page.locator(".nh-payout dd").last()).toHaveText("$300,000")
-    await page.locator(".nh-compare button").last().press("Enter")
-    await expect(page.locator(".nh-payout dd").last()).toHaveText("$0")
-    await page.locator(".nh-compare button").first().press("Space")
-    await expect(page.locator(".nh-payout dd").last()).toHaveText("$300,000")
-    await page.goto(href("measure"))
-    for (const i of [1, 0]) {
-      await page.locator('[data-version="' + i + '"]').click()
-      await expect(page.locator(".measure-result dd")).toHaveText(
-        i ? ["500", "400", "100"] : ["500", "385", "115"],
-      )
-      await expect(page.locator(".measure-result strong")).toContainText(i ? "80" : "77")
-    }
+    const panel = page.locator(".nh-example")
+    const feature = lang === "ar" ? site.v.qualityFeature : site.v.contractFeature
+    const screens =
+      lang === "ar"
+        ? (["campaign-results", "measure-library"] as const)
+        : (["vbc-initial", "vbc-corrected"] as const)
+    await expect(panel.locator("h2")).toHaveText(feature.title)
+    await expect(panel.locator("p")).toHaveText(feature.description)
+    const buttons = panel.locator("figcaption .app-step button")
+    await buttons.last().press("Enter")
+    await expect(panel.locator(".app-caption strong")).toHaveText(site.c.screens.views[screens[1]][0])
+    await buttons.first().press("Space")
+    await expect(panel.locator(".app-caption strong")).toHaveText(site.c.screens.views[screens[0]][0])
+    await panel.locator(".jump").click()
+    await expect(page).toHaveURL(href(lang === "ar" ? "measure" : "contracts"))
   })
   test(lang + " regional priorities, company navigation and product guides", async ({ page }) => {
     await page.goto(href("home"))
@@ -48,15 +44,17 @@ for (const lang of languages) {
       .first()
       .click()
     await expect(page.locator(".nh-architecture li")).toHaveCount(4)
-    await expect(page.locator(".measure-result")).toBeVisible()
+    await expect(page.locator(".page-mast .app-screens")).toBeVisible()
     await page.goto(href("updates"))
     await expect(page.locator(".nh-guide")).toHaveCount(site.v.guides.length)
     await page.locator(".detail-rail a[href='#guide-contracts']").click()
     await page.locator("#guide-contracts .jump").click()
     await expect(page).toHaveURL(href("contracts"))
     await page.locator(".nh-anchors a[href='#use-case']").click()
-    await page.locator(".nh-compare button").last().click()
-    await expect(page.locator(".nh-payout dd").last()).toHaveText("$0")
+    await page.locator(".nh-example figcaption .app-step button").last().click()
+    await expect(page.locator(".nh-example .app-caption strong")).toHaveText(
+      site.c.screens.views["vbc-corrected"][0],
+    )
   })
   test(lang + " catalogue and cross-language search", async ({ page }) => {
     await page.goto(href("products"))
@@ -86,13 +84,12 @@ for (const lang of languages) {
     await page.locator(".masthead .actions .primary").click()
     await expect(page.locator("#field-interest")).toHaveValue("riskAdjustment")
     await expect(page.locator("#demo-name")).toHaveText(site.c.contact.title)
-    await expect(page.locator(".nh-inquiry li")).toHaveText([
-      ...site.c.offering.riskAdjustment.implementation,
-      site.c.offering.riskAdjustment.acceptance,
-    ])
+    await expect(page.locator(".nh-inquiry li")).toHaveText(site.c.offering.riskAdjustment.highlights)
+    await page.locator(".submit").click()
+    await expect(page).toHaveURL(href("riskAdjustment"))
   })
   test(
-    lang + " service planning preserves the topic without collecting personal data",
+    lang + " service selection preserves the topic without collecting personal data",
     async ({ page }) => {
       await page.goto(href("services"))
       await page.locator("[data-case='1']").click()
@@ -101,16 +98,15 @@ for (const lang of languages) {
       await page.locator(".detail-rail .button").click()
       await expect(page.locator("#demo-name")).toHaveText(u.serviceContact)
       await expect(page.locator("#field-interest")).toHaveValue("claims")
-      await expect(page.locator(".nh-inquiry li")).toHaveText([
-        site.c.offering.claims.lead,
-        site.c.offering.claims.delivery,
-      ])
+      await expect(page.locator(".nh-inquiry li")).toHaveText(
+        site.c.offering.claims.points.map(([name]) => name),
+      )
       await page.locator(".masthead .language").click()
       await expect(page).toHaveURL(url(other, "contact", "interest-claims"))
       await expect(page.locator("#field-interest")).toHaveValue("claims")
       await expect(page.locator(".demo input, .demo textarea, .demo form")).toHaveCount(0)
       await page.locator(".submit").click()
-      await expect(page).toHaveURL(url(other, "planning"))
+      await expect(page).toHaveURL(url(other, "claims"))
     },
   )
   test(lang + " mobile menu, public anchors and payer demonstration", async ({ page }) => {

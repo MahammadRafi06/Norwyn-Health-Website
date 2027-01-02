@@ -3,7 +3,6 @@ import { translate } from "./text"
 import company from "@/content/company.json" with { type: "json" }
 import type { Page } from "@/lib/routing"
 import { PrintButton } from "./illustrations"
-import { Report } from "./features"
 import { Close, RegionLinks } from "./home"
 import { Mast, ReadingList } from "./sections"
 import { Jump, PageLink } from "./links"
@@ -113,21 +112,16 @@ export function Platform({ site }: SiteProps) {
         <div className="nh-label">{t(v.blueprint)}</div>
         <h2>{t(v.flow)}</h2>
         <p>{t(v.flowLead)}</p>
-        <ol>
+        <ul>
           {v.flowSteps.map(([name, text], i) => (
             <li key={name}>
-              <span dir="ltr">0{i + 1}</span>
               <h3>{t(name)}</h3>
               <p>{t(text)}</p>
-              <Jump
-                site={site}
-                to={(["intake", "validation", "measure", "qualityExample"] as const)[i]}
-              />
+              <Jump site={site} to={(["intake", "validation", "measure", "population"] as const)[i]} />
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
-      <Report lang={lang} x={site.u.measureDemo} standalone />
       <ReadingList
         site={site}
         title={v.implementation}
@@ -160,26 +154,25 @@ export function Guides({ site }: SiteProps) {
           </ul>
         </nav>
         <div className="detail-copy">
-          {v.guides.map(({ product, title, scenario, steps, check }) => (
-            <article className="nh-guide" key={product} id={"guide-" + product} tabIndex={-1}>
-              <span className="nh-label">{t(v.illustration)}</span>
-              <h2>{t(title)}</h2>
-              <p>{t(scenario)}</p>
-              <ol>
-                {steps.map((step) => (
-                  <li key={step}>{t(step)}</li>
-                ))}
-              </ol>
-              <div className="nh-verify">
-                <h3>{t(v.guideCheck)}</h3>
-                <p>{t(check)}</p>
-              </div>
-              <a className="jump" href={href(product as Page)}>
-                {t(site.title(product as Page))}
-                <Icon />
-              </a>
-            </article>
-          ))}
+          {v.guides.map(({ product, title }) => {
+            const item = site.items[product as Page]!
+            return (
+              <article className="nh-guide" key={product} id={"guide-" + product} tabIndex={-1}>
+                <span className="nh-label">{t(item.product!)}</span>
+                <h2>{t(title)}</h2>
+                <p>{t(item.lead)}</p>
+                <ul>
+                  {item.points.map(([name]) => (
+                    <li key={name}>{t(name)}</li>
+                  ))}
+                </ul>
+                <a className="jump" href={href(product as Page)}>
+                  {t(v.productDetails)}
+                  <Icon />
+                </a>
+              </article>
+            )
+          })}
         </div>
       </div>
       <ReadingList

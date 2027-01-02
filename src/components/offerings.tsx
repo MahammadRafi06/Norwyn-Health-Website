@@ -9,13 +9,13 @@ import {
   reading,
 } from "@/content/site"
 import { isAudience, type SiteProps, type Practice, type Product } from "@/lib/content"
-import { Mast, Rows, ReadingList } from "./sections"
+import { Mast, PageScreens, Rows, ReadingList } from "./sections"
 import { Jump, PageLink, InquiryLink } from "./links"
 import { Icon } from "./icons"
-import { ContractExample, PrintButton } from "./illustrations"
+import { ProductSpotlight, PrintButton } from "./illustrations"
 import { Pictogram } from "./icons"
 import { translate, SuiteMark } from "./text"
-import { Report, CaseStudies } from "./features"
+import { ServiceFeatures } from "./features"
 import { Catalogue } from "./catalogue"
 
 export function Directory({ site }: SiteProps) {
@@ -61,8 +61,6 @@ export function ProductPage({ site }: SiteProps) {
     t = translate(lang)
   const item = site.items[id] as Product
   const family = families.find((f) => f.items.some((key) => key === id))!
-  const examples = site.v.workSamples
-  const sample = Object.hasOwn(examples, id) ? examples[id as keyof typeof examples] : undefined
   return (
     <article className="solution">
       <header className="nh-product">
@@ -88,6 +86,7 @@ export function ProductPage({ site }: SiteProps) {
               <PrintButton label={site.v.download} />
             </div>
           </div>
+          <PageScreens site={site} />
           <dl className="nh-flow">
             {item.points.map(([term], i) => (
               <div key={term}>
@@ -128,35 +127,18 @@ export function ProductPage({ site }: SiteProps) {
         {id === "population" && <p className="intended">{t(c.intended)}</p>}
       </section>
       {id === "contracts" ? (
-        <ContractExample lang={lang} copy={site.v} detail />
+        <ProductSpotlight lang={lang} copy={site.v} screens={c.screens} detail />
       ) : (
         <section className="application" id="use-case" tabIndex={-1}>
           <div className="wrap">
             <div>
               <div className="feature-label">{t(u.buyerCase)}</div>
-              <h2>{t(item.caseTitle)}</h2>
+              <h2>{t(item.featureTitle)}</h2>
             </div>
-            <div>
-              <p>{t(item.take)}</p>
-              {sample && (
-                <div className="nh-sample">
-                  <h3>{t(site.v.breakdown)}</h3>
-                  <dl>
-                    {sample.rows.map(([value, label]) => (
-                      <div key={label}>
-                        <dt>{t(label)}</dt>
-                        <dd dir="ltr">{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p>{t(sample.body)}</p>
-                </div>
-              )}
-            </div>
+            <div>{item.take && <p>{t(item.take)}</p>}</div>
           </div>
         </section>
       )}
-      {id === "measure" && <Report lang={lang} x={u.measureDemo} standalone />}
       <section id="implementation" className="wrap nh-accept">
         <div>
           <span className="nh-label">{t(site.v.atGlance)}</span>
@@ -261,7 +243,7 @@ export function Services({ site }: SiteProps) {
             ))}
           </div>
         </div>
-        <CaseStudies
+        <ServiceFeatures
           lang={lang}
           items={u.sampleCase}
           title={u.fieldExamples}
@@ -332,10 +314,6 @@ export function ServicePage({ site }: SiteProps) {
             <h3>{t(site.v.partnership)}</h3>
             <p>{t(site.v.engagementModels[practice.id])}</p>
           </section>
-          <div className="detail-note">
-            <h2>{t(site.v.illustration)}</h2>
-            <p>{t(item.take)}</p>
-          </div>
         </div>
       </article>
       <ReadingList
@@ -397,12 +375,6 @@ export function Detail({ site }: SiteProps) {
   return (
     <>
       <Mast site={site} lead={item.lead} variant={article ? "reading-head" : ""}>
-        {article && (
-          <p className="nh-byline">
-            {t(site.v.byline)} <span aria-hidden="true"> · </span>{" "}
-            <time dateTime="2026-12-29">{site.v.published}</time>
-          </p>
-        )}
         {market && (
           <div className="nh-actions">
             <InquiryLink site={site} topic="demo" />
@@ -449,19 +421,20 @@ export function Detail({ site }: SiteProps) {
               )}
             </section>
           ))}
-          {item.worked && (
-            <section>
-              <h2>{t(u.worked)}</h2>
-              <p>{t(item.worked)}</p>
-            </section>
-          )}
           <div className="detail-note">
-            <h2>{t(market ? u.questions : u.check)}</h2>
-            <p>{t(item.take)}</p>
+            <h2>{t(market ? u.related : site.v.relatedServices)}</h2>
+            {item.take && <p>{t(item.take)}</p>}
+            <Jump
+              site={site}
+              to={market ? "products" : "services"}
+              label={market ? u.exploreAll : u.seeAll}
+            />
           </div>
         </div>
       </article>
-      {id === "settlementGuide" && <ContractExample lang={lang} copy={site.v} />}
+      {id === "settlementGuide" && (
+        <ProductSpotlight lang={lang} copy={site.v} screens={site.c.screens} />
+      )}
       {market ? <MarketSections site={site} /> : <ReadingList site={site} />}
     </>
   )

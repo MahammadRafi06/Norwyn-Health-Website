@@ -11,22 +11,20 @@ export type Entry = {
   desc: string
   lead: string
   points: string[][]
-  take: string
+  take?: string
   product?: string
-  worked?: string
   delivery?: string
 }
 export type Product = Entry & {
   product: string
   headline: string
   priority: string
-  caseTitle: string
+  featureTitle: string
   users: string
   source: string
   result: string
   highlights: string[]
-  implementation: string[]
-  acceptance: string
+  take: string
 }
 export type Audience = (typeof audiences)[number]
 export type Category = "audiences" | "products" | "services" | "resources"
@@ -182,9 +180,9 @@ export function searchIndex(lang: Language) {
       item?.lead,
       item?.points.flat().join(" "),
       item?.delivery,
-      item?.worked,
+      item?.take,
       key === "updates"
-        ? c.edition.guides.map((g) => [g.title, g.scenario, ...g.steps, g.check].join(" ")).join(" ")
+        ? c.edition.guides.map((g) => [g.title, items[g.product as Page]?.lead].join(" ")).join(" ")
         : "",
       legal[key]?.sections.map((s) => s.heading + " " + s.body).join(" "),
       key === "us" || key === "gulf" ? c.edition.regionData[key].flat().join(" ") : "",
@@ -193,7 +191,12 @@ export function searchIndex(lang: Language) {
             .map((section) => [section.title, section.intro, ...section.rows.flat()].join(" "))
             .join(" ")
         : "",
-      key === "planning" ? c.faq.map((f) => f.q).join(" ") : "",
+      key === "clinical" || key === "qualityExample"
+        ? (key === "clinical" ? c.clinicalFeatures : c.qualityFeatures)
+            .map(({ title, description }) => title + " " + description)
+            .join(" ")
+        : "",
+      key === "planning" ? c.topics.map((topic) => topic.title + " " + topic.description).join(" ") : "",
     ]
     const product = item as Product | undefined
     return {
@@ -201,7 +204,7 @@ export function searchIndex(lang: Language) {
       summary: intro(key),
       href: href(key),
       alias: [...translations, alias[key], product?.headline].filter(Boolean).join(" "),
-      text: [...details, product?.caseTitle, product?.priority].filter(Boolean).join(" "),
+      text: [...details, product?.featureTitle, product?.priority].filter(Boolean).join(" "),
     }
   })
 }

@@ -1,9 +1,3 @@
-.page-mast .wrap > .nh-byline {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--spruce);
-  margin-block: 1.2rem 0;
-}
 .nh-guides .detail-copy {
   min-inline-size: 0;
 }
@@ -15,7 +9,7 @@
   margin-block-start: 54px;
   padding-block-start: 48px;
 }
-.nh-guide ol,
+.nh-guide ul,
 .nh-inquiry ul {
   margin: 1.2rem 0;
   padding-inline-start: 1.4rem;
@@ -30,20 +24,6 @@
 .nh-guide li::marker {
   color: var(--spruce);
   font-weight: 650;
-}
-.nh-verify {
-  padding: 20px 24px;
-  margin-block: 1.5rem;
-  background: var(--wash);
-  border-inline-start: 3px solid var(--spruce);
-}
-.nh-guide .nh-verify h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1.15rem;
-  color: var(--spruce);
-}
-.nh-guide .nh-verify p {
-  margin: 0;
 }
 .nh-inquiry h3 {
   color: #fff;
@@ -83,58 +63,6 @@
   .nh-guides {
     display: block;
   }
-}
-.nh-target,
-.nh-proof {
-  margin-inline: var(--edge);
-  border-top: 1px solid var(--rule);
-  line-height: 1.55;
-}
-.nh-target {
-  display: flex;
-  gap: 6px 18px;
-  align-items: baseline;
-  flex-wrap: wrap;
-  color: var(--body);
-  padding-block: 16px;
-  font-size: 0.95rem;
-}
-.nh-target strong {
-  color: var(--ink);
-  font-weight: 610;
-}
-.nh-proof {
-  font-size: 0.96rem;
-}
-.nh-proof summary {
-  cursor: pointer;
-  color: var(--spruce);
-  font-weight: 610;
-  padding: 14px 0;
-}
-.nh-proof table {
-  border-collapse: collapse;
-  width: 100%;
-  margin-block: 0 20px;
-  color: var(--body);
-  font-size: 0.93rem;
-}
-.nh-proof td,
-.nh-proof th {
-  padding-block: 8px;
-  text-align: start;
-  border-bottom: 1px solid var(--rule);
-  font-weight: 430;
-}
-.nh-proof tr > :last-child {
-  text-align: end;
-  padding-inline-start: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.nh-proof table thead th,
-.nh-proof tbody tr:last-child > * {
-  font-weight: 620;
-  color: var(--ink);
 }
 .nh-hero .nh-copy > p {
   text-wrap: balance;

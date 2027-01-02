@@ -5,14 +5,7 @@ import { Header, Footer } from "./shell"
 import { Company, Region, Platform, Guides } from "./company"
 import { Home, Inquiries } from "./home"
 import { Detail, Directory, ProductPage, Services, ServicePage } from "./offerings"
-import {
-  ClinicalStory,
-  QualityExample,
-  Security,
-  Questions,
-  Specifications,
-  DocumentPage,
-} from "./resources"
+import { SolutionBrief, Security, Implementation, Specifications, DocumentPage } from "./resources"
 
 function Content({ site }: SiteProps) {
   switch (site.id) {
@@ -25,13 +18,12 @@ function Content({ site }: SiteProps) {
     case "services":
       return <Services site={site} />
     case "clinical":
-      return <ClinicalStory site={site} />
     case "qualityExample":
-      return <QualityExample site={site} />
+      return <SolutionBrief site={site} />
     case "controls":
       return <Security site={site} />
     case "planning":
-      return <Questions site={site} />
+      return <Implementation site={site} />
     case "specifications":
       return <Specifications site={site} />
     case "updates":

@@ -44,20 +44,25 @@ The workflow in `.github/workflows/quality.yml` runs the checks on pull requests
 - `src/lib/content.ts` resolves page titles, descriptions, product and service labels, and search records. The server generates the search files under `/search/`. The browser requests one file on first use.
 - `src/components/` holds the page layouts and interactive components. Reuse these in both delivery formats. `scripts/offline/` adapts asset loading and hash navigation for local files.
 - `src/styles/index.css` defines the cascade order. Layouts use logical properties for right-to-left support. Art direction and mobile crops live in `src/styles/assets.css`, `photography.css` `edition.css` and `enterprise.css`.
-- `public/` contains the logo, local fonts and their license notices, and the illustrative photographs with their small-screen variants. These scenes use generated imagery. They do not depict customers or actual patient records. The homepage uses a healthcare technology photograph in WebP format. English uses Inter. Arabic uses Alexandria with DM Sans for Latin text. The quality and shared-savings examples use illustrative inputs and calculations in React.
-- `tests/` covers public URLs, internal anchors, both text directions, phone and desktop widths, buyer journeys, search, filters, keyboard controls, project planning, offline navigation and selected accessibility checks.
+- `public/` contains the logo, local fonts and their license notices, and the illustrative photographs with their small-screen variants. These scenes use generated imagery. They do not depict customers or actual patient records. The homepage uses a healthcare technology photograph in WebP format. English uses Inter. Arabic uses Alexandria with DM Sans for Latin text.
+- `public/screens/` contains 49 lossless WebP captures with fictional data. The 19 payer and VBC screens use the original English interface in both editions. Each of the 15 clinic, portal and mobile views has separate English and Arabic captures. Keep each image in its original orientation.
+- Set page sequences and desktop and phone pairings in `src/content/screens.ts` and the captions, descriptions and controls in the `screens` section of both language files. The offline build embeds each capture once so language switching also works offline.
+- `ProductSpotlight` presents the Contracts screens for the English homepage and both contract pages. The Arabic homepage features clinical quality reporting. Keep product copy focused on capabilities and leave sample figures in the screenshots.
+- `tests/` covers public URLs, internal anchors, both text directions, phone and desktop widths, buyer journeys, search, filters, keyboard controls, feature selection, offline navigation and selected accessibility checks.
 
 ## Editing the portfolio
 
-For a new offering, add its route, family or practice, audience associations, related links, photo and search terms in `site.ts`. Add the same key to `offering` in both language files. A product has a brand name, local function, short description, page headline, introductory copy, intended users, inputs, output, capability list, buyer example and acceptance criteria. A service has a scope, deliverables, a worked example and a link to related software. Update the expected portfolio counts in the route tests when the inventory changes.
+For a new offering, add its route, family or practice, audience associations, related links, photo and search terms in `site.ts`. Add the same key to `offering` in both language files. A product has a brand name, local function, short description, page headline, introductory copy, intended users, inputs, output, capability list and featured capability. A service has a scope, deliverables and a link to related software. Update the expected portfolio counts in the route tests when the inventory changes.
 
-Every product page links to a use case and a project planner. The catalog filters by audience and product family. Each product has three short highlights aligned to the three capabilities. The planner uses its implementation notes and acceptance criteria. Switching language preserves the chosen product, service or guide.
+The catalog filters by organization and product family. The solution finder displays product highlights or service areas and links to the corresponding page. Language changes preserve the current selection. Each product brief uses the same capabilities as its product page.
+
+The Products menu links to the care gap and provider galleries on the homepage. Visitors can select either image in a pair and use the controls or arrow keys to inspect each screen. On phones, desktop captures open zoomed in and mobile captures open at a size that shows the full screen. Printed product briefs retain the three capability highlights in place of the interactive viewer.
 
 ## Release boundary
 
 The shared layout loads Vercel Web Analytics only when `VERCEL_ENV=production` at build time. English and Arabic page views use the public page path without query strings or fragments. Unrecognized paths and error pages are excluded. Local builds and standalone HTML previews do not send analytics.
 
-The default build disables indexing. The planner collects no personal details and sends no messages. If an approved sales address is configured in `src/content/company.json`, the inquiry action opens an email draft in the visitor's mail client. Legal addresses, organization details and the business phone remain hidden until supplied. Never place credentials in this public file.
+The default build disables indexing. The solution finder collects no personal details and sends no messages. If an approved sales address is configured in `src/content/company.json`, the inquiry action opens an email draft in the visitor's mail client. Legal addresses, organization details and the business phone remain hidden until supplied. Never place credentials in this public file.
 
 Use `npm run offline` to generate the current English and Arabic portable builds. The separate `review-edition` directory holds an older design and is outside the production export.
 

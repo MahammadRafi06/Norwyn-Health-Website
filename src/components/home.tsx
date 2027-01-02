@@ -3,9 +3,9 @@ import type { SiteProps } from "@/lib/content"
 import { translate } from "./text"
 import { Icon, Pictogram } from "./icons"
 import { Jump, PageLink, InquiryLink } from "./links"
-import { ContractExample } from "./illustrations"
-import { Mast, ReadingList } from "./sections"
-import { Report } from "./features"
+import { ProductSpotlight } from "./illustrations"
+import { AppScreens } from "./app-screens"
+import { Mast, PageScreens, ReadingList } from "./sections"
 import { Contact } from "./contact"
 
 export function Inquiries({ site }: SiteProps) {
@@ -18,7 +18,7 @@ export function Inquiries({ site }: SiteProps) {
       return {
         id,
         label: lang === "ar" ? site.title(id) + " · \u2066" + name + "\u2069" : name,
-        checks: [...c.offering[id].implementation, c.offering[id].acceptance],
+        features: c.offering[id].highlights,
       }
     }),
   }))
@@ -62,7 +62,7 @@ export function Inquiries({ site }: SiteProps) {
               options: p.items.map((id) => ({
                 id,
                 label: site.title(id),
-                checks: [c.offering[id].lead, c.offering[id].delivery],
+                features: c.offering[id].points.map(([name]) => name),
               })),
             })),
           },
@@ -137,10 +137,29 @@ function Families({ site }: SiteProps) {
           </article>
         ))}
       </div>
-      <div className="nh-platform-row">
-        <Jump site={site} to="platform" label={v.viewPlatform} />
-        <span>{t(v.platformDesc)}</span>
-      </div>
+      <section className="nh-tour" id="inside-norwynone" aria-labelledby="tour-title" tabIndex={-1}>
+        <div>
+          <span className="nh-label">{t(site.c.screens.intro)}</span>
+          <h3 id="tour-title">{t(site.c.screens.title)}</h3>
+          <p>{t(site.c.screens.lead)}</p>
+          <Jump site={site} to="platform" label={v.viewPlatform} />
+        </div>
+        <PageScreens site={site} />
+      </section>
+      <section
+        className="nh-tour provider-tour"
+        id="clinic-and-patient"
+        aria-labelledby="provider-tour-title"
+        tabIndex={-1}
+      >
+        <div>
+          <span className="nh-label">{t(site.c.screens.providerLabel)}</span>
+          <h3 id="provider-tour-title">{t(site.c.screens.providerTitle)}</h3>
+          <p>{t(site.c.screens.providerLead)}</p>
+          <Jump site={site} to="providers" label={site.c.screens.providerLink} />
+        </div>
+        <AppScreens lang={lang} copy={site.c.screens} screens={["resultReview"]} lazy />
+      </section>
     </section>
   )
 }
@@ -212,11 +231,7 @@ export function Home({ site }: SiteProps) {
         </div>
       </section>
       <Families site={site} />
-      {lang === "ar" ? (
-        <Report lang={lang} x={v.gulfDemo} standalone />
-      ) : (
-        <ContractExample lang={lang} copy={v} />
-      )}
+      <ProductSpotlight lang={lang} copy={v} screens={site.c.screens} quality={lang === "ar"} />
       <section className="wrap nh-practices">
         <div>
           <div className="nh-label">{t(v.engage)}</div>

@@ -1,10 +1,10 @@
 "use client"
 import { useEffect, useState } from "react"
 import company from "@/content/company.json" with { type: "json" }
-import { url, type Language } from "@/lib/routing"
+import { url, type Page, type Language } from "@/lib/routing"
 import type { Copy } from "@/lib/content"
 import { translate } from "./text"
-type Group = { label: string; options: { id: string; label: string; checks: string[] }[] }
+type Group = { label: string; options: { id: Page; label: string; features: string[] }[] }
 type Mode = "contact" | "product" | "service"
 type ContactCopy = { title: string; intro: string; send: string }
 type ModeCopy = ContactCopy & { tab: string; general: string; groups: Group[] }
@@ -25,6 +25,23 @@ export function Contact({ lang, form: f, labels, modes }: FormProps) {
   const selection = current.groups
     .flatMap((group) => group.options)
     .find((option) => option.id === interest)
+
+  const fallback = {
+    contact: { title: f.next, features: f.features, to: "platform", action: f.platform },
+    product: {
+      title: f.productHeading,
+      features: current.groups.map(({ label }) => label),
+      to: "products",
+      action: f.allProducts,
+    },
+    service: {
+      title: f.serviceHeading,
+      features: current.groups.map(({ label }) => label),
+      to: "services",
+      action: f.allServices,
+    },
+  } as const
+  const overview = fallback[mode]
   const subject = [current.title, selection?.label]
     .filter(Boolean)
     .join(" · ")
@@ -131,14 +148,14 @@ export function Contact({ lang, form: f, labels, modes }: FormProps) {
             </>
           ) : (
             <>
-              <h3>{t(f.next)}</h3>
+              <h3>{t(selection?.label ?? overview.title)}</h3>
               <ul>
-                {(selection?.checks ?? f.checks).map((check) => (
-                  <li key={check}>{t(check)}</li>
+                {(selection?.features ?? overview.features).map((feature) => (
+                  <li key={feature}>{t(feature)}</li>
                 ))}
               </ul>
-              <a className="button submit" href={url(lang, mode === "product" ? "updates" : "planning")}>
-                {t(mode === "product" ? f.see : f.validation)}
+              <a className="button submit" href={url(lang, selection?.id ?? overview.to)}>
+                {t(selection ? (mode === "product" ? f.see : f.serviceDetails) : overview.action)}
               </a>
             </>
           )}
