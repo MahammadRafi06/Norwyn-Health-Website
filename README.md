@@ -55,6 +55,8 @@ Every product page links to a use case and a project planner. The catalog filter
 
 ## Release boundary
 
+The shared layout loads Vercel Web Analytics only when `VERCEL_ENV=production` at build time. English and Arabic page views use the public page path without query strings or fragments. Unrecognized paths and error pages are excluded. Local builds and standalone HTML previews do not send analytics.
+
 The default build disables indexing. The planner collects no personal details and sends no messages. If an approved sales address is configured in `src/content/company.json`, the inquiry action opens an email draft in the visitor's mail client. Legal addresses, organization details and the business phone remain hidden until supplied. Never place credentials in this public file.
 
 Use `npm run offline` to generate the current English and Arabic portable builds. The separate `review-edition` directory holds an older design and is outside the production export.

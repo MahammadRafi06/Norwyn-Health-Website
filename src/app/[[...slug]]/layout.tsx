@@ -1,4 +1,5 @@
 import "@/styles/index.css"
+import { WebAnalytics } from "@/components/web-analytics"
 import type { ReactNode } from "react"
 type Props = { children: ReactNode; params: Promise<{ slug?: string[] }> }
 export default async function RootLayout({ children, params }: Props) {
@@ -24,7 +25,10 @@ export default async function RootLayout({ children, params }: Props) {
           />
         )}
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {process.env.VERCEL_ENV === "production" && <WebAnalytics />}
+      </body>
     </html>
   )
 }

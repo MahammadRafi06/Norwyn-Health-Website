@@ -150,7 +150,7 @@
       "sections": [
         {
           "heading": "Visiting the Website",
-          "body": "Our hosting provider, Vercel, processes technical details such as your IP address, the page requested and the time of the request to deliver the site and help protect it against abuse. The website uses locally hosted fonts and images."
+          "body": "Our hosting provider, Vercel, processes technical details such as your IP address, the page requested and the time of the request to deliver the site and help protect it against abuse. We use Vercel Web Analytics to count visits and see which pages people use. The website uses locally hosted fonts and images."
         },
         {
           "heading": "Search and Navigation",
